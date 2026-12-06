@@ -18,6 +18,7 @@
 | `src/ajuste.py` | Ajuste fino com Optuna (CatBoost, LightGBM, XGBoost na GPU, Random Forest) e ensemble |
 | `resultados/` | Previsões, métricas (CSV) e figuras (PNG) |
 | `relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf` | Relatório técnico, gerado por `relatorio/gerar_relatorio.py` |
+| `apresentacao/Apresentacao_Grupo2_Regressao.pdf` | Slides da apresentação (15 slides, 16:9) |
 
 A coleta e a integração das fontes (AUTOO, Banco Central, IBGE) ficam em `../scripts/`. O dataset resultante é `../dados_autoo/painel/painel_reconstrucao.csv`.
 

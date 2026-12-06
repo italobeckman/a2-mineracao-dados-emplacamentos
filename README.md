@@ -8,7 +8,7 @@ Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por mode
 
 | Caminho | Conteúdo |
 |---|---|
-| `pipeline/` | **Entrega 2**: código (`src/`), notebooks executados (`notebooks/01–03`), resultados (`resultados/`), relatório técnico (`relatorio/`). Veja `pipeline/README.md`. |
+| `pipeline/` | **Entrega 2**: código (`src/`), notebooks executados (`notebooks/01–03`), resultados (`resultados/`), relatório técnico (`relatorio/`), slides da apresentação em PDF (`apresentacao/`). Veja `pipeline/README.md`. |
 | `dados_autoo/` | Dataset construído pelo grupo: alvo, indicadores, painéis as-of e dicionário de atributos. |
 | `dados_externos/` | Séries econômicas e manifestos de coleta (os downloads brutos não estão versionados). |
 | `scripts/` | Coleta, conciliação e montagem do painel (entrega 1). |
