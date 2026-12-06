@@ -1,0 +1,8 @@
+{
+  "params": {
+    "max_features": 0.936757863856813,
+    "min_samples_leaf": 15,
+    "max_depth": 20
+  },
+  "wmape_validacao": 20.22142836505595
+}

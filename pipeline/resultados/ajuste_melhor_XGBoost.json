@@ -1,0 +1,12 @@
+{
+  "params": {
+    "max_depth": 9,
+    "learning_rate": 0.031553713357957536,
+    "n_estimators": 300,
+    "min_child_weight": 33.62038318873197,
+    "subsample": 0.6985672285370103,
+    "colsample_bytree": 0.6628571700089486,
+    "reg_lambda": 0.01803719365334503
+  },
+  "wmape_validacao": 20.131134765616142
+}

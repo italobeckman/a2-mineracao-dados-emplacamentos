@@ -1,0 +1,1486 @@
+mes,modelos_fenabrave,modelos_autoo,tipo_correspondencia,fenabrave,autoo,diferenca,diferenca_abs
+2021-06,FIAT/STRADA,Fiat Strada,direto,9697,9697,0,0
+2021-06,FIAT/ARGO,Fiat Argo,direto,9382,9382,0,0
+2021-06,HYUNDAI/HB20,Hyundai HB20,direto,7609,7609,0,0
+2021-06,FIAT/MOBI,Fiat Mobi,direto,7529,7529,0,0
+2021-06,JEEP/RENEGADE,Jeep Renegade,direto,7504,7504,0,0
+2021-06,RENAULT/KWID,Renault Kwid,direto,6083,6083,0,0
+2021-06,JEEP/COMPASS,Jeep Compass,direto,6046,6046,0,0
+2021-06,FIAT/TORO,Fiat Toro,direto,5909,5909,0,0
+2021-06,HYUNDAI/CRETA,Hyundai Creta,direto,5902,5902,0,0
+2021-06,FIAT/CRONOS,Fiat Cronos,direto,5404,5404,0,0
+2021-06,VW/GOL,Volkswagen Gol,direto,4742,4742,0,0
+2021-06,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,4710,4710,0,0
+2021-06,TOYOTA/COROLLA,Toyota Corolla,direto,3544,3544,0,0
+2021-06,TOYOTA/HILUX,Toyota Hilux,direto,3535,3535,0,0
+2021-06,GM/S10,Chevrolet S10,familia,3321,3321,0,0
+2021-06,VW/T CROSS,Volkswagen T-Cross,familia,3318,3318,0,0
+2021-06,NISSAN/KICKS,Nissan Kicks,direto,3250,3250,0,0
+2021-06,VW/SAVEIRO,Volkswagen Saveiro,direto,2932,2932,0,0
+2021-06,VW/NIVUS,Volkswagen Nivus,direto,2823,2823,0,0
+2021-06,FIAT/UNO,Fiat Uno,direto,2632,2632,0,0
+2021-06,HYUNDAI/HB20S,Hyundai HB20S,direto,2579,2579,0,0
+2021-06,GM/ONIX,Chevrolet Onix,direto,2532,2532,0,0
+2021-06,HONDA/HR-V,Honda HR-V,direto,2469,2469,0,0
+2021-06,RENAULT/DUSTER,Renault Duster,direto,2353,2353,0,0
+2021-06,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,2151,2151,0,0
+2021-06,TOYOTA/YARIS HB,Toyota Yaris,familia,2046,2046,0,0
+2021-06,GM/SPIN,Chevrolet Spin,direto,2007,2007,0,0
+2021-06,VW/VIRTUS,Volkswagen Virtus,direto,1952,1952,0,0
+2021-06,HONDA/CIVIC,Honda Civic,direto,1939,1939,0,0
+2021-06,FIAT/FIORINO,Fiat Fiorino,direto,1923,1923,0,0
+2021-06,PEUGEOT/208,Peugeot 208,direto,1738,1738,0,0
+2021-06,VW/FOX/CROSS FOX,Volkswagen CrossFox + Volkswagen Fox,grupo_familia,1625,1625,0,0
+2021-06,VW/POLO,Volkswagen Polo,direto,1554,1554,0,0
+2021-06,VW/VOYAGE,Volkswagen Voyage,direto,1552,1552,0,0
+2021-06,RENAULT/SANDERO,Renault Sandero,direto,1548,1548,0,0
+2021-06,GM/ONIX PLUS,Chevrolet Onix Plus,direto,1525,1525,0,0
+2021-06,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1220,1220,0,0
+2021-06,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1195,1195,0,0
+2021-06,TOYOTA/HILUX SW4,Toyota SW4,familia,1165,1165,0,0
+2021-06,RENAULT/OROCH,Renault Oroch,familia,1052,1052,0,0
+2021-06,GM/TRACKER,Chevrolet Tracker,direto,990,990,0,0
+2021-06,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,967,967,0,0
+2021-06,VW/AMAROK,Volkswagen Amarok,direto,944,944,0,0
+2021-06,FIAT/DOBLO,Fiat Doblò + Fiat Doblò Cargo,grupo_familia,926,926,0,0
+2021-06,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,888,888,0,0
+2021-06,PEUGEOT/2008,Peugeot 2008,direto,830,830,0,0
+2021-06,FIAT/SIENA,Fiat Grand Siena + Fiat Siena,grupo_familia,829,829,0,0
+2021-06,HONDA/FIT,Honda Fit,direto,795,795,0,0
+2021-06,RENAULT/MASTER,Renault Master,direto,790,790,0,0
+2021-06,RENAULT/LOGAN,Renault Logan,direto,772,772,0,0
+2021-06,NISSAN/FRONTIER,Nissan Frontier,direto,771,771,0,0
+2021-06,FORD/RANGER,Ford Ranger,direto,747,747,0,0
+2021-06,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,667,1091,424,424
+2021-06,HONDA/CITY,Honda City,direto,616,616,0,0
+2021-06,HONDA/WR-V,Honda WR-V,direto,588,588,0,0
+2021-06,VW/TIGUAN,Volkswagen Tiguan + Volkswagen Tiguan Allspace,grupo_familia,540,540,0,0
+2021-06,RENAULT/CAPTUR,Renault Captur,direto,495,495,0,0
+2021-06,CAOA CHERY/TIGGO 2,Caoa Chery Tiggo 2,familia,489,489,0,0
+2021-06,M.BENZ/CLASSE GLB,,sem_correspondencia,482,,,
+2021-06,BMW/320I,BMW Série 3,familia,475,527,52,52
+2021-06,VW/TAOS,Volkswagen Taos,direto,463,463,0,0
+2021-06,FORD/TERRITORY,Ford Territory,direto,432,432,0,0
+2021-06,VW/MAN/EXPRESS,,sem_correspondencia,404,,,
+2021-06,CITROEN/JUMPY,Citroën Jumpy,direto,386,386,0,0
+2021-06,RAM/2500,Ram 2500,direto,369,370,1,1
+2021-06,PEUGEOT/EXPERT,Peugeot Expert,direto,366,366,0,0
+2021-06,HYUNDAI/HR,Hyundai HR,direto,298,298,0,0
+2021-06,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,274,274,0,0
+2021-06,IVECO/DAILY 35-150 + IVECO/DAILY 30-130 + IVECO/DAILY 30S13 + IVECO/DAILY 5516,Iveco Daily,grupo_divergente,255,255,0,0
+2021-06,GM/MONTANA,Chevrolet Montana,direto,237,237,0,0
+2021-06,FIAT/DUCATO,Fiat Ducato,direto,214,214,0,0
+2021-06,M.BENZ/SPRINTER 416 + M.BENZ/SPRINTER 314 + M.BENZ/SPRINTER,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,146,558,412,412
+2021-06,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,88,88,0,0
+2021-06,BYD/T3,BYD T3,direto,82,82,0,0
+2021-06,RAM/1500,Ram 1500,direto,77,77,0,0
+2021-06,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,43,43,0,0
+2021-06,PEUGEOT/BOXER,Peugeot Boxer,direto,40,40,0,0
+2021-06,JAC/v260,JAC V260,direto,16,16,0,0
+2021-06,FOTON/AUMARK 1039,Foton Aumark 1039,direto,8,0,-8,8
+2021-06,CITROEN/JUMPER,Citroën Jumper,direto,5,5,0,0
+2021-06,EFFA/V25,Effa V25,direto,2,2,0,0
+2021-06,CADILLAC/CADILLAC,,sem_correspondencia,1,,,
+2021-06,FORD/F100,,sem_correspondencia,1,,,
+2021-06,FORD/F1000,,sem_correspondencia,1,,,
+2021-06,FORD/F150,Ford F-150,familia,1,0,-1,1
+2021-06,FORD/F75,,sem_correspondencia,1,,,
+2021-06,RENAULT/KANGOO,Renault Kangoo,direto,1,1,0,0
+2021-06,TOYOTA/BANDEIRANTE,,sem_correspondencia,1,,,
+2021-06,JAC/IEV 330P,JAC iEV330P,direto,1,1,0,0
+2021-06,FOTON/AUMARK 3.5-14DT,,sem_correspondencia,1,,,
+2021-10,FIAT/ARGO,Fiat Argo,direto,8381,8381,0,0
+2021-10,JEEP/RENEGADE,Jeep Renegade,direto,6723,6723,0,0
+2021-10,FIAT/STRADA,Fiat Strada,direto,6130,6130,0,0
+2021-10,JEEP/COMPASS,Jeep Compass,direto,6097,6097,0,0
+2021-10,VW/T CROSS,Volkswagen T-Cross,familia,6008,6008,0,0
+2021-10,HYUNDAI/HB20,Hyundai HB20,direto,5844,5844,0,0
+2021-10,HYUNDAI/CRETA,Hyundai Creta,direto,5492,5492,0,0
+2021-10,FIAT/TORO,Fiat Toro,direto,5187,5187,0,0
+2021-10,GM/ONIX,Chevrolet Onix,direto,5157,5157,0,0
+2021-10,VW/GOL,Volkswagen Gol,direto,5039,5039,0,0
+2021-10,GM/ONIX PLUS,Chevrolet Onix Plus,direto,4494,4494,0,0
+2021-10,GM/TRACKER,Chevrolet Tracker,direto,4151,4151,0,0
+2021-10,TOYOTA/HILUX,Toyota Hilux,direto,3814,3814,0,0
+2021-10,GM/S10,Chevrolet S10,familia,3775,3775,0,0
+2021-10,VW/NIVUS,Volkswagen Nivus,direto,3485,3485,0,0
+2021-10,HONDA/HR-V,Honda HR-V,direto,3381,3381,0,0
+2021-10,TOYOTA/COROLLA,Toyota Corolla,direto,3014,3014,0,0
+2021-10,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,2999,2999,0,0
+2021-10,VW/VOYAGE,Volkswagen Voyage,direto,2968,2968,0,0
+2021-10,FIAT/MOBI,Fiat Mobi,direto,2945,2945,0,0
+2021-10,FIAT/CRONOS,Fiat Cronos,direto,2816,2816,0,0
+2021-10,RENAULT/KWID,Renault Kwid,direto,2655,2655,0,0
+2021-10,NISSAN/KICKS,Nissan Kicks,direto,2337,2337,0,0
+2021-10,PEUGEOT/208,Peugeot 208,direto,2270,2270,0,0
+2021-10,VW/SAVEIRO,Volkswagen Saveiro,direto,2174,2174,0,0
+2021-10,FIAT/FIORINO,Fiat Fiorino,direto,1775,1775,0,0
+2021-10,HYUNDAI/HB20S,Hyundai HB20S,direto,1716,1716,0,0
+2021-10,VW/TAOS,Volkswagen Taos,direto,1682,1682,0,0
+2021-10,HONDA/CIVIC,Honda Civic,direto,1657,1657,0,0
+2021-10,VW/FOX/CROSS FOX,Volkswagen CrossFox + Volkswagen Fox,grupo_familia,1596,1596,0,0
+2021-10,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,1556,1556,0,0
+2021-10,FORD/RANGER,Ford Ranger,direto,1442,1442,0,0
+2021-10,VW/VIRTUS,Volkswagen Virtus,direto,1409,1409,0,0
+2021-10,RENAULT/DUSTER,Renault Duster,direto,1408,1408,0,0
+2021-10,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1391,1384,-7,7
+2021-10,RENAULT/CAPTUR,Renault Captur,direto,1193,1193,0,0
+2021-10,TOYOTA/HILUX SW4,Toyota SW4,familia,1149,1149,0,0
+2021-10,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,1104,1103,-1,1
+2021-10,TOYOTA/YARIS HB,Toyota Yaris,familia,1087,1087,0,0
+2021-10,VW/POLO,Volkswagen Polo,direto,1040,1049,9,9
+2021-10,NISSAN/FRONTIER,Nissan Frontier,direto,1036,1036,0,0
+2021-10,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1008,1008,0,0
+2021-10,CAOA CHERY/TIGGO 3X,Caoa Chery Tiggo 3X,familia,970,970,0,0
+2021-10,RENAULT/MASTER,Renault Master,direto,953,953,0,0
+2021-10,FIAT/SIENA,Fiat Grand Siena + Fiat Siena,grupo_familia,946,946,0,0
+2021-10,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,945,962,17,17
+2021-10,HONDA/WR-V,Honda WR-V,direto,734,734,0,0
+2021-10,GM/SPIN,Chevrolet Spin,direto,612,612,0,0
+2021-10,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,596,593,-3,3
+2021-10,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,557,557,0,0
+2021-10,RENAULT/OROCH,Renault Oroch,familia,533,533,0,0
+2021-10,HONDA/FIT,Honda Fit,direto,512,512,0,0
+2021-10,GM/CRUZE SEDAN,,sem_correspondencia,480,,,
+2021-10,RENAULT/SANDERO,Renault Sandero,direto,424,424,0,0
+2021-10,BMW/320I,BMW Série 3,familia,417,493,76,76
+2021-10,JEEP/COMMANDER,Jeep Commander,direto,372,372,0,0
+2021-10,RENAULT/LOGAN,Renault Logan,direto,370,370,0,0
+2021-10,BMW/X1,BMW X1,direto,365,365,0,0
+2021-10,FIAT/UNO,Fiat Uno,direto,363,363,0,0
+2021-10,VW/AMAROK,Volkswagen Amarok,direto,340,340,0,0
+2021-10,VOLVO/XC60,Volvo XC60,direto,331,331,0,0
+2021-10,PEUGEOT/2008,Peugeot 2008,direto,310,310,0,0
+2021-10,VW/MAN/EXPRESS,,sem_correspondencia,296,,,
+2021-10,FIAT/DUCATO,Fiat Ducato,direto,293,293,0,0
+2021-10,CITROEN/JUMPY,Citroën Jumpy,direto,272,272,0,0
+2021-10,HYUNDAI/HR,Hyundai HR,direto,268,268,0,0
+2021-10,PEUGEOT/EXPERT,Peugeot Expert,direto,264,264,0,0
+2021-10,IVECO/DAILY 35-150 + IVECO/DAILY 30-130 + IVECO/DAILY,Iveco Daily,grupo_divergente,253,253,0,0
+2021-10,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,224,224,0,0
+2021-10,FIAT/DOBLO,Fiat Doblò + Fiat Doblò Cargo,grupo_familia,205,481,276,276
+2021-10,M.BENZ/SPRINTER 416 + M.BENZ/SPRINTER 314 + M.BENZ/SPRINTER,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,120,120,0,0
+2021-10,PEUGEOT/BOXER,Peugeot Boxer,direto,94,94,0,0
+2021-10,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,73,73,0,0
+2021-10,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,51,51,0,0
+2021-10,CITROEN/JUMPER,Citroën Jumper,direto,49,49,0,0
+2021-10,RAM/1500,Ram 1500,direto,33,33,0,0
+2021-10,RAM/2500,Ram 2500,direto,31,31,0,0
+2021-10,GM/MONTANA,Chevrolet Montana,direto,23,23,0,0
+2021-10,FOTON/AUMARK 1039,Foton Aumark 1039,direto,14,0,-14,14
+2021-10,BYD/T3,BYD T3,direto,11,11,0,0
+2021-10,FOTON/AUMARK 3.5-14DT,,sem_correspondencia,7,,,
+2021-10,JAC/v260,JAC V260,direto,5,5,0,0
+2021-10,EFFA/V25,Effa V25,direto,4,4,0,0
+2021-10,FORD/F250,Ford F-250,direto,3,0,-3,3
+2021-10,GM/SILVERADO,Chevrolet Silverado,direto,2,0,-2,2
+2021-10,AGRALE/AGRALE MARRUA,,sem_correspondencia,1,,,
+2022-03,FIAT/STRADA,Fiat Strada,direto,7567,7567,0,0
+2022-03,HYUNDAI/HB20,Hyundai HB20,direto,6908,6908,0,0
+2022-03,FIAT/MOBI,Fiat Mobi,direto,6581,6581,0,0
+2022-03,VW/T CROSS,Volkswagen T-Cross,familia,6549,6549,0,0
+2022-03,GM/ONIX,Chevrolet Onix,direto,5421,5421,0,0
+2022-03,GM/TRACKER,Chevrolet Tracker,direto,4748,4748,0,0
+2022-03,JEEP/COMPASS,Jeep Compass,direto,4724,4724,0,0
+2022-03,FIAT/TORO,Fiat Toro,direto,4442,4442,0,0
+2022-03,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,4318,4318,0,0
+2022-03,HYUNDAI/CRETA,Hyundai Creta,direto,4238,4238,0,0
+2022-03,TOYOTA/COROLLA,Toyota Corolla,direto,4196,4196,0,0
+2022-03,GM/ONIX PLUS,Chevrolet Onix Plus,direto,4179,4179,0,0
+2022-03,TOYOTA/HILUX,Toyota Hilux,direto,3971,3971,0,0
+2022-03,JEEP/RENEGADE,Jeep Renegade,direto,3789,3789,0,0
+2022-03,FIAT/PULSE,Fiat Pulse,direto,3650,3650,0,0
+2022-03,RENAULT/KWID,Renault Kwid,direto,3585,3585,0,0
+2022-03,VW/NIVUS,Volkswagen Nivus,direto,3154,3154,0,0
+2022-03,FIAT/ARGO,Fiat Argo,direto,3078,3078,0,0
+2022-03,NISSAN/KICKS,Nissan Kicks,direto,2569,2569,0,0
+2022-03,GM/S10,Chevrolet S10,familia,2563,2563,0,0
+2022-03,PEUGEOT/208,Peugeot 208,direto,2307,2307,0,0
+2022-03,HYUNDAI/HB20S,Hyundai HB20S,direto,2304,2304,0,0
+2022-03,TOYOTA/YARIS HB,Toyota Yaris,familia,2085,2084,-1,1
+2022-03,FIAT/FIORINO,Fiat Fiorino,direto,2017,2017,0,0
+2022-03,HONDA/CITY,Honda City,direto,1992,1992,0,0
+2022-03,HONDA/CITY HATCH,Honda City Hatchback,familia,1933,1933,0,0
+2022-03,RENAULT/DUSTER,Renault Duster,direto,1908,1908,0,0
+2022-03,JEEP/COMMANDER,Jeep Commander,direto,1835,1835,0,0
+2022-03,GM/SPIN,Chevrolet Spin,direto,1224,1224,0,0
+2022-03,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1221,1221,0,0
+2022-03,TOYOTA/HILUX SW4,Toyota SW4,familia,1201,1201,0,0
+2022-03,VW/GOL,Volkswagen Gol,direto,1193,1193,0,0
+2022-03,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1095,1095,0,0
+2022-03,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1082,1081,-1,1
+2022-03,FORD/RANGER,Ford Ranger,direto,1001,1001,0,0
+2022-03,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,883,883,0,0
+2022-03,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,836,836,0,0
+2022-03,RENAULT/LOGAN,Renault Logan,direto,798,798,0,0
+2022-03,FIAT/CRONOS,Fiat Cronos,direto,785,785,0,0
+2022-03,GM/CRUZE SEDAN,,sem_correspondencia,746,,,
+2022-03,CAOA CHERY/TIGGO 3X,Caoa Chery Tiggo 3X,familia,708,708,0,0
+2022-03,RENAULT/MASTER,Renault Master,direto,661,661,0,0
+2022-03,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,646,654,8,8
+2022-03,NISSAN/FRONTIER,Nissan Frontier,direto,618,618,0,0
+2022-03,RENAULT/SANDERO,Renault Sandero,direto,607,607,0,0
+2022-03,RENAULT/CAPTUR,Renault Captur,direto,595,595,0,0
+2022-03,HYUNDAI/TUCSON,Hyundai New Tucson + Hyundai Tucson,grupo_familia,592,592,0,0
+2022-03,BMW/320I,BMW Série 3,familia,545,558,13,13
+2022-03,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,543,543,0,0
+2022-03,VW/POLO,Volkswagen Polo,direto,491,491,0,0
+2022-03,HONDA/HR-V,Honda HR-V,direto,466,466,0,0
+2022-03,VW/TAOS,Volkswagen Taos,direto,445,445,0,0
+2022-03,VW/VIRTUS,Volkswagen Virtus,direto,429,429,0,0
+2022-03,BMW/X1,BMW X1,direto,395,395,0,0
+2022-03,PEUGEOT/2008,Peugeot 2008,direto,393,393,0,0
+2022-03,FIAT/DUCATO,Fiat Ducato,direto,348,348,0,0
+2022-03,PEUGEOT/EXPERT,Peugeot Expert,direto,309,309,0,0
+2022-03,FIAT/SIENA,Fiat Grand Siena + Fiat Siena,grupo_familia,296,296,0,0
+2022-03,MITSUBISHI/PAJERO,Mitsubishi Pajero Full + Mitsubishi Pajero Full 3D + Mitsubishi Pajero HPE + Mitsubishi Pajero Sport + Mitsubishi Pajero TR4,grupo_familia,290,290,0,0
+2022-03,CITROEN/JUMPY,Citroën Jumpy,direto,284,284,0,0
+2022-03,IVECO/DAILY 35-150 + IVECO/DAILY 30-130 + IVECO/DAILY,Iveco Daily,grupo_divergente,281,281,0,0
+2022-03,M.BENZ/CLASSE GLB,,sem_correspondencia,264,,,
+2022-03,HONDA/CIVIC,Honda Civic,direto,250,250,0,0
+2022-03,VW/AMAROK,Volkswagen Amarok,direto,243,243,0,0
+2022-03,RENAULT/OROCH,Renault Oroch,familia,219,219,0,0
+2022-03,VW/MAN/EXPRESS,,sem_correspondencia,216,,,
+2022-03,KIA/K2500 + KIA/UK2500,Kia Bongo + Kia Bongo K2500,grupo_familia,182,182,0,0
+2022-03,HYUNDAI/HR,Hyundai HR,direto,146,146,0,0
+2022-03,M.BENZ/SPRINTER 314 + M.BENZ/SPRINTER 416 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 313,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,118,118,0,0
+2022-03,VW/SAVEIRO,Volkswagen Saveiro,direto,98,98,0,0
+2022-03,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,76,76,0,0
+2022-03,RAM/2500,Ram 2500,direto,59,59,0,0
+2022-03,FORD/MAVERICK,Ford Maverick,direto,33,33,0,0
+2022-03,RAM/1500,Ram 1500,direto,28,28,0,0
+2022-03,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,19,19,0,0
+2022-03,PEUGEOT/BOXER,Peugeot Boxer,direto,12,12,0,0
+2022-03,CITROEN/JUMPER,Citroën Jumper,direto,10,10,0,0
+2022-03,FORD/TRANSIT,Ford Transit,direto,8,8,0,0
+2022-03,GM/SILVERADO,Chevrolet Silverado,direto,6,0,-6,6
+2022-03,JAC/v260,JAC V260,direto,6,6,0,0
+2022-03,FOTON/AUMARK 1039,Foton Aumark 1039,direto,5,0,-5,5
+2022-03,EFFA/V25,Effa V25,direto,3,3,0,0
+2022-03,BYD/T3,BYD T3,direto,3,3,0,0
+2022-03,GM/MONTANA,Chevrolet Montana,direto,2,2,0,0
+2022-03,FIAT/CITY,,sem_correspondencia,1,,,
+2022-03,FIAT/DOBLO,Fiat Doblò + Fiat Doblò Cargo,grupo_familia,1,170,169,169
+2022-03,FORD/F100,,sem_correspondencia,1,,,
+2022-03,FORD/F1000,,sem_correspondencia,1,,,
+2022-03,FORD/F150,Ford F-150,familia,1,0,-1,1
+2022-03,FORD/F250,Ford F-250,direto,1,0,-1,1
+2022-03,FORD/F75,,sem_correspondencia,1,,,
+2022-03,TOYOTA/BANDEIRANTE,,sem_correspondencia,1,,,
+2022-03,WILLYS/OVERLAND,,sem_correspondencia,1,,,
+2022-09,FIAT/STRADA,Fiat Strada,direto,9908,9908,0,0
+2022-09,HYUNDAI/HB20,Hyundai HB20,direto,8836,8836,0,0
+2022-09,GM/ONIX,Chevrolet Onix,direto,8078,8078,0,0
+2022-09,GM/ONIX PLUS,Chevrolet Onix Plus,direto,7781,7781,0,0
+2022-09,FIAT/MOBI,Fiat Mobi,direto,7476,7476,0,0
+2022-09,GM/TRACKER,Chevrolet Tracker,direto,7127,7127,0,0
+2022-09,FIAT/ARGO,Fiat Argo,direto,7093,7093,0,0
+2022-09,VW/T CROSS,Volkswagen T-Cross,familia,5803,5803,0,0
+2022-09,VW/GOL,Volkswagen Gol,direto,5773,5773,0,0
+2022-09,RENAULT/KWID,Renault Kwid,direto,5719,5719,0,0
+2022-09,HYUNDAI/CRETA,Hyundai Creta,direto,5586,5586,0,0
+2022-09,JEEP/COMPASS,Jeep Compass,direto,5047,5047,0,0
+2022-09,VW/SAVEIRO,Volkswagen Saveiro,direto,4608,4608,0,0
+2022-09,VW/VOYAGE,Volkswagen Voyage,direto,4476,4476,0,0
+2022-09,FIAT/PULSE,Fiat Pulse,direto,4398,4398,0,0
+2022-09,FIAT/TORO,Fiat Toro,direto,4335,4335,0,0
+2022-09,TOYOTA/HILUX,Toyota Hilux,direto,4163,4163,0,0
+2022-09,JEEP/RENEGADE,Jeep Renegade,direto,3755,3755,0,0
+2022-09,NISSAN/KICKS,Nissan Kicks,direto,3549,3549,0,0
+2022-09,TOYOTA/COROLLA,Toyota Corolla,direto,3360,3360,0,0
+2022-09,FIAT/CRONOS,Fiat Cronos,direto,3066,3066,0,0
+2022-09,VW/NIVUS,Volkswagen Nivus,direto,3029,3029,0,0
+2022-09,HONDA/HR-V,Honda HR-V,direto,2956,2956,0,0
+2022-09,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,2861,2861,0,0
+2022-09,RENAULT/DUSTER,Renault Duster,direto,2506,2506,0,0
+2022-09,GM/S10,Chevrolet S10,familia,2408,2408,0,0
+2022-09,TOYOTA/YARIS HB,Toyota Yaris,familia,2341,2341,0,0
+2022-09,PEUGEOT/208,Peugeot 208,direto,2214,2214,0,0
+2022-09,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,2118,2118,0,0
+2022-09,JEEP/COMMANDER,Jeep Commander,direto,2064,2064,0,0
+2022-09,GM/SPIN,Chevrolet Spin,direto,2062,2062,0,0
+2022-09,FIAT/FIORINO,Fiat Fiorino,direto,1903,1903,0,0
+2022-09,HONDA/CITY,Honda City,direto,1742,1742,0,0
+2022-09,RENAULT/OROCH,Renault Oroch,familia,1641,1641,0,0
+2022-09,CITROEN/C3,Citroën C3,direto,1604,1604,0,0
+2022-09,HYUNDAI/HB20S,Hyundai HB20S,direto,1599,1599,0,0
+2022-09,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,1593,1593,0,0
+2022-09,HONDA/CITY HATCH,Honda City Hatchback,familia,1452,1452,0,0
+2022-09,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1429,1429,0,0
+2022-09,VW/TAOS,Volkswagen Taos,direto,1421,1421,0,0
+2022-09,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1360,1360,0,0
+2022-09,FORD/RANGER,Ford Ranger,direto,1328,1328,0,0
+2022-09,RENAULT/MASTER,Renault Master,direto,1187,1187,0,0
+2022-09,RENAULT/LOGAN,Renault Logan,direto,834,834,0,0
+2022-09,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,823,823,0,0
+2022-09,GM/CRUZE SEDAN,,sem_correspondencia,780,,,
+2022-09,RENAULT/SANDERO,Renault Sandero,direto,777,777,0,0
+2022-09,TOYOTA/HILUX SW4,Toyota SW4,familia,758,758,0,0
+2022-09,GM/TRAILBLAZER,Chevrolet Trailblazer,direto,717,717,0,0
+2022-09,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,677,677,0,0
+2022-09,NISSAN/FRONTIER,Nissan Frontier,direto,674,674,0,0
+2022-09,VW/AMAROK,Volkswagen Amarok,direto,621,621,0,0
+2022-09,CAOA CHERY/ICAR,Caoa Chery iCar,direto,596,596,0,0
+2022-09,RAM/3500,Ram 3500,direto,441,441,0,0
+2022-09,FIAT/FASTBACK,Fiat Fastback,direto,432,432,0,0
+2022-09,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,426,426,0,0
+2022-09,BMW/X1,BMW X1,direto,346,346,0,0
+2022-09,VW/VIRTUS,Volkswagen Virtus,direto,313,313,0,0
+2022-09,PEUGEOT/EXPERT,Peugeot Expert,direto,298,298,0,0
+2022-09,FORD/TRANSIT,Ford Transit,direto,284,284,0,0
+2022-09,AUDI/Q3,Audi Q3,direto,279,279,0,0
+2022-09,BMW/320I,BMW Série 3,familia,278,377,99,99
+2022-09,FIAT/SCUDO,Fiat Scudo,direto,259,259,0,0
+2022-09,CITROEN/JUMPY,Citroën Jumpy,direto,255,255,0,0
+2022-09,KIA/K2500 + KIA/UK2500,Kia Bongo + Kia Bongo K2500,grupo_familia,251,251,0,0
+2022-09,AUDI/Q5,Audi Q5,direto,241,241,0,0
+2022-09,HYUNDAI/IONIQ,Hyundai Ioniq,direto,238,238,0,0
+2022-09,PEUGEOT/2008,Peugeot 2008,direto,227,227,0,0
+2022-09,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,218,218,0,0
+2022-09,IVECO/DAILY + IVECO/DAILY 35-150 + IVECO/DAILY 30-130 + IVECO/DAILY 30S13,Iveco Daily,grupo_divergente,196,195,-1,1
+2022-09,VW/MAN/EXPRESS,,sem_correspondencia,178,,,
+2022-09,RAM/1500,Ram 1500,direto,148,148,0,0
+2022-09,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,109,109,0,0
+2022-09,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 314 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 416,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,96,96,0,0
+2022-09,RAM/2500,Ram 2500,direto,89,89,0,0
+2022-09,FORD/MAVERICK,Ford Maverick,direto,55,55,0,0
+2022-09,JEEP/GLADIATOR,Jeep Gladiator,direto,35,35,0,0
+2022-09,FIAT/DUCATO,Fiat Ducato,direto,30,30,0,0
+2022-09,HYUNDAI/HR,Hyundai HR,direto,18,18,0,0
+2022-09,CITROEN/JUMPER,Citroën Jumper,direto,9,9,0,0
+2022-09,EFFA/V25,Effa V25,direto,6,6,0,0
+2022-09,PEUGEOT/BOXER,Peugeot Boxer,direto,5,5,0,0
+2022-09,JAC/v260,JAC V260,direto,5,5,0,0
+2022-09,FOTON/AUMARK 1039,Foton Aumark 1039,direto,5,0,-5,5
+2022-09,FOTON/AUMARK 3.5-14DT,,sem_correspondencia,4,,,
+2022-09,FORD/F150,Ford F-150,familia,3,0,-3,3
+2022-09,JAC/IEV750,,sem_correspondencia,3,,,
+2022-09,TOYOTA/BANDEIRANTE,,sem_correspondencia,2,,,
+2022-09,ENGESA/EE34,,sem_correspondencia,1,,,
+2022-09,GM/CHEVY,,sem_correspondencia,1,,,
+2022-09,GM/MONTANA,Chevrolet Montana,direto,1,1,0,0
+2022-09,GM/SILVERADO,Chevrolet Silverado,direto,1,0,-1,1
+2023-05,FIAT/STRADA,Fiat Strada,direto,9716,9716,0,0
+2023-05,VW/POLO,Volkswagen Polo,direto,7636,7636,0,0
+2023-05,GM/ONIX,Chevrolet Onix,direto,6947,6947,0,0
+2023-05,VW/T CROSS,Volkswagen T-Cross,familia,6012,6012,0,0
+2023-05,GM/ONIX PLUS,Chevrolet Onix Plus,direto,5624,5624,0,0
+2023-05,JEEP/COMPASS,Jeep Compass,direto,5560,5560,0,0
+2023-05,GM/TRACKER,Chevrolet Tracker,direto,5436,5435,-1,1
+2023-05,HYUNDAI/CRETA,Hyundai Creta,direto,5268,5268,0,0
+2023-05,FIAT/TORO,Fiat Toro,direto,4986,4986,0,0
+2023-05,FIAT/ARGO,Fiat Argo,direto,4710,4710,0,0
+2023-05,HONDA/HR-V,Honda HR-V,direto,4578,4578,0,0
+2023-05,VW/NIVUS,Volkswagen Nivus,direto,4340,4340,0,0
+2023-05,JEEP/RENEGADE,Jeep Renegade,direto,4279,4279,0,0
+2023-05,HYUNDAI/HB20,Hyundai HB20,direto,4245,4245,0,0
+2023-05,NISSAN/KICKS,Nissan Kicks,direto,4212,4212,0,0
+2023-05,FIAT/MOBI,Fiat Mobi,direto,4196,4196,0,0
+2023-05,TOYOTA/HILUX,Toyota Hilux,direto,3986,3986,0,0
+2023-05,TOYOTA/COROLLA,Toyota Corolla,direto,3891,3891,0,0
+2023-05,VW/SAVEIRO,Volkswagen Saveiro,direto,3873,3873,0,0
+2023-05,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3731,3731,0,0
+2023-05,GM/MONTANA,Chevrolet Montana,direto,3593,3593,0,0
+2023-05,FIAT/PULSE,Fiat Pulse,direto,3490,3490,0,0
+2023-05,FIAT/CRONOS,Fiat Cronos,direto,2950,2950,0,0
+2023-05,FIAT/FASTBACK,Fiat Fastback,direto,2943,2943,0,0
+2023-05,VW/VIRTUS,Volkswagen Virtus,direto,2744,2744,0,0
+2023-05,RENAULT/KWID,Renault Kwid,direto,2725,2725,0,0
+2023-05,PEUGEOT/208,Peugeot 208,direto,2463,2463,0,0
+2023-05,TOYOTA/YARIS HB,Toyota Yaris,familia,2458,2458,0,0
+2023-05,GM/S10,Chevrolet S10,familia,2376,2376,0,0
+2023-05,RENAULT/DUSTER,Renault Duster,direto,2231,2231,0,0
+2023-05,JEEP/COMMANDER,Jeep Commander,direto,1955,1955,0,0
+2023-05,CITROEN/C3,Citroën C3,direto,1607,1607,0,0
+2023-05,FORD/RANGER,Ford Ranger,direto,1561,1561,0,0
+2023-05,VW/TAOS,Volkswagen Taos,direto,1535,1535,0,0
+2023-05,GM/SPIN,Chevrolet Spin,direto,1492,1492,0,0
+2023-05,HYUNDAI/HB20S,Hyundai HB20S,direto,1384,1384,0,0
+2023-05,TOYOTA/HILUX SW4,Toyota SW4,familia,1238,1238,0,0
+2023-05,HONDA/CITY,Honda City,direto,1151,1151,0,0
+2023-05,RENAULT/OROCH,Renault Oroch,familia,1135,1135,0,0
+2023-05,RENAULT/MASTER,Renault Master,direto,1072,1072,0,0
+2023-05,FIAT/FIORINO,Fiat Fiorino,direto,1071,1071,0,0
+2023-05,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1068,1068,0,0
+2023-05,HONDA/CITY HATCH,Honda City Hatchback,familia,968,968,0,0
+2023-05,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,960,960,0,0
+2023-05,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,937,937,0,0
+2023-05,VW/AMAROK,Volkswagen Amarok,direto,812,812,0,0
+2023-05,NISSAN/FRONTIER,Nissan Frontier,direto,810,810,0,0
+2023-05,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,675,675,0,0
+2023-05,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,674,674,0,0
+2023-05,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,644,644,0,0
+2023-05,NISSAN/SENTRA,Nissan Sentra,direto,636,636,0,0
+2023-05,RENAULT/SANDERO,Renault Sandero,direto,598,598,0,0
+2023-05,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,582,582,0,0
+2023-05,BMW/X1,BMW X1,direto,509,509,0,0
+2023-05,BMW/320I,BMW Série 3,familia,420,444,24,24
+2023-05,VOLVO/XC60,Volvo XC60,direto,380,380,0,0
+2023-05,RAM/3500,Ram 3500,direto,379,379,0,0
+2023-05,GM/EQUINOX,Chevrolet Equinox,direto,349,349,0,0
+2023-05,BYD/SONG PLUS,BYD Song Plus,direto,322,322,0,0
+2023-05,FIAT/SCUDO,Fiat Scudo,direto,280,280,0,0
+2023-05,FORD/TRANSIT,Ford Transit,direto,256,256,0,0
+2023-05,PORSCHE/CAYENNE,Porsche Cayenne,direto,253,253,0,0
+2023-05,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,238,238,0,0
+2023-05,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 5516 + IVECO/DAILY 30S13,Iveco Daily,grupo_divergente,236,237,1,1
+2023-05,RAM/CLASSIC,Ram Classic,direto,227,227,0,0
+2023-05,VW/GOL,Volkswagen Gol,direto,225,225,0,0
+2023-05,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,211,211,0,0
+2023-05,GM/TRAILBLAZER,Chevrolet Trailblazer,direto,200,200,0,0
+2023-05,FORD/F150,Ford F-150,familia,190,190,0,0
+2023-05,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,189,189,0,0
+2023-05,VW/MAN/EXPRESS,,sem_correspondencia,158,,,
+2023-05,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 517,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,138,139,1,1
+2023-05,CITROEN/JUMPY,Citroën Jumpy,direto,134,134,0,0
+2023-05,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,134,134,0,0
+2023-05,PEUGEOT/EXPERT,Peugeot Expert,direto,131,131,0,0
+2023-05,FORD/MAVERICK,Ford Maverick,direto,107,107,0,0
+2023-05,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,102,102,0,0
+2023-05,FIAT/DUCATO,Fiat Ducato,direto,83,83,0,0
+2023-05,RAM/1500,Ram 1500,direto,79,79,0,0
+2023-05,RAM/2500,Ram 2500,direto,53,53,0,0
+2023-05,PEUGEOT/BOXER,Peugeot Boxer,direto,16,16,0,0
+2023-05,HYUNDAI/HR,Hyundai HR,direto,10,10,0,0
+2023-05,EFFA/V25,Effa V25,direto,9,9,0,0
+2023-05,JEEP/GLADIATOR,Jeep Gladiator,direto,8,8,0,0
+2023-05,VW/KOMBI,Volkswagen Kombi,direto,5,0,-5,5
+2023-05,WILLYS/OVERLAND,,sem_correspondencia,4,,,
+2023-05,BYD/T3,BYD T3,direto,3,3,0,0
+2023-05,FORD/F250,Ford F-250,direto,2,0,-2,2
+2023-05,JAC/EJV5.5,JAC EJV5.5,direto,2,2,0,0
+2023-05,HITECH/ECOCARGO,,sem_correspondencia,2,,,
+2023-05,CITROEN/JUMPER,Citroën Jumper,direto,1,1,0,0
+2023-05,FORD/F1000,,sem_correspondencia,1,,,
+2023-05,FORD/JEEP,,sem_correspondencia,1,,,
+2023-05,FORD/RANCHERO,,sem_correspondencia,1,,,
+2023-06,VW/POLO,Volkswagen Polo,direto,9949,9949,0,0
+2023-06,FIAT/STRADA,Fiat Strada,direto,9007,9007,0,0
+2023-06,GM/ONIX,Chevrolet Onix,direto,8261,8261,0,0
+2023-06,VW/T CROSS,Volkswagen T-Cross,familia,7264,7264,0,0
+2023-06,FIAT/MOBI,Fiat Mobi,direto,6895,6895,0,0
+2023-06,FIAT/ARGO,Fiat Argo,direto,6747,6747,0,0
+2023-06,HYUNDAI/HB20,Hyundai HB20,direto,6420,6420,0,0
+2023-06,GM/ONIX PLUS,Chevrolet Onix Plus,direto,6419,6419,0,0
+2023-06,RENAULT/KWID,Renault Kwid,direto,5933,5933,0,0
+2023-06,FIAT/CRONOS,Fiat Cronos,direto,4969,4969,0,0
+2023-06,GM/TRACKER,Chevrolet Tracker,direto,4957,4957,0,0
+2023-06,HONDA/HR-V,Honda HR-V,direto,4810,4810,0,0
+2023-06,VW/SAVEIRO,Volkswagen Saveiro,direto,4638,4638,0,0
+2023-06,HYUNDAI/CRETA,Hyundai Creta,direto,4597,4597,0,0
+2023-06,FIAT/TORO,Fiat Toro,direto,4411,4411,0,0
+2023-06,FIAT/PULSE,Fiat Pulse,direto,4401,4401,0,0
+2023-06,JEEP/COMPASS,Jeep Compass,direto,4338,4338,0,0
+2023-06,JEEP/RENEGADE,Jeep Renegade,direto,4084,4083,-1,1
+2023-06,TOYOTA/COROLLA,Toyota Corolla,direto,3751,3751,0,0
+2023-06,VW/NIVUS,Volkswagen Nivus,direto,3751,3751,0,0
+2023-06,TOYOTA/HILUX,Toyota Hilux,direto,3732,3732,0,0
+2023-06,NISSAN/KICKS,Nissan Kicks,direto,3473,3473,0,0
+2023-06,FIAT/FASTBACK,Fiat Fastback,direto,3384,3383,-1,1
+2023-06,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3357,3357,0,0
+2023-06,GM/MONTANA,Chevrolet Montana,direto,2957,2957,0,0
+2023-06,CITROEN/C3,Citroën C3,direto,2930,2930,0,0
+2023-06,PEUGEOT/208,Peugeot 208,direto,2718,2718,0,0
+2023-06,GM/S10,Chevrolet S10,familia,2436,2436,0,0
+2023-06,FIAT/FIORINO,Fiat Fiorino,direto,2275,2275,0,0
+2023-06,VW/VIRTUS,Volkswagen Virtus,direto,2188,2188,0,0
+2023-06,TOYOTA/YARIS HB,Toyota Yaris,familia,1940,1940,0,0
+2023-06,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1571,1571,0,0
+2023-06,GM/SPIN,Chevrolet Spin,direto,1510,1510,0,0
+2023-06,RENAULT/DUSTER,Renault Duster,direto,1488,1488,0,0
+2023-06,FORD/RANGER,Ford Ranger,direto,1425,1425,0,0
+2023-06,HYUNDAI/HB20S,Hyundai HB20S,direto,1393,1393,0,0
+2023-06,JEEP/COMMANDER,Jeep Commander,direto,1338,1338,0,0
+2023-06,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1294,1294,0,0
+2023-06,TOYOTA/HILUX SW4,Toyota SW4,familia,1258,1258,0,0
+2023-06,VW/TAOS,Volkswagen Taos,direto,1069,1069,0,0
+2023-06,HONDA/CITY,Honda City,direto,1060,1060,0,0
+2023-06,RENAULT/SANDERO,Renault Sandero,direto,1004,1004,0,0
+2023-06,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,969,969,0,0
+2023-06,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,965,965,0,0
+2023-06,NISSAN/FRONTIER,Nissan Frontier,direto,955,955,0,0
+2023-06,RENAULT/MASTER,Renault Master,direto,931,931,0,0
+2023-06,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,842,842,0,0
+2023-06,HONDA/CITY HATCH,Honda City Hatchback,familia,791,791,0,0
+2023-06,RENAULT/OROCH,Renault Oroch,familia,730,730,0,0
+2023-06,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,677,677,0,0
+2023-06,VW/AMAROK,Volkswagen Amarok,direto,630,630,0,0
+2023-06,RENAULT/LOGAN,Renault Logan,direto,473,473,0,0
+2023-06,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,457,457,0,0
+2023-06,BMW/X1,BMW X1,direto,433,433,0,0
+2023-06,NISSAN/SENTRA,Nissan Sentra,direto,408,408,0,0
+2023-06,BMW/320I,BMW Série 3,familia,402,409,7,7
+2023-06,VOLVO/XC60,Volvo XC60,direto,392,392,0,0
+2023-06,BYD/SONG PLUS,BYD Song Plus,direto,353,353,0,0
+2023-06,GM/EQUINOX,Chevrolet Equinox,direto,325,325,0,0
+2023-06,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,294,294,0,0
+2023-06,FIAT/SCUDO,Fiat Scudo,direto,286,286,0,0
+2023-06,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 5516,Iveco Daily,grupo_divergente,255,256,1,1
+2023-06,RAM/1500,Ram 1500,direto,248,248,0,0
+2023-06,AUDI/Q5,Audi Q5,direto,217,217,0,0
+2023-06,MITSUBISHI/PAJERO,Mitsubishi Pajero Full + Mitsubishi Pajero Full 3D + Mitsubishi Pajero HPE + Mitsubishi Pajero Sport + Mitsubishi Pajero TR4,grupo_familia,214,214,0,0
+2023-06,PORSCHE/CAYENNE,Porsche Cayenne,direto,208,208,0,0
+2023-06,RAM/3500,Ram 3500,direto,174,174,0,0
+2023-06,FORD/F150,Ford F-150,familia,173,173,0,0
+2023-06,FORD/MAVERICK,Ford Maverick,direto,169,169,0,0
+2023-06,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,157,157,0,0
+2023-06,RAM/CLASSIC,Ram Classic,direto,153,153,0,0
+2023-06,VW/MAN/EXPRESS,,sem_correspondencia,149,,,
+2023-06,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 417 + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER 416,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,129,129,0,0
+2023-06,PEUGEOT/EXPERT,Peugeot Expert,direto,117,117,0,0
+2023-06,FORD/TRANSIT,Ford Transit,direto,114,114,0,0
+2023-06,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,112,112,0,0
+2023-06,CITROEN/JUMPY,Citroën Jumpy,direto,92,92,0,0
+2023-06,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,88,88,0,0
+2023-06,RAM/2500,Ram 2500,direto,33,33,0,0
+2023-06,HYUNDAI/HR,Hyundai HR,direto,32,32,0,0
+2023-06,FIAT/DUCATO,Fiat Ducato,direto,17,17,0,0
+2023-06,PEUGEOT/BOXER,Peugeot Boxer,direto,15,15,0,0
+2023-06,JEEP/GLADIATOR,Jeep Gladiator,direto,14,14,0,0
+2023-06,RAM/RAMPAGE,Ram Rampage,direto,13,13,0,0
+2023-06,CITROEN/JUMPER,Citroën Jumper,direto,10,10,0,0
+2023-06,EFFA/V25,Effa V25,direto,5,5,0,0
+2023-06,RENAULT/MARCOPOLO/VOLARE V9L EO,,sem_correspondencia,4,,,
+2023-06,JAC/IEV 330P,JAC iEV330P,direto,4,4,0,0
+2023-06,GM/SILVERADO,Chevrolet Silverado,direto,2,0,-2,2
+2023-06,GMC/HUMMER EV EDITION 1,,sem_correspondencia,2,,,
+2023-06,GMC/SIERRA,,sem_correspondencia,2,,,
+2023-06,FOTON/AUMARK 1039,Foton Aumark 1039,direto,2,0,-2,2
+2023-06,GM/C10,,sem_correspondencia,1,,,
+2023-07,VW/POLO,Volkswagen Polo,direto,16471,16471,0,0
+2023-07,HYUNDAI/HB20,Hyundai HB20,direto,12126,12126,0,0
+2023-07,FIAT/STRADA,Fiat Strada,direto,10387,10387,0,0
+2023-07,GM/ONIX,Chevrolet Onix,direto,10260,10260,0,0
+2023-07,FIAT/MOBI,Fiat Mobi,direto,8582,8582,0,0
+2023-07,VW/T CROSS,Volkswagen T-Cross,familia,8553,8553,0,0
+2023-07,FIAT/ARGO,Fiat Argo,direto,7159,7159,0,0
+2023-07,RENAULT/KWID,Renault Kwid,direto,6602,6602,0,0
+2023-07,VW/NIVUS,Volkswagen Nivus,direto,6498,6498,0,0
+2023-07,GM/ONIX PLUS,Chevrolet Onix Plus,direto,6412,6412,0,0
+2023-07,JEEP/RENEGADE,Jeep Renegade,direto,5556,5556,0,0
+2023-07,GM/TRACKER,Chevrolet Tracker,direto,5438,5438,0,0
+2023-07,VW/SAVEIRO,Volkswagen Saveiro,direto,5337,5337,0,0
+2023-07,HYUNDAI/CRETA,Hyundai Creta,direto,5314,5314,0,0
+2023-07,FIAT/CRONOS,Fiat Cronos,direto,5036,5036,0,0
+2023-07,HONDA/HR-V,Honda HR-V,direto,4983,4983,0,0
+2023-07,HYUNDAI/HB20S,Hyundai HB20S,direto,4811,4811,0,0
+2023-07,NISSAN/KICKS,Nissan Kicks,direto,4752,4752,0,0
+2023-07,JEEP/COMPASS,Jeep Compass,direto,4707,4707,0,0
+2023-07,TOYOTA/HILUX,Toyota Hilux,direto,4354,4354,0,0
+2023-07,FIAT/TORO,Fiat Toro,direto,4132,4132,0,0
+2023-07,FIAT/PULSE,Fiat Pulse,direto,3994,3994,0,0
+2023-07,TOYOTA/COROLLA,Toyota Corolla,direto,3812,3812,0,0
+2023-07,FIAT/FASTBACK,Fiat Fastback,direto,3635,3635,0,0
+2023-07,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3630,3630,0,0
+2023-07,PEUGEOT/208,Peugeot 208,direto,3104,3104,0,0
+2023-07,CITROEN/C3,Citroën C3,direto,3030,3030,0,0
+2023-07,GM/MONTANA,Chevrolet Montana,direto,2948,2948,0,0
+2023-07,VW/VIRTUS,Volkswagen Virtus,direto,2729,2729,0,0
+2023-07,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,2505,2505,0,0
+2023-07,GM/SPIN,Chevrolet Spin,direto,2026,2026,0,0
+2023-07,GM/S10,Chevrolet S10,familia,1937,1937,0,0
+2023-07,RENAULT/LOGAN,Renault Logan,direto,1923,1923,0,0
+2023-07,RENAULT/DUSTER,Renault Duster,direto,1801,1801,0,0
+2023-07,TOYOTA/YARIS HB,Toyota Yaris,familia,1609,1609,0,0
+2023-07,JEEP/COMMANDER,Jeep Commander,direto,1408,1408,0,0
+2023-07,RENAULT/OROCH,Renault Oroch,familia,1360,1360,0,0
+2023-07,RENAULT/SANDERO,Renault Sandero,direto,1348,1348,0,0
+2023-07,TOYOTA/HILUX SW4,Toyota SW4,familia,1261,1264,3,3
+2023-07,VW/TAOS,Volkswagen Taos,direto,1203,1203,0,0
+2023-07,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1201,1201,0,0
+2023-07,FIAT/FIORINO,Fiat Fiorino,direto,1159,1159,0,0
+2023-07,FORD/RANGER,Ford Ranger,direto,1131,1131,0,0
+2023-07,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,1086,1086,0,0
+2023-07,HONDA/CITY,Honda City,direto,1060,1060,0,0
+2023-07,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,964,964,0,0
+2023-07,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,953,953,0,0
+2023-07,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,901,901,0,0
+2023-07,RENAULT/MASTER,Renault Master,direto,896,896,0,0
+2023-07,NISSAN/FRONTIER,Nissan Frontier,direto,748,748,0,0
+2023-07,HONDA/CITY HATCH,Honda City Hatchback,familia,673,673,0,0
+2023-07,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,555,555,0,0
+2023-07,VW/AMAROK,Volkswagen Amarok,direto,466,466,0,0
+2023-07,BYD/SONG PLUS,BYD Song Plus,direto,445,445,0,0
+2023-07,VOLVO/XC60,Volvo XC60,direto,395,395,0,0
+2023-07,BMW/X1,BMW X1,direto,390,390,0,0
+2023-07,BMW/320I,BMW Série 3,familia,350,359,9,9
+2023-07,GM/EQUINOX,Chevrolet Equinox,direto,335,335,0,0
+2023-07,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,306,306,0,0
+2023-07,HYUNDAI/KONA,Hyundai Kona,direto,275,275,0,0
+2023-07,NISSAN/SENTRA,Nissan Sentra,direto,275,275,0,0
+2023-07,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,264,264,0,0
+2023-07,FIAT/SCUDO,Fiat Scudo,direto,257,257,0,0
+2023-07,FORD/F150,Ford F-150,familia,249,249,0,0
+2023-07,CITROEN/C4 CACTUS,Citroën C4 Cactus,familia,227,227,0,0
+2023-07,MITSUBISHI/PAJERO,Mitsubishi Pajero Full + Mitsubishi Pajero Full 3D + Mitsubishi Pajero HPE + Mitsubishi Pajero Sport + Mitsubishi Pajero TR4,grupo_familia,227,227,0,0
+2023-07,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-150,Iveco Daily,grupo_divergente,220,231,11,11
+2023-07,FORD/TRANSIT,Ford Transit,direto,218,218,0,0
+2023-07,RAM/1500,Ram 1500,direto,204,204,0,0
+2023-07,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,203,203,0,0
+2023-07,FORD/MAVERICK,Ford Maverick,direto,193,193,0,0
+2023-07,PEUGEOT/EXPERT,Peugeot Expert,direto,185,185,0,0
+2023-07,RAM/CLASSIC,Ram Classic,direto,184,184,0,0
+2023-07,RAM/2500,Ram 2500,direto,168,168,0,0
+2023-07,RAM/3500,Ram 3500,direto,165,165,0,0
+2023-07,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,139,139,0,0
+2023-07,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER 416 + M.BENZ/SPRINTER 417,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,129,112,-17,17
+2023-07,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,105,105,0,0
+2023-07,CITROEN/JUMPY,Citroën Jumpy,direto,64,64,0,0
+2023-07,FIAT/DUCATO,Fiat Ducato,direto,56,56,0,0
+2023-07,JEEP/GLADIATOR,Jeep Gladiator,direto,22,22,0,0
+2023-07,HYUNDAI/HR,Hyundai HR,direto,18,18,0,0
+2023-07,PEUGEOT/BOXER,Peugeot Boxer,direto,15,15,0,0
+2023-07,RAM/RAMPAGE,Ram Rampage,direto,15,15,0,0
+2023-07,CITROEN/JUMPER,Citroën Jumper,direto,9,9,0,0
+2023-07,EFFA/V25,Effa V25,direto,8,8,0,0
+2023-07,VW/KOMBI,Volkswagen Kombi,direto,3,0,-3,3
+2023-07,GM/SILVERADO,Chevrolet Silverado,direto,2,0,-2,2
+2023-07,BYD/T3,BYD T3,direto,2,2,0,0
+2023-07,CITROEN/BERLINGO,Citroën Berlingo,direto,1,0,-1,1
+2023-07,FORD/F1000,,sem_correspondencia,1,,,
+2023-07,GMC/HUMMER EV EDITION 1,,sem_correspondencia,1,,,
+2023-07,GMC/SIERRA,,sem_correspondencia,1,,,
+2023-12,VW/POLO,Volkswagen Polo,direto,17999,17999,0,0
+2023-12,GM/ONIX,Chevrolet Onix,direto,10839,10838,-1,1
+2023-12,FIAT/STRADA,Fiat Strada,direto,10573,10572,-1,1
+2023-12,HYUNDAI/HB20,Hyundai HB20,direto,9627,9627,0,0
+2023-12,HYUNDAI/CRETA,Hyundai Creta,direto,8579,8579,0,0
+2023-12,RENAULT/KWID,Renault Kwid,direto,8104,8104,0,0
+2023-12,VW/T CROSS,Volkswagen T-Cross,familia,7792,7792,0,0
+2023-12,FIAT/MOBI,Fiat Mobi,direto,7395,7395,0,0
+2023-12,GM/TRACKER,Chevrolet Tracker,direto,6769,6769,0,0
+2023-12,GM/ONIX PLUS,Chevrolet Onix Plus,direto,6375,6375,0,0
+2023-12,FIAT/CRONOS,Fiat Cronos,direto,6332,6332,0,0
+2023-12,VW/NIVUS,Volkswagen Nivus,direto,5646,5646,0,0
+2023-12,VW/SAVEIRO,Volkswagen Saveiro,direto,5283,5283,0,0
+2023-12,FIAT/ARGO,Fiat Argo,direto,5218,5218,0,0
+2023-12,NISSAN/KICKS,Nissan Kicks,direto,4820,4820,0,0
+2023-12,FIAT/TORO,Fiat Toro,direto,4708,4708,0,0
+2023-12,FIAT/PULSE,Fiat Pulse,direto,4537,4537,0,0
+2023-12,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,4389,4390,1,1
+2023-12,TOYOTA/HILUX,Toyota Hilux,direto,4344,4344,0,0
+2023-12,HONDA/HR-V,Honda HR-V,direto,4201,4201,0,0
+2023-12,TOYOTA/COROLLA,Toyota Corolla,direto,4050,4050,0,0
+2023-12,FIAT/FASTBACK,Fiat Fastback,direto,3949,3949,0,0
+2023-12,JEEP/COMPASS,Jeep Compass,direto,3937,3937,0,0
+2023-12,VW/VIRTUS,Volkswagen Virtus,direto,3629,3629,0,0
+2023-12,FIAT/FIORINO,Fiat Fiorino,direto,3485,3485,0,0
+2023-12,JEEP/RENEGADE,Jeep Renegade,direto,3234,3234,0,0
+2023-12,RENAULT/DUSTER,Renault Duster,direto,3175,3175,0,0
+2023-12,GM/S10,Chevrolet S10,familia,3133,3133,0,0
+2023-12,HYUNDAI/HB20S,Hyundai HB20S,direto,3035,3035,0,0
+2023-12,TOYOTA/YARIS HB,Toyota Yaris,familia,2762,2762,0,0
+2023-12,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,2702,2702,0,0
+2023-12,PEUGEOT/208,Peugeot 208,direto,2636,2636,0,0
+2023-12,RAM/RAMPAGE,Ram Rampage,direto,2490,2490,0,0
+2023-12,GM/MONTANA,Chevrolet Montana,direto,2483,2482,-1,1
+2023-12,FORD/RANGER,Ford Ranger,direto,2451,2451,0,0
+2023-12,BYD/DOLPHIN,BYD Dolphin,direto,2248,2248,0,0
+2023-12,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,2225,2224,-1,1
+2023-12,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,2085,2085,0,0
+2023-12,CITROEN/C3,Citroën C3,direto,2020,2020,0,0
+2023-12,TOYOTA/HILUX SW4,Toyota SW4,familia,1922,1922,0,0
+2023-12,BYD/SONG PLUS,BYD Song Plus,direto,1883,1883,0,0
+2023-12,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1821,1821,0,0
+2023-12,GM/SPIN,Chevrolet Spin,direto,1814,1814,0,0
+2023-12,VW/TAOS,Volkswagen Taos,direto,1761,1761,0,0
+2023-12,RENAULT/OROCH,Renault Oroch,familia,1359,1359,0,0
+2023-12,JEEP/COMMANDER,Jeep Commander,direto,1185,1185,0,0
+2023-12,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,1155,1155,0,0
+2023-12,RENAULT/MASTER,Renault Master,direto,1133,1131,-2,2
+2023-12,NISSAN/FRONTIER,Nissan Frontier,direto,1024,1024,0,0
+2023-12,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,1024,1024,0,0
+2023-12,HONDA/CITY,Honda City,direto,931,931,0,0
+2023-12,BYD/SEAL,BYD Seal,direto,857,857,0,0
+2023-12,HONDA/CITY HATCH,Honda City Hatchback,familia,813,813,0,0
+2023-12,RENAULT/SANDERO,Renault Sandero,direto,758,758,0,0
+2023-12,GWM/ORA 03,GWM Ora 03,direto,711,710,-1,1
+2023-12,VW/AMAROK,Volkswagen Amarok,direto,699,699,0,0
+2023-12,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,676,676,0,0
+2023-12,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,655,655,0,0
+2023-12,HONDA/ZR-V,Honda ZR-V,direto,563,563,0,0
+2023-12,VOLVO/XC60,Volvo XC60,direto,499,499,0,0
+2023-12,BYD/YUAN PLUS,BYD Yuan Plus,direto,475,475,0,0
+2023-12,VW/TIGUAN,Volkswagen Tiguan + Volkswagen Tiguan Allspace,grupo_familia,450,450,0,0
+2023-12,BMW/X1,BMW X1,direto,440,440,0,0
+2023-12,BMW/320I,BMW Série 3,familia,434,449,15,15
+2023-12,FIAT/SCUDO,Fiat Scudo,direto,367,367,0,0
+2023-12,GM/SILVERADO,Chevrolet Silverado,direto,295,295,0,0
+2023-12,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 417 + M.BENZ/SPRINTER 517,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,257,257,0,0
+2023-12,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,240,240,0,0
+2023-12,FORD/TRANSIT,Ford Transit,direto,239,238,-1,1
+2023-12,FIAT/DUCATO,Fiat Ducato,direto,238,238,0,0
+2023-12,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,204,204,0,0
+2023-12,RAM/CLASSIC,Ram Classic,direto,203,203,0,0
+2023-12,PEUGEOT/EXPERT,Peugeot Expert,direto,200,200,0,0
+2023-12,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,194,194,0,0
+2023-12,RAM/2500,Ram 2500,direto,179,179,0,0
+2023-12,CITROEN/JUMPY,Citroën Jumpy,direto,178,178,0,0
+2023-12,IVECO/DAILY + IVECO/DAILY 30-130,Iveco Daily,grupo_divergente,160,161,1,1
+2023-12,FORD/MAVERICK,Ford Maverick,direto,155,155,0,0
+2023-12,RAM/3500,Ram 3500,direto,153,153,0,0
+2023-12,RENAULT/KANGOO E-TECH,Renault Kangoo E-Tech,direto,141,0,-141,141
+2023-12,JEEP/GLADIATOR,Jeep Gladiator,direto,111,111,0,0
+2023-12,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,111,111,0,0
+2023-12,RAM/1500,Ram 1500,direto,76,75,-1,1
+2023-12,HYUNDAI/HR,Hyundai HR,direto,57,57,0,0
+2023-12,FORD/F150,Ford F-150,familia,44,44,0,0
+2023-12,PEUGEOT/BOXER,Peugeot Boxer,direto,16,16,0,0
+2023-12,JAC/EJV5.5,JAC EJV5.5,direto,10,10,0,0
+2023-12,CITROEN/JUMPER,Citroën Jumper,direto,5,5,0,0
+2023-12,BYD/T3,BYD T3,direto,5,5,0,0
+2023-12,ARROW/ONE,,sem_correspondencia,4,,,
+2023-12,GMC/HUMMER EV EDITION 1,,sem_correspondencia,3,,,
+2023-12,VW/KOMBI,Volkswagen Kombi,direto,2,0,-2,2
+2023-12,JAC/EJV7L,JAC E-JV7L,direto,2,0,-2,2
+2023-12,JAC/IEV750,,sem_correspondencia,2,,,
+2023-12,CITROEN/BERLINGO,Citroën Berlingo,direto,1,0,-1,1
+2024-01,FIAT/STRADA,Fiat Strada,direto,8022,8022,0,0
+2024-01,HYUNDAI/HB20,Hyundai HB20,direto,7478,7478,0,0
+2024-01,VW/POLO,Volkswagen Polo,direto,7258,7258,0,0
+2024-01,GM/ONIX,Chevrolet Onix,direto,5714,5714,0,0
+2024-01,HYUNDAI/CRETA,Hyundai Creta,direto,4898,4897,-1,1
+2024-01,FIAT/ARGO,Fiat Argo,direto,4696,4696,0,0
+2024-01,GM/TRACKER,Chevrolet Tracker,direto,4280,4280,0,0
+2024-01,NISSAN/KICKS,Nissan Kicks,direto,4074,4074,0,0
+2024-01,FIAT/MOBI,Fiat Mobi,direto,3719,3719,0,0
+2024-01,VW/SAVEIRO,Volkswagen Saveiro,direto,3631,3631,0,0
+2024-01,JEEP/COMPASS,Jeep Compass,direto,3592,3591,-1,1
+2024-01,GM/ONIX PLUS,Chevrolet Onix Plus,direto,3559,3559,0,0
+2024-01,VW/NIVUS,Volkswagen Nivus,direto,3538,3538,0,0
+2024-01,VW/T CROSS,Volkswagen T-Cross,familia,3358,3358,0,0
+2024-01,FIAT/FASTBACK,Fiat Fastback,direto,3292,3292,0,0
+2024-01,TOYOTA/HILUX,Toyota Hilux,direto,3277,3277,0,0
+2024-01,FIAT/TORO,Fiat Toro,direto,3219,3219,0,0
+2024-01,RENAULT/KWID,Renault Kwid,direto,3096,3096,0,0
+2024-01,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3084,3084,0,0
+2024-01,JEEP/RENEGADE,Jeep Renegade,direto,3019,3019,0,0
+2024-01,FIAT/CRONOS,Fiat Cronos,direto,2926,2926,0,0
+2024-01,FIAT/PULSE,Fiat Pulse,direto,2833,2833,0,0
+2024-01,HONDA/HR-V,Honda HR-V,direto,2831,2830,-1,1
+2024-01,VW/VIRTUS,Volkswagen Virtus,direto,2372,2371,-1,1
+2024-01,TOYOTA/COROLLA,Toyota Corolla,direto,2142,2142,0,0
+2024-01,TOYOTA/YARIS HB,Toyota Yaris,familia,2003,2003,0,0
+2024-01,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1979,1979,0,0
+2024-01,CITROEN/C3,Citroën C3,direto,1879,1879,0,0
+2024-01,PEUGEOT/208,Peugeot 208,direto,1825,1825,0,0
+2024-01,BYD/DOLPHIN,BYD Dolphin,direto,1820,1818,-2,2
+2024-01,GM/MONTANA,Chevrolet Montana,direto,1792,1792,0,0
+2024-01,RENAULT/DUSTER,Renault Duster,direto,1782,1782,0,0
+2024-01,FORD/RANGER,Ford Ranger,direto,1776,1774,-2,2
+2024-01,HYUNDAI/HB20S,Hyundai HB20S,direto,1702,1701,-1,1
+2024-01,RAM/RAMPAGE,Ram Rampage,direto,1685,1685,0,0
+2024-01,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1685,1685,0,0
+2024-01,GM/S10,Chevrolet S10,familia,1620,1620,0,0
+2024-01,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,1619,1619,0,0
+2024-01,FIAT/FIORINO,Fiat Fiorino,direto,1542,1542,0,0
+2024-01,BYD/SONG PLUS,BYD Song Plus,direto,1520,1519,-1,1
+2024-01,TOYOTA/HILUX SW4,Toyota SW4,familia,1393,1392,-1,1
+2024-01,JEEP/COMMANDER,Jeep Commander,direto,1116,1116,0,0
+2024-01,GM/SPIN,Chevrolet Spin,direto,1101,1101,0,0
+2024-01,VW/TAOS,Volkswagen Taos,direto,1094,1094,0,0
+2024-01,RENAULT/OROCH,Renault Oroch,familia,1064,1069,5,5
+2024-01,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,938,938,0,0
+2024-01,HONDA/CITY,Honda City,direto,927,927,0,0
+2024-01,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,874,874,0,0
+2024-01,RENAULT/MASTER,Renault Master,direto,815,815,0,0
+2024-01,HONDA/CITY HATCH,Honda City Hatchback,familia,794,794,0,0
+2024-01,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,755,755,0,0
+2024-01,NISSAN/FRONTIER,Nissan Frontier,direto,742,742,0,0
+2024-01,GWM/ORA 03,GWM Ora 03,direto,696,696,0,0
+2024-01,BYD/SEAL,BYD Seal,direto,612,611,-1,1
+2024-01,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,587,587,0,0
+2024-01,FORD/TERRITORY,Ford Territory,direto,510,510,0,0
+2024-01,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,503,503,0,0
+2024-01,RENAULT/SANDERO,Renault Sandero,direto,439,439,0,0
+2024-01,GM/SILVERADO,Chevrolet Silverado,direto,437,437,0,0
+2024-01,HONDA/ZR-V,Honda ZR-V,direto,396,396,0,0
+2024-01,VW/AMAROK,Volkswagen Amarok,direto,359,359,0,0
+2024-01,FIAT/SCUDO,Fiat Scudo,direto,336,336,0,0
+2024-01,NISSAN/SENTRA,Nissan Sentra,direto,308,308,0,0
+2024-01,VOLVO/XC60,Volvo XC60,direto,285,285,0,0
+2024-01,VW/TIGUAN,Volkswagen Tiguan + Volkswagen Tiguan Allspace,grupo_familia,285,285,0,0
+2024-01,BYD/YUAN PLUS,BYD Yuan Plus,direto,274,274,0,0
+2024-01,FIAT/DUCATO,Fiat Ducato,direto,260,260,0,0
+2024-01,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,202,202,0,0
+2024-01,RAM/1500,Ram 1500,direto,188,188,0,0
+2024-01,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,183,183,0,0
+2024-01,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,177,177,0,0
+2024-01,FORD/TRANSIT,Ford Transit,direto,171,171,0,0
+2024-01,RAM/CLASSIC,Ram Classic,direto,156,156,0,0
+2024-01,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,150,150,0,0
+2024-01,RAM/3500,Ram 3500,direto,134,134,0,0
+2024-01,FORD/MAVERICK,Ford Maverick,direto,132,132,0,0
+2024-01,JEEP/GLADIATOR,Jeep Gladiator,direto,121,121,0,0
+2024-01,PEUGEOT/EXPERT,Peugeot Expert,direto,113,113,0,0
+2024-01,RAM/2500,Ram 2500,direto,110,110,0,0
+2024-01,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER 417,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,99,99,0,0
+2024-01,CITROEN/JUMPY,Citroën Jumpy,direto,89,89,0,0
+2024-01,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,76,76,0,0
+2024-01,HYUNDAI/HR,Hyundai HR,direto,48,48,0,0
+2024-01,FORD/F150,Ford F-150,familia,17,17,0,0
+2024-01,PEUGEOT/BOXER,Peugeot Boxer,direto,13,13,0,0
+2024-01,EFFA/V25,Effa V25,direto,9,9,0,0
+2024-01,CITROEN/JUMPER,Citroën Jumper,direto,7,7,0,0
+2024-01,JAC/EJV5.5,JAC EJV5.5,direto,5,5,0,0
+2024-01,BYD/T3,BYD T3,direto,5,5,0,0
+2024-01,RENAULT/KANGOO E-TECH,Renault Kangoo E-Tech,direto,3,0,-3,3
+2024-01,JAC/IEV750,,sem_correspondencia,3,,,
+2024-01,JAC/IEV 330P,JAC iEV330P,direto,2,2,0,0
+2024-01,HITECH/ECOCARGO,,sem_correspondencia,2,,,
+2024-01,FIAT/DOBLO,Fiat Doblò + Fiat Doblò Cargo,grupo_familia,1,2,1,1
+2024-01,FORD/F100,,sem_correspondencia,1,,,
+2024-02,FIAT/STRADA,Fiat Strada,direto,8568,8568,0,0
+2024-02,VW/POLO,Volkswagen Polo,direto,8063,8062,-1,1
+2024-02,FIAT/ARGO,Fiat Argo,direto,6507,6507,0,0
+2024-02,FIAT/MOBI,Fiat Mobi,direto,6288,6288,0,0
+2024-02,RENAULT/KWID,Renault Kwid,direto,6046,6046,0,0
+2024-02,HYUNDAI/HB20,Hyundai HB20,direto,5287,5287,0,0
+2024-02,HYUNDAI/CRETA,Hyundai Creta,direto,4385,4385,0,0
+2024-02,GM/ONIX,Chevrolet Onix,direto,4299,4299,0,0
+2024-02,VW/SAVEIRO,Volkswagen Saveiro,direto,4127,4127,0,0
+2024-02,JEEP/COMPASS,Jeep Compass,direto,4074,4074,0,0
+2024-02,VW/T CROSS,Volkswagen T-Cross,familia,4039,4038,-1,1
+2024-02,NISSAN/KICKS,Nissan Kicks,direto,3907,3907,0,0
+2024-02,GM/TRACKER,Chevrolet Tracker,direto,3674,3674,0,0
+2024-02,FIAT/FASTBACK,Fiat Fastback,direto,3594,3593,-1,1
+2024-02,JEEP/RENEGADE,Jeep Renegade,direto,3502,3502,0,0
+2024-02,TOYOTA/HILUX,Toyota Hilux,direto,3436,3434,-2,2
+2024-02,GM/ONIX PLUS,Chevrolet Onix Plus,direto,3259,3258,-1,1
+2024-02,VW/NIVUS,Volkswagen Nivus,direto,3250,3249,-1,1
+2024-02,HONDA/HR-V,Honda HR-V,direto,3221,3220,-1,1
+2024-02,FIAT/TORO,Fiat Toro,direto,3044,3044,0,0
+2024-02,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,2878,2877,-1,1
+2024-02,FIAT/PULSE,Fiat Pulse,direto,2652,2652,0,0
+2024-02,VW/VIRTUS,Volkswagen Virtus,direto,2538,2538,0,0
+2024-02,TOYOTA/COROLLA,Toyota Corolla,direto,2501,2501,0,0
+2024-02,HYUNDAI/HB20S,Hyundai HB20S,direto,2205,2205,0,0
+2024-02,RAM/RAMPAGE,Ram Rampage,direto,2101,2101,0,0
+2024-02,GM/S10,Chevrolet S10,familia,2020,2020,0,0
+2024-02,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,1991,1991,0,0
+2024-02,BYD/SONG PLUS,BYD Song Plus,direto,1901,1900,-1,1
+2024-02,FORD/RANGER,Ford Ranger,direto,1885,1884,-1,1
+2024-02,GM/MONTANA,Chevrolet Montana,direto,1858,1858,0,0
+2024-02,TOYOTA/YARIS HB,Toyota Yaris,familia,1841,1841,0,0
+2024-02,BYD/DOLPHIN,BYD Dolphin,direto,1807,1807,0,0
+2024-02,FIAT/CRONOS,Fiat Cronos,direto,1657,1656,-1,1
+2024-02,RENAULT/DUSTER,Renault Duster,direto,1556,1555,-1,1
+2024-02,PEUGEOT/208,Peugeot 208,direto,1548,1548,0,0
+2024-02,CITROEN/C3,Citroën C3,direto,1515,1514,-1,1
+2024-02,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1436,1436,0,0
+2024-02,FIAT/FIORINO,Fiat Fiorino,direto,1422,1422,0,0
+2024-02,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,1127,1127,0,0
+2024-02,TOYOTA/HILUX SW4,Toyota SW4,familia,1085,1085,0,0
+2024-02,JEEP/COMMANDER,Jeep Commander,direto,1075,1075,0,0
+2024-02,VW/TAOS,Volkswagen Taos,direto,1068,1068,0,0
+2024-02,RENAULT/OROCH,Renault Oroch,familia,977,977,0,0
+2024-02,HONDA/CITY,Honda City,direto,914,914,0,0
+2024-02,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,889,889,0,0
+2024-02,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,888,888,0,0
+2024-02,RENAULT/MASTER,Renault Master,direto,833,833,0,0
+2024-02,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,807,807,0,0
+2024-02,HONDA/CITY HATCH,Honda City Hatchback,familia,775,775,0,0
+2024-02,GM/SPIN,Chevrolet Spin,direto,755,754,-1,1
+2024-02,NISSAN/FRONTIER,Nissan Frontier,direto,715,715,0,0
+2024-02,GWM/ORA 03,GWM Ora 03,direto,588,588,0,0
+2024-02,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,562,562,0,0
+2024-02,FORD/TERRITORY,Ford Territory,direto,545,545,0,0
+2024-02,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,522,522,0,0
+2024-02,BYD/SEAL,BYD Seal,direto,455,454,-1,1
+2024-02,RENAULT/SANDERO,Renault Sandero,direto,398,398,0,0
+2024-02,HONDA/ZR-V,Honda ZR-V,direto,390,390,0,0
+2024-02,BMW/X1,BMW X1,direto,384,384,0,0
+2024-02,FIAT/SCUDO,Fiat Scudo,direto,362,362,0,0
+2024-02,NISSAN/SENTRA,Nissan Sentra,direto,356,356,0,0
+2024-02,VW/TIGUAN,Volkswagen Tiguan + Volkswagen Tiguan Allspace,grupo_familia,279,279,0,0
+2024-02,VW/JETTA,Volkswagen Jetta,direto,277,277,0,0
+2024-02,VW/AMAROK,Volkswagen Amarok,direto,245,245,0,0
+2024-02,FORD/MAVERICK,Ford Maverick,direto,232,232,0,0
+2024-02,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,195,195,0,0
+2024-02,FIAT/DUCATO,Fiat Ducato,direto,182,182,0,0
+2024-02,FORD/TRANSIT,Ford Transit,direto,162,162,0,0
+2024-02,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,155,155,0,0
+2024-02,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,149,150,1,1
+2024-02,RAM/3500,Ram 3500,direto,132,132,0,0
+2024-02,RAM/CLASSIC,Ram Classic,direto,126,126,0,0
+2024-02,RAM/1500,Ram 1500,direto,125,125,0,0
+2024-02,GM/SILVERADO,Chevrolet Silverado,direto,124,124,0,0
+2024-02,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 417,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,117,121,4,4
+2024-02,CITROEN/JUMPY,Citroën Jumpy,direto,111,111,0,0
+2024-02,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,110,110,0,0
+2024-02,PEUGEOT/EXPERT,Peugeot Expert,direto,100,100,0,0
+2024-02,RAM/2500,Ram 2500,direto,90,90,0,0
+2024-02,JEEP/GLADIATOR,Jeep Gladiator,direto,85,85,0,0
+2024-02,HYUNDAI/HR,Hyundai HR,direto,80,80,0,0
+2024-02,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,70,70,0,0
+2024-02,FIAT/TITANO,Fiat Titano,direto,49,49,0,0
+2024-02,FORD/F150,Ford F-150,familia,31,31,0,0
+2024-02,JAC/EJV5.5,JAC EJV5.5,direto,14,14,0,0
+2024-02,PEUGEOT/BOXER,Peugeot Boxer,direto,8,8,0,0
+2024-02,CITROEN/JUMPER,Citroën Jumper,direto,6,6,0,0
+2024-02,BYD/T3,BYD T3,direto,5,5,0,0
+2024-02,ARROW/ONE,,sem_correspondencia,4,,,
+2024-02,CITROEN/BERLINGO,Citroën Berlingo,direto,3,3,0,0
+2024-02,GMC/HUMMER EV EDITION 1,,sem_correspondencia,3,,,
+2024-02,MON/PROTOTIPO,,sem_correspondencia,3,,,
+2024-02,EFFA/V25,Effa V25,direto,3,3,0,0
+2024-03,VW/POLO,Volkswagen Polo,direto,11943,11943,0,0
+2024-03,FIAT/STRADA,Fiat Strada,direto,9990,9990,0,0
+2024-03,GM/ONIX,Chevrolet Onix,direto,7753,7752,-1,1
+2024-03,FIAT/ARGO,Fiat Argo,direto,6850,6849,-1,1
+2024-03,VW/T CROSS,Volkswagen T-Cross,familia,5462,5462,0,0
+2024-03,HYUNDAI/HB20,Hyundai HB20,direto,5288,5288,0,0
+2024-03,NISSAN/KICKS,Nissan Kicks,direto,5034,5032,-2,2
+2024-03,GM/TRACKER,Chevrolet Tracker,direto,4711,4711,0,0
+2024-03,FIAT/MOBI,Fiat Mobi,direto,4658,4658,0,0
+2024-03,VW/SAVEIRO,Volkswagen Saveiro,direto,4607,4607,0,0
+2024-03,HYUNDAI/CRETA,Hyundai Creta,direto,4317,4317,0,0
+2024-03,RENAULT/KWID,Renault Kwid,direto,3996,3996,0,0
+2024-03,GM/ONIX PLUS,Chevrolet Onix Plus,direto,3986,3986,0,0
+2024-03,JEEP/COMPASS,Jeep Compass,direto,3971,3971,0,0
+2024-03,FIAT/TORO,Fiat Toro,direto,3957,3957,0,0
+2024-03,VW/NIVUS,Volkswagen Nivus,direto,3915,3915,0,0
+2024-03,JEEP/RENEGADE,Jeep Renegade,direto,3881,3881,0,0
+2024-03,FIAT/FASTBACK,Fiat Fastback,direto,3819,3819,0,0
+2024-03,HONDA/HR-V,Honda HR-V,direto,3656,3656,0,0
+2024-03,TOYOTA/HILUX,Toyota Hilux,direto,3498,3498,0,0
+2024-03,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3326,3326,0,0
+2024-03,TOYOTA/COROLLA,Toyota Corolla,direto,3166,3166,0,0
+2024-03,FIAT/PULSE,Fiat Pulse,direto,3038,3038,0,0
+2024-03,VW/VIRTUS,Volkswagen Virtus,direto,3017,3016,-1,1
+2024-03,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,2469,2466,-3,3
+2024-03,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,2464,2464,0,0
+2024-03,RENAULT/DUSTER,Renault Duster,direto,2208,2208,0,0
+2024-03,GM/MONTANA,Chevrolet Montana,direto,2165,2165,0,0
+2024-03,TOYOTA/YARIS HB,Toyota Yaris,familia,2151,2151,0,0
+2024-03,RAM/RAMPAGE,Ram Rampage,direto,2133,2133,0,0
+2024-03,FIAT/CRONOS,Fiat Cronos,direto,1884,1884,0,0
+2024-03,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,1745,1745,0,0
+2024-03,GM/S10,Chevrolet S10,familia,1740,1740,0,0
+2024-03,BYD/DOLPHIN,BYD Dolphin,direto,1707,1705,-2,2
+2024-03,FIAT/FIORINO,Fiat Fiorino,direto,1666,1666,0,0
+2024-03,CITROEN/C3,Citroën C3,direto,1637,1637,0,0
+2024-03,BYD/SONG PLUS,BYD Song Plus,direto,1450,1447,-3,3
+2024-03,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1444,1444,0,0
+2024-03,FORD/RANGER,Ford Ranger,direto,1395,1395,0,0
+2024-03,HYUNDAI/HB20S,Hyundai HB20S,direto,1221,1221,0,0
+2024-03,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,1161,1159,-2,2
+2024-03,PEUGEOT/208,Peugeot 208,direto,1129,1128,-1,1
+2024-03,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,1097,1097,0,0
+2024-03,RENAULT/OROCH,Renault Oroch,familia,1095,1095,0,0
+2024-03,TOYOTA/HILUX SW4,Toyota SW4,familia,1077,1076,-1,1
+2024-03,JEEP/COMMANDER,Jeep Commander,direto,1026,1026,0,0
+2024-03,HONDA/CITY,Honda City,direto,954,954,0,0
+2024-03,RENAULT/MASTER,Renault Master,direto,932,932,0,0
+2024-03,VW/TAOS,Volkswagen Taos,direto,930,930,0,0
+2024-03,HONDA/CITY HATCH,Honda City Hatchback,familia,912,912,0,0
+2024-03,NISSAN/FRONTIER,Nissan Frontier,direto,910,910,0,0
+2024-03,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,886,886,0,0
+2024-03,CITROEN/C3 AIRCROSS,Citroën C3 Aircross,familia,710,710,0,0
+2024-03,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,703,703,0,0
+2024-03,HONDA/ZR-V,Honda ZR-V,direto,619,619,0,0
+2024-03,RENAULT/KARDIAN,Renault Kardian,direto,616,616,0,0
+2024-03,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,615,615,0,0
+2024-03,GWM/ORA 03,GWM Ora 03,direto,608,608,0,0
+2024-03,BMW/X1,BMW X1,direto,502,502,0,0
+2024-03,NISSAN/SENTRA,Nissan Sentra,direto,500,500,0,0
+2024-03,GM/SPIN,Chevrolet Spin,direto,457,457,0,0
+2024-03,RENAULT/SANDERO,Renault Sandero,direto,396,396,0,0
+2024-03,BYD/SEAL,BYD Seal,direto,350,349,-1,1
+2024-03,FIAT/SCUDO,Fiat Scudo,direto,267,267,0,0
+2024-03,VW/AMAROK,Volkswagen Amarok,direto,263,263,0,0
+2024-03,FORD/MAVERICK,Ford Maverick,direto,261,261,0,0
+2024-03,FORD/TRANSIT,Ford Transit,direto,246,246,0,0
+2024-03,FIAT/DUCATO,Fiat Ducato,direto,203,203,0,0
+2024-03,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,192,192,0,0
+2024-03,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,191,191,0,0
+2024-03,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,160,160,0,0
+2024-03,CITROEN/JUMPY,Citroën Jumpy,direto,157,157,0,0
+2024-03,RAM/3500,Ram 3500,direto,136,136,0,0
+2024-03,RAM/CLASSIC,Ram Classic,direto,128,127,-1,1
+2024-03,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,120,120,0,0
+2024-03,RAM/2500,Ram 2500,direto,108,108,0,0
+2024-03,JEEP/GLADIATOR,Jeep Gladiator,direto,106,106,0,0
+2024-03,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER 417,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,104,106,2,2
+2024-03,HYUNDAI/HR,Hyundai HR,direto,95,95,0,0
+2024-03,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,76,76,0,0
+2024-03,RAM/1500,Ram 1500,direto,75,75,0,0
+2024-03,GM/SILVERADO,Chevrolet Silverado,direto,67,67,0,0
+2024-03,PEUGEOT/EXPERT,Peugeot Expert,direto,48,48,0,0
+2024-03,FORD/F150,Ford F-150,familia,41,41,0,0
+2024-03,PEUGEOT/BOXER,Peugeot Boxer,direto,19,19,0,0
+2024-03,JAC/IEV750,,sem_correspondencia,8,,,
+2024-03,EFFA/V25,Effa V25,direto,7,7,0,0
+2024-03,CITROEN/JUMPER,Citroën Jumper,direto,6,6,0,0
+2024-03,NISSAN/TOWNSTAR,,sem_correspondencia,4,,,
+2024-03,JAC/HUNTER,JAC Hunter,direto,3,3,0,0
+2024-03,BYD/T3,BYD T3,direto,3,3,0,0
+2024-03,CITROEN/BERLINGO,Citroën Berlingo,direto,2,2,0,0
+2024-03,GMC/HUMMER EV EDITION 1,,sem_correspondencia,2,,,
+2024-03,VW/KOMBI,Volkswagen Kombi,direto,2,0,-2,2
+2024-04,VW/POLO,Volkswagen Polo,direto,12434,12432,-2,2
+2024-04,FIAT/STRADA,Fiat Strada,direto,11497,11497,0,0
+2024-04,GM/ONIX,Chevrolet Onix,direto,9087,9086,-1,1
+2024-04,FIAT/ARGO,Fiat Argo,direto,8599,8599,0,0
+2024-04,HYUNDAI/HB20,Hyundai HB20,direto,8194,8193,-1,1
+2024-04,GM/ONIX PLUS,Chevrolet Onix Plus,direto,7049,7049,0,0
+2024-04,VW/T CROSS,Volkswagen T-Cross,familia,6224,6224,0,0
+2024-04,GM/TRACKER,Chevrolet Tracker,direto,5670,5670,0,0
+2024-04,FIAT/MOBI,Fiat Mobi,direto,5420,5420,0,0
+2024-04,VW/SAVEIRO,Volkswagen Saveiro,direto,5373,5373,0,0
+2024-04,HYUNDAI/CRETA,Hyundai Creta,direto,5335,5335,0,0
+2024-04,VW/NIVUS,Volkswagen Nivus,direto,5259,5259,0,0
+2024-04,RENAULT/KWID,Renault Kwid,direto,5192,5192,0,0
+2024-04,TOYOTA/HILUX,Toyota Hilux,direto,4792,4792,0,0
+2024-04,NISSAN/KICKS,Nissan Kicks,direto,4582,4582,0,0
+2024-04,JEEP/RENEGADE,Jeep Renegade,direto,4382,4382,0,0
+2024-04,HONDA/HR-V,Honda HR-V,direto,4285,4285,0,0
+2024-04,JEEP/COMPASS,Jeep Compass,direto,3914,3913,-1,1
+2024-04,FIAT/TORO,Fiat Toro,direto,3896,3896,0,0
+2024-04,FIAT/FASTBACK,Fiat Fastback,direto,3885,3885,0,0
+2024-04,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3754,3753,-1,1
+2024-04,FIAT/PULSE,Fiat Pulse,direto,3539,3539,0,0
+2024-04,FIAT/CRONOS,Fiat Cronos,direto,3403,3403,0,0
+2024-04,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,3143,3136,-7,7
+2024-04,TOYOTA/COROLLA,Toyota Corolla,direto,3104,3104,0,0
+2024-04,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,3026,3026,0,0
+2024-04,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,2731,2731,0,0
+2024-04,GM/MONTANA,Chevrolet Montana,direto,2534,2534,0,0
+2024-04,GM/S10,Chevrolet S10,familia,2473,2473,0,0
+2024-04,VW/VIRTUS,Volkswagen Virtus,direto,2456,2456,0,0
+2024-04,FORD/RANGER,Ford Ranger,direto,2382,2382,0,0
+2024-04,GM/SPIN,Chevrolet Spin,direto,2321,2321,0,0
+2024-04,TOYOTA/YARIS HB,Toyota Yaris,familia,2227,2226,-1,1
+2024-04,RENAULT/DUSTER,Renault Duster,direto,2070,2070,0,0
+2024-04,HYUNDAI/HB20S,Hyundai HB20S,direto,2065,2065,0,0
+2024-04,RAM/RAMPAGE,Ram Rampage,direto,1756,1756,0,0
+2024-04,BYD/SONG PLUS,BYD Song Plus,direto,1699,1697,-2,2
+2024-04,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,1670,1670,0,0
+2024-04,BYD/DOLPHIN,BYD Dolphin,direto,1619,1619,0,0
+2024-04,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,1609,1609,0,0
+2024-04,RENAULT/KARDIAN,Renault Kardian,direto,1581,1581,0,0
+2024-04,TOYOTA/HILUX SW4,Toyota SW4,familia,1561,1561,0,0
+2024-04,CITROEN/C3,Citroën C3,direto,1537,1536,-1,1
+2024-04,PEUGEOT/208,Peugeot 208,direto,1472,1472,0,0
+2024-04,FIAT/FIORINO,Fiat Fiorino,direto,1454,1454,0,0
+2024-04,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1257,1257,0,0
+2024-04,CITROEN/C3 AIRCROSS,Citroën C3 Aircross,familia,1120,1120,0,0
+2024-04,NISSAN/FRONTIER,Nissan Frontier,direto,1119,1119,0,0
+2024-04,RENAULT/OROCH,Renault Oroch,familia,1095,1119,24,24
+2024-04,JEEP/COMMANDER,Jeep Commander,direto,1093,1096,3,3
+2024-04,HONDA/CITY,Honda City,direto,1004,1004,0,0
+2024-04,HONDA/CITY HATCH,Honda City Hatchback,familia,1004,1004,0,0
+2024-04,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,991,991,0,0
+2024-04,RENAULT/MASTER,Renault Master,direto,853,853,0,0
+2024-04,VW/TAOS,Volkswagen Taos,direto,795,795,0,0
+2024-04,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,723,723,0,0
+2024-04,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,697,697,0,0
+2024-04,RENAULT/LOGAN,Renault Logan,direto,675,675,0,0
+2024-04,GWM/ORA 03,GWM Ora 03,direto,672,672,0,0
+2024-04,HONDA/ZR-V,Honda ZR-V,direto,544,544,0,0
+2024-04,FORD/TERRITORY,Ford Territory,direto,431,431,0,0
+2024-04,BMW/320I,BMW Série 3,familia,410,425,15,15
+2024-04,NISSAN/SENTRA,Nissan Sentra,direto,380,380,0,0
+2024-04,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180 + IVECO/DAILY 5516,Iveco Daily,grupo_divergente,309,309,0,0
+2024-04,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,255,255,0,0
+2024-04,FORD/TRANSIT,Ford Transit,direto,254,254,0,0
+2024-04,VW/AMAROK,Volkswagen Amarok,direto,247,247,0,0
+2024-04,FIAT/SCUDO,Fiat Scudo,direto,229,229,0,0
+2024-04,FORD/MAVERICK,Ford Maverick,direto,186,186,0,0
+2024-04,RAM/3500,Ram 3500,direto,150,150,0,0
+2024-04,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,146,146,0,0
+2024-04,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,144,144,0,0
+2024-04,RAM/CLASSIC,Ram Classic,direto,137,137,0,0
+2024-04,FIAT/DUCATO,Fiat Ducato,direto,125,125,0,0
+2024-04,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 417 + M.BENZ/SPRINTER 517,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,124,126,2,2
+2024-04,RAM/2500,Ram 2500,direto,118,118,0,0
+2024-04,FORD/ETRANSIT,Ford E-Transit,direto,102,102,0,0
+2024-04,CITROEN/JUMPY,Citroën Jumpy,direto,101,101,0,0
+2024-04,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,89,89,0,0
+2024-04,GM/SILVERADO,Chevrolet Silverado,direto,84,84,0,0
+2024-04,BYD/T3,BYD T3,direto,81,81,0,0
+2024-04,HYUNDAI/HR,Hyundai HR,direto,73,73,0,0
+2024-04,FORD/F150,Ford F-150,familia,67,67,0,0
+2024-04,PEUGEOT/EXPERT,Peugeot Expert,direto,44,44,0,0
+2024-04,FIAT/TITANO,Fiat Titano,direto,43,43,0,0
+2024-04,RAM/1500,Ram 1500,direto,32,32,0,0
+2024-04,CITROEN/JUMPER,Citroën Jumper,direto,14,14,0,0
+2024-04,JEEP/GLADIATOR,Jeep Gladiator,direto,14,14,0,0
+2024-04,EFFA/V25,Effa V25,direto,13,13,0,0
+2024-04,PEUGEOT/BOXER,Peugeot Boxer,direto,12,12,0,0
+2024-04,RENAULT/KANGOO,Renault Kangoo,direto,7,7,0,0
+2024-04,JAC/EJV5.5,JAC EJV5.5,direto,5,5,0,0
+2024-04,GM/D10,,sem_correspondencia,2,,,
+2024-08,FIAT/STRADA,Fiat Strada,direto,16423,16423,0,0
+2024-08,VW/POLO,Volkswagen Polo,direto,14274,14274,0,0
+2024-08,GM/ONIX,Chevrolet Onix,direto,9018,9018,0,0
+2024-08,FIAT/ARGO,Fiat Argo,direto,7768,7768,0,0
+2024-08,VW/T CROSS,Volkswagen T-Cross,familia,7118,7118,0,0
+2024-08,HYUNDAI/HB20,Hyundai HB20,direto,7103,7103,0,0
+2024-08,GM/TRACKER,Chevrolet Tracker,direto,6416,6416,0,0
+2024-08,HYUNDAI/CRETA,Hyundai Creta,direto,5962,5962,0,0
+2024-08,FIAT/TORO,Fiat Toro,direto,5549,5549,0,0
+2024-08,VW/SAVEIRO,Volkswagen Saveiro,direto,5519,5519,0,0
+2024-08,JEEP/RENEGADE,Jeep Renegade,direto,5517,5517,0,0
+2024-08,NISSAN/KICKS,Nissan Kicks,direto,5355,5355,0,0
+2024-08,GM/ONIX PLUS,Chevrolet Onix Plus,direto,4843,4843,0,0
+2024-08,FIAT/MOBI,Fiat Mobi,direto,4771,4771,0,0
+2024-08,TOYOTA/HILUX,Toyota Hilux,direto,4730,4730,0,0
+2024-08,RENAULT/KWID,Renault Kwid,direto,4626,4626,0,0
+2024-08,HONDA/HR-V,Honda HR-V,direto,4542,4542,0,0
+2024-08,VW/NIVUS,Volkswagen Nivus,direto,4458,4458,0,0
+2024-08,FIAT/FASTBACK,Fiat Fastback,direto,4408,4408,0,0
+2024-08,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,4318,4318,0,0
+2024-08,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,4016,4016,0,0
+2024-08,JEEP/COMPASS,Jeep Compass,direto,4005,4005,0,0
+2024-08,FIAT/CRONOS,Fiat Cronos,direto,3759,3759,0,0
+2024-08,HYUNDAI/HB20S,Hyundai HB20S,direto,3592,3592,0,0
+2024-08,FIAT/PULSE,Fiat Pulse,direto,3554,3554,0,0
+2024-08,TOYOTA/COROLLA,Toyota Corolla,direto,3515,3515,0,0
+2024-08,VW/VIRTUS,Volkswagen Virtus,direto,2926,2926,0,0
+2024-08,FORD/RANGER,Ford Ranger,direto,2782,2782,0,0
+2024-08,GM/SPIN,Chevrolet Spin,direto,2634,2634,0,0
+2024-08,BYD/SONG,BYD Song L + BYD Song Plus + BYD Song Pro,grupo_familia,2516,2514,-2,2
+2024-08,TOYOTA/YARIS HB,Toyota Yaris,familia,2392,2392,0,0
+2024-08,GM/MONTANA,Chevrolet Montana,direto,2362,2362,0,0
+2024-08,TOYOTA/YARIS SEDAN,Toyota Yaris Sedan,familia,2347,2347,0,0
+2024-08,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,2298,2295,-3,3
+2024-08,RENAULT/KARDIAN,Renault Kardian,direto,2263,2263,0,0
+2024-08,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,2112,2112,0,0
+2024-08,GM/S10,Chevrolet S10,familia,2098,2098,0,0
+2024-08,RAM/RAMPAGE,Ram Rampage,direto,2059,2059,0,0
+2024-08,PEUGEOT/208,Peugeot 208,direto,1914,1914,0,0
+2024-08,CITROEN/C3,Citroën C3,direto,1899,1899,0,0
+2024-08,FIAT/FIORINO,Fiat Fiorino,direto,1856,1856,0,0
+2024-08,HONDA/CITY,Honda City,direto,1767,1767,0,0
+2024-08,JEEP/COMMANDER,Jeep Commander,direto,1673,1673,0,0
+2024-08,VW/TAOS,Volkswagen Taos,direto,1664,1664,0,0
+2024-08,HONDA/CITY HATCH,Honda City Hatchback,familia,1543,1543,0,0
+2024-08,TOYOTA/HILUX SW4,Toyota SW4,familia,1361,1361,0,0
+2024-08,BYD/DOLPHIN,BYD Dolphin,direto,1056,1054,-2,2
+2024-08,CITROEN/C3 AIRCROSS,Citroën C3 Aircross,familia,1049,1049,0,0
+2024-08,RENAULT/MASTER,Renault Master,direto,1022,1022,0,0
+2024-08,RENAULT/DUSTER,Renault Duster,direto,1019,1019,0,0
+2024-08,RENAULT/OROCH,Renault Oroch,familia,970,970,0,0
+2024-08,MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,934,934,0,0
+2024-08,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,868,868,0,0
+2024-08,NISSAN/FRONTIER,Nissan Frontier,direto,857,857,0,0
+2024-08,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,717,717,0,0
+2024-08,FIAT/TITANO,Fiat Titano,direto,690,690,0,0
+2024-08,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,613,613,0,0
+2024-08,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,599,599,0,0
+2024-08,FIAT/SCUDO,Fiat Scudo,direto,527,527,0,0
+2024-08,FORD/MAVERICK,Ford Maverick,direto,501,501,0,0
+2024-08,NISSAN/SENTRA,Nissan Sentra,direto,485,485,0,0
+2024-08,VW/AMAROK,Volkswagen Amarok,direto,479,479,0,0
+2024-08,FORD/TERRITORY,Ford Territory,direto,469,469,0,0
+2024-08,RENAULT/SANDERO,Renault Sandero,direto,406,406,0,0
+2024-08,BYD/KING,BYD King,direto,384,384,0,0
+2024-08,GWM/ORA 03,GWM Ora 03,direto,382,382,0,0
+2024-08,RENAULT/LOGAN,Renault Logan,direto,373,373,0,0
+2024-08,FORD/TRANSIT,Ford Transit,direto,337,337,0,0
+2024-08,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,333,333,0,0
+2024-08,HYUNDAI/HR,Hyundai HR,direto,257,257,0,0
+2024-08,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,245,245,0,0
+2024-08,M.BENZ/SPRINTER 315 + M.BENZ/SPRINTER 517 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 417,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,193,193,0,0
+2024-08,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,191,191,0,0
+2024-08,RENAULT/KANGOO,Renault Kangoo,direto,188,188,0,0
+2024-08,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,158,158,0,0
+2024-08,RAM/2500,Ram 2500,direto,147,147,0,0
+2024-08,FIAT/DUCATO,Fiat Ducato,direto,127,127,0,0
+2024-08,RAM/3500,Ram 3500,direto,126,126,0,0
+2024-08,PEUGEOT/EXPERT,Peugeot Expert,direto,102,102,0,0
+2024-08,RAM/1500,Ram 1500,direto,93,93,0,0
+2024-08,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,61,61,0,0
+2024-08,CITROEN/JUMPY,Citroën Jumpy,direto,60,60,0,0
+2024-08,GM/SILVERADO,Chevrolet Silverado,direto,57,57,0,0
+2024-08,RAM/CLASSIC,Ram Classic,direto,39,39,0,0
+2024-08,CITROEN/JUMPER,Citroën Jumper,direto,29,29,0,0
+2024-08,PEUGEOT/BOXER,Peugeot Boxer,direto,15,15,0,0
+2024-08,JAC/EJV12,JAC E-JV 12,direto,15,15,0,0
+2024-08,FORD/F150,Ford F-150,familia,14,14,0,0
+2024-08,EFFA/V25,Effa V25,direto,9,9,0,0
+2024-08,VW/KOMBI,Volkswagen Kombi,direto,8,0,-8,8
+2024-08,ARROW/ONE,,sem_correspondencia,7,,,
+2024-08,RENAULT/KANGOO E-TECH,Renault Kangoo E-Tech,direto,4,4,0,0
+2024-08,HITECH/ECOCARGO,,sem_correspondencia,3,,,
+2025-06,VW/POLO,Volkswagen Polo,direto,11492,11492,0,0
+2025-06,FIAT/STRADA,Fiat Strada,direto,11474,11474,0,0
+2025-06,VW/T CROSS,Volkswagen T-Cross,familia,8629,8629,0,0
+2025-06,FIAT/ARGO,Fiat Argo,direto,7235,7235,0,0
+2025-06,HYUNDAI/HB20,Hyundai HB20,direto,6917,6917,0,0
+2025-06,GM/ONIX,Chevrolet Onix,direto,6782,6782,0,0
+2025-06,HYUNDAI/CRETA,Hyundai Creta,direto,6415,6415,0,0
+2025-06,FIAT/MOBI,Fiat Mobi,direto,6347,6347,0,0
+2025-06,HONDA/HR-V,Honda HR-V,direto,6179,6179,0,0
+2025-06,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,5335,5335,0,0
+2025-06,RENAULT/KWID,Renault Kwid,direto,5324,5325,1,1
+2025-06,GM/TRACKER,Chevrolet Tracker,direto,4993,4993,0,0
+2025-06,FIAT/FASTBACK,Fiat Fastback,direto,4930,4930,0,0
+2025-06,VW/SAVEIRO,Volkswagen Saveiro,direto,4849,4849,0,0
+2025-06,VW/NIVUS,Volkswagen Nivus,direto,4731,4791,60,60
+2025-06,TOYOTA/HILUX,Toyota Hilux,direto,4576,4576,0,0
+2025-06,JEEP/COMPASS,Jeep Compass,direto,4546,4546,0,0
+2025-06,FIAT/PULSE,Fiat Pulse,direto,3823,3823,0,0
+2025-06,VW/VIRTUS,Volkswagen Virtus,direto,3719,3719,0,0
+2025-06,GM/ONIX PLUS,Chevrolet Onix Plus,direto,3494,3494,0,0
+2025-06,FIAT/TORO,Fiat Toro,direto,3414,3414,0,0
+2025-06,JEEP/RENEGADE,Jeep Renegade,direto,3411,3411,0,0
+2025-06,NISSAN/KICKS,Nissan Kicks,direto,3394,3394,0,0
+2025-06,TOYOTA/COROLLA,Toyota Corolla,direto,3004,3004,0,0
+2025-06,FORD/RANGER,Ford Ranger,direto,2961,2961,0,0
+2025-06,BYD/SONG,BYD Song L + BYD Song Plus + BYD Song Pro,grupo_familia,2805,2805,0,0
+2025-06,GM/S10,Chevrolet S10,familia,2612,2612,0,0
+2025-06,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,2589,2589,0,0
+2025-06,VW/TERA,Volkswagen Tera,direto,2555,2555,0,0
+2025-06,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,2497,2497,0,0
+2025-06,HYUNDAI/HB20S,Hyundai HB20S,direto,2241,2241,0,0
+2025-06,FIAT/FIORINO,Fiat Fiorino,direto,2224,2224,0,0
+2025-06,RAM/RAMPAGE,Ram Rampage,direto,2000,2000,0,0
+2025-06,GM/SPIN,Chevrolet Spin,direto,1975,1975,0,0
+2025-06,FIAT/CRONOS,Fiat Cronos,direto,1919,1919,0,0
+2025-06,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,1913,1913,0,0
+2025-06,GM/MONTANA,Chevrolet Montana,direto,1692,1692,0,0
+2025-06,CITROEN/BASALT,Citroën Basalt,direto,1565,1565,0,0
+2025-06,BYD/DOLPHIN,BYD Dolphin,direto,1490,1490,0,0
+2025-06,HONDA/CITY,Honda City,direto,1453,1453,0,0
+2025-06,RENAULT/DUSTER,Renault Duster,direto,1426,1426,0,0
+2025-06,TOYOTA/HILUX SW4,Toyota SW4,familia,1343,1343,0,0
+2025-06,MITSUBISHI/TRITON + MITSUBISHI/L200,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1326,1326,0,0
+2025-06,RENAULT/KARDIAN,Renault Kardian,direto,1240,1240,0,0
+2025-06,HONDA/CITY HATCH,Honda City Hatchback,familia,1205,1206,1,1
+2025-06,JEEP/COMMANDER,Jeep Commander,direto,1194,1194,0,0
+2025-06,CITROEN/C3,Citroën C3,direto,1146,1146,0,0
+2025-06,RENAULT/MASTER,Renault Master,direto,1080,1080,0,0
+2025-06,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,1062,1062,0,0
+2025-06,NISSAN/VERSA,Nissan V-Drive + Nissan Versa,grupo_familia,949,949,0,0
+2025-06,RENAULT/OROCH,Renault Oroch,familia,907,907,0,0
+2025-06,VW/TAOS,Volkswagen Taos,direto,889,889,0,0
+2025-06,PEUGEOT/2008,Peugeot 2008,direto,869,869,0,0
+2025-06,MITSUBISHI/ECLIPSE CROSS,Mitsubishi Eclipse Cross,familia,833,833,0,0
+2025-06,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,822,822,0,0
+2025-06,BYD/KING,BYD King,direto,797,797,0,0
+2025-06,PEUGEOT/208,Peugeot 208,direto,796,796,0,0
+2025-06,BYD/YUAN,,sem_correspondencia,743,,,
+2025-06,CITROEN/C3 AIRCROSS,Citroën C3 Aircross,familia,636,636,0,0
+2025-06,NISSAN/SENTRA,Nissan Sentra,direto,524,524,0,0
+2025-06,IVECO/DAILY + IVECO/DAILY 30-130 + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,421,422,1,1
+2025-06,RENAULT/KANGOO,Renault Kangoo,direto,418,418,0,0
+2025-06,JAECOO/7,Jaecoo 7,direto,381,381,0,0
+2025-06,FORD/BRONCO,Ford Bronco,direto,378,378,0,0
+2025-06,HYUNDAI/HR,Hyundai HR,direto,349,349,0,0
+2025-06,NISSAN/FRONTIER,Nissan Frontier,direto,313,313,0,0
+2025-06,FORD/MAVERICK,Ford Maverick,direto,242,242,0,0
+2025-06,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,207,207,0,0
+2025-06,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,198,198,0,0
+2025-06,KIA/K2500 + KIA/UK2500,Kia Bongo + Kia Bongo K2500,grupo_familia,198,198,0,0
+2025-06,FIAT/TITANO,Fiat Titano,direto,170,170,0,0
+2025-06,FORD/TRANSIT,Ford Transit,direto,167,167,0,0
+2025-06,FIAT/DUCATO,Fiat Ducato,direto,150,150,0,0
+2025-06,FIAT/SCUDO,Fiat Scudo,direto,144,144,0,0
+2025-06,M.BENZ/SPRINTER 315 + M.BENZ/ESPRINTER 320 + M.BENZ/SPRINTER 317 + M.BENZ/SPRINTER + M.BENZ/SPRINTER 517,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,138,162,24,24
+2025-06,RAM/3500,Ram 3500,direto,103,103,0,0
+2025-06,RAM/1500,Ram 1500,direto,93,93,0,0
+2025-06,BYD/SHARK,BYD Shark,direto,86,86,0,0
+2025-06,FORD/F150,Ford F-150,familia,65,65,0,0
+2025-06,GM/SILVERADO,Chevrolet Silverado,direto,63,63,0,0
+2025-06,RAM/2500,Ram 2500,direto,55,55,0,0
+2025-06,SHINERAY/P TRUCKS,,sem_correspondencia,52,,,
+2025-06,FOTON/TUNLAND,Foton Tunland,direto,45,45,0,0
+2025-06,PEUGEOT/EXPERT,Peugeot Expert,direto,41,41,0,0
+2025-06,JAC/HUNTER,JAC Hunter,direto,41,41,0,0
+2025-06,PEUGEOT/PARTNER,Peugeot Partner + Peugeot Partner Rapid,grupo_familia,33,33,0,0
+2025-06,CITROEN/JUMPY,Citroën Jumpy,direto,32,32,0,0
+2025-06,PEUGEOT/BOXER,Peugeot Boxer,direto,25,25,0,0
+2025-06,CITROEN/JUMPER,Citroën Jumper,direto,22,22,0,0
+2025-06,VW/AMAROK,Volkswagen Amarok,direto,10,10,0,0
+2025-06,EFFA/V25,Effa V25,direto,10,12,2,2
+2026-08,FIAT/STRADA,Fiat Strada,direto,13798,13798,0,0
+2026-08,VW/POLO,Volkswagen Polo,direto,10472,10472,0,0
+2026-08,VW/TERA,Volkswagen Tera,direto,10338,10338,0,0
+2026-08,FIAT/ARGO,Fiat Argo,direto,8811,8811,0,0
+2026-08,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,8299,8299,0,0
+2026-08,GM/ONIX,Chevrolet Onix,direto,7635,7635,0,0
+2026-08,HYUNDAI/CRETA,Hyundai Creta,direto,7354,7354,0,0
+2026-08,VW/T CROSS,Volkswagen T-Cross,familia,6815,6815,0,0
+2026-08,BYD/DOLPHIN,BYD Dolphin,direto,6740,6740,0,0
+2026-08,BYD/SONG,BYD Song L + BYD Song Plus + BYD Song Pro,grupo_familia,6724,6724,0,0
+2026-08,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,6433,6433,0,0
+2026-08,GEELY/EX2,Geely EX2,familia,5804,5804,0,0
+2026-08,FIAT/TORO,Fiat Toro,direto,5707,5707,0,0
+2026-08,FIAT/MOBI,Fiat Mobi,direto,5587,5587,0,0
+2026-08,GM/TRACKER,Chevrolet Tracker,direto,5326,5326,0,0
+2026-08,HYUNDAI/HB20,Hyundai HB20,direto,5309,5309,0,0
+2026-08,VW/SAVEIRO,Volkswagen Saveiro,direto,5295,5295,0,0
+2026-08,FIAT/FASTBACK,Fiat Fastback,direto,5133,5133,0,0
+2026-08,GM/ONIX PLUS,Chevrolet Onix Plus,direto,4944,4944,0,0
+2026-08,FIAT/PULSE,Fiat Pulse,direto,4775,4775,0,0
+2026-08,JEEP/COMPASS,Jeep Compass,direto,4547,4547,0,0
+2026-08,RENAULT/KWID,Renault Kwid,direto,4437,4436,-1,1
+2026-08,TOYOTA/YARIS CROSS,Toyota Yaris Cross,direto,4414,4414,0,0
+2026-08,TOYOTA/HILUX,Toyota Hilux,direto,3471,3471,0,0
+2026-08,HONDA/WR-V,Honda WR-V,direto,3445,3445,0,0
+2026-08,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,3398,3398,0,0
+2026-08,OMODA JAECOO/OMODA 5,Omoda 5,familia,3344,3344,0,0
+2026-08,HONDA/HR-V,Honda HR-V,direto,3279,3279,0,0
+2026-08,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3265,3265,0,0
+2026-08,VW/NIVUS,Volkswagen Nivus,direto,3259,3259,0,0
+2026-08,NISSAN/KAIT,Nissan Kait,direto,3194,3194,0,0
+2026-08,FORD/RANGER,Ford Ranger,direto,3130,3130,0,0
+2026-08,HYUNDAI/I20,Hyundai i20,direto,3042,3042,0,0
+2026-08,JEEP/RENEGADE,Jeep Renegade,direto,3039,3039,0,0
+2026-08,VW/VIRTUS,Volkswagen Virtus,direto,2864,2864,0,0
+2026-08,GM/S10,Chevrolet S10,familia,2759,2759,0,0
+2026-08,NISSAN/KICKS,Nissan Kicks,direto,2676,2676,0,0
+2026-08,GM/SONIC,Chevrolet Sonic,direto,2651,2651,0,0
+2026-08,RAM/RAMPAGE,Ram Rampage,direto,2303,2303,0,0
+2026-08,OMODA JAECOO/JAECOO 7,Jaecoo 7,familia,2287,2287,0,0
+2026-08,FIAT/CRONOS,Fiat Cronos,direto,2066,2066,0,0
+2026-08,FIAT/FIORINO,Fiat Fiorino,direto,1845,1845,0,0
+2026-08,GM/SPIN,Chevrolet Spin,direto,1636,1636,0,0
+2026-08,GM/MONTANA,Chevrolet Montana,direto,1587,1587,0,0
+2026-08,HONDA/CITY,Honda City,direto,1479,1479,0,0
+2026-08,HONDA/CITY HATCH,Honda City Hatchback,familia,1447,1447,0,0
+2026-08,BYD/KING,BYD King,direto,1433,1433,0,0
+2026-08,RENAULT/KARDIAN,Renault Kardian,direto,1414,1414,0,0
+2026-08,GEELY/EX5 EM-I,Geely EX5,familia,1346,1720,374,374
+2026-08,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,1324,1324,0,0
+2026-08,VW/TAOS,Volkswagen Taos,direto,1295,1295,0,0
+2026-08,CAOA CHERY/TIGGO 8,Caoa Chery Tiggo 8,familia,1290,1290,0,0
+2026-08,RENAULT/MASTER,Renault Master,direto,1267,1267,0,0
+2026-08,MITSUBISHI/TRITON,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1225,1226,1,1
+2026-08,HYUNDAI/HB20S,Hyundai HB20S,direto,1216,1216,0,0
+2026-08,RENAULT/DUSTER,Renault Duster,direto,1165,1165,0,0
+2026-08,JEEP/COMMANDER,Jeep Commander,direto,1091,1091,0,0
+2026-08,TOYOTA/HILUX SW4,Toyota SW4,familia,1064,1064,0,0
+2026-08,JETOUR/T2,Jetour T2,direto,1036,1036,0,0
+2026-08,CITROEN/C3,Citroën C3,direto,981,981,0,0
+2026-08,GAC/AION UT,GAC Aion UT,direto,979,979,0,0
+2026-08,RENAULT/OROCH,Renault Oroch,familia,850,850,0,0
+2026-08,RAM/DAKOTA,Ram Dakota,direto,634,634,0,0
+2026-08,GWM/POER,GWM Poer,familia,621,621,0,0
+2026-08,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,573,573,0,0
+2026-08,IVECO/DAILY + IVECO/DAILY 30-130,Iveco Daily,grupo_divergente,514,528,14,14
+2026-08,VW/AMAROK,Volkswagen Amarok,direto,492,492,0,0
+2026-08,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,381,381,0,0
+2026-08,FIAT/DUCATO,Fiat Ducato,direto,354,354,0,0
+2026-08,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,350,351,1,1
+2026-08,FORD/MAVERICK,Ford Maverick,direto,287,288,1,1
+2026-08,FIAT/TITANO,Fiat Titano,direto,258,258,0,0
+2026-08,M.BENZ/SPRINTER 417 + M.BENZ/SPRINTER 317 + M.BENZ/ESPRINTER 320,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,248,809,561,561
+2026-08,PEUGEOT/EXPERT,Peugeot Expert,direto,235,235,0,0
+2026-08,RENAULT/KANGOO,Renault Kangoo,direto,223,223,0,0
+2026-08,FORD/TRANSIT,Ford Transit,direto,204,203,-1,1
+2026-08,RAM/3500,Ram 3500,direto,187,187,0,0
+2026-08,CITROEN/JUMPY,Citroën Jumpy,direto,180,180,0,0
+2026-08,RAM/2500,Ram 2500,direto,153,153,0,0
+2026-08,TOYOTA/HIACE,Toyota Hiace,direto,131,131,0,0
+2026-08,FIAT/SCUDO,Fiat Scudo,direto,128,128,0,0
+2026-08,FOTON/AUMARK S 315,,sem_correspondencia,106,,,
+2026-08,FORD/F150,Ford F-150,familia,96,96,0,0
+2026-08,RAM/1500,Ram 1500,direto,91,91,0,0
+2026-08,FOTON/TUNLAND,Foton Tunland,direto,53,53,0,0
+2026-08,BYD/SHARK,BYD Shark,direto,40,40,0,0
+2026-08,JAC/HUNTER,JAC Hunter,direto,35,35,0,0
+2026-08,PEUGEOT/BOXER,Peugeot Boxer,direto,34,34,0,0
+2026-08,GM/SILVERADO,Chevrolet Silverado,direto,33,33,0,0
+2026-08,HITECH E/NEW DELIVERY,,sem_correspondencia,29,,,
+2026-08,CITROEN/JUMPER,Citroën Jumper,direto,27,27,0,0
+2026-08,SHINERAY/TLUX,,sem_correspondencia,23,,,
+2026-08,FOTON/EVIEW CONNECT,,sem_correspondencia,20,,,
+2026-08,NISSAN/FRONTIER,Nissan Frontier,direto,19,19,0,0
+2026-08,FEVER/ORCA,,sem_correspondencia,18,,,
+2026-09,FIAT/STRADA,Fiat Strada,direto,16002,16002,0,0
+2026-09,VW/POLO,Volkswagen Polo,direto,11095,11095,0,0
+2026-09,BYD/DOLPHIN MINI,BYD Dolphin Mini,direto,9385,9385,0,0
+2026-09,VW/T CROSS,Volkswagen T-Cross,familia,9339,9339,0,0
+2026-09,VW/TERA,Volkswagen Tera,direto,8725,8725,0,0
+2026-09,FIAT/ARGO,Fiat Argo,direto,8603,8603,0,0
+2026-09,FIAT/PULSE,Fiat Pulse,direto,7150,7150,0,0
+2026-09,GM/ONIX,Chevrolet Onix,direto,7133,7133,0,0
+2026-09,GWM/HAVAL H6,GWM Haval H6 + GWM Haval H6 GT,grupo_familia,6433,6433,0,0
+2026-09,FIAT/MOBI,Fiat Mobi,direto,6395,6395,0,0
+2026-09,HYUNDAI/HB20,Hyundai HB20,direto,6314,6314,0,0
+2026-09,RENAULT/KWID,Renault Kwid,direto,6142,6150,8,8
+2026-09,FIAT/TORO,Fiat Toro,direto,5539,5539,0,0
+2026-09,GM/ONIX PLUS,Chevrolet Onix Plus,direto,5350,5350,0,0
+2026-09,TOYOTA/YARIS CROSS,Toyota Yaris Cross,direto,5288,5288,0,0
+2026-09,HYUNDAI/CRETA,Hyundai Creta,direto,5092,5092,0,0
+2026-09,FIAT/FASTBACK,Fiat Fastback,direto,4947,4947,0,0
+2026-09,VW/SAVEIRO,Volkswagen Saveiro,direto,4838,4838,0,0
+2026-09,GM/TRACKER,Chevrolet Tracker,direto,4530,4530,0,0
+2026-09,BYD/DOLPHIN,BYD Dolphin,direto,4132,4132,0,0
+2026-09,CAOA CHERY/TIGGO 7,Caoa Chery Tiggo 7,familia,4102,4102,0,0
+2026-09,BYD/SONG PRO,BYD Song Pro,direto,3963,3963,0,0
+2026-09,HONDA/HR-V,Honda HR-V,direto,3938,3938,0,0
+2026-09,JEEP/COMPASS,Jeep Compass,direto,3867,3867,0,0
+2026-09,JEEP/RENEGADE,Jeep Renegade,direto,3669,3669,0,0
+2026-09,OMODA JAECOO/OMODA 5,Omoda 5,familia,3616,3616,0,0
+2026-09,FORD/RANGER,Ford Ranger,direto,3465,3466,1,1
+2026-09,TOYOTA/COROLLA CROSS,Toyota Corolla Cross,direto,3359,3359,0,0
+2026-09,TOYOTA/HILUX,Toyota Hilux,direto,3310,3310,0,0
+2026-09,NISSAN/KAIT,Nissan Kait,direto,3060,3060,0,0
+2026-09,VW/NIVUS,Volkswagen Nivus,direto,3060,3060,0,0
+2026-09,HONDA/WR-V,Honda WR-V,direto,2994,2994,0,0
+2026-09,CAOA CHERY/TIGGO 5X,Caoa Chery Tiggo 5X,familia,2882,2882,0,0
+2026-09,NISSAN/KICKS,Nissan Kicks,direto,2785,2785,0,0
+2026-09,GEELY/EX2,Geely EX2,familia,2724,2724,0,0
+2026-09,GM/SONIC,Chevrolet Sonic,direto,2713,2713,0,0
+2026-09,GM/S10,Chevrolet S10,familia,2684,2684,0,0
+2026-09,OMODA JAECOO/JAECOO 7,Jaecoo 7,familia,2614,2614,0,0
+2026-09,GM/SPIN,Chevrolet Spin,direto,2379,2379,0,0
+2026-09,VW/VIRTUS,Volkswagen Virtus,direto,2315,2315,0,0
+2026-09,FIAT/FIORINO,Fiat Fiorino,direto,2049,2049,0,0
+2026-09,HYUNDAI/HB20S,Hyundai HB20S,direto,2013,2013,0,0
+2026-09,RAM/RAMPAGE,Ram Rampage,direto,1952,1952,0,0
+2026-09,BYD/SONG PLUS,BYD Song Plus,direto,1929,1929,0,0
+2026-09,JEEP/AVENGER,Jeep Avenger,direto,1867,1867,0,0
+2026-09,FIAT/CRONOS,Fiat Cronos,direto,1776,1776,0,0
+2026-09,VW/TAOS,Volkswagen Taos,direto,1739,1739,0,0
+2026-09,BYD/KING,BYD King,direto,1666,1666,0,0
+2026-09,GEELY/EX5 EM-I,Geely EX5,familia,1572,1967,395,395
+2026-09,RENAULT/MASTER,Renault Master,direto,1569,1569,0,0
+2026-09,HONDA/CITY HATCH,Honda City Hatchback,familia,1479,1479,0,0
+2026-09,GAC/AION UT,GAC Aion UT,direto,1471,1471,0,0
+2026-09,HYUNDAI/I20,Hyundai i20,direto,1404,1404,0,0
+2026-09,RENAULT/DUSTER,Renault Duster,direto,1369,1369,0,0
+2026-09,GM/MONTANA,Chevrolet Montana,direto,1335,1335,0,0
+2026-09,CITROEN/C3,Citroën C3,direto,1311,1311,0,0
+2026-09,RENAULT/KARDIAN,Renault Kardian,direto,1213,1213,0,0
+2026-09,HONDA/CITY,Honda City,direto,1188,1188,0,0
+2026-09,TOYOTA/HILUX SW4,Toyota SW4,familia,1117,1117,0,0
+2026-09,MITSUBISHI/TRITON,Mitsubishi L200 Triton + Mitsubishi Triton,grupo_familia,1111,1111,0,0
+2026-09,JEEP/COMMANDER,Jeep Commander,direto,1053,1053,0,0
+2026-09,IVECO/DAILY 30-130 + IVECO/DAILY + IVECO/DAILY 35-180,Iveco Daily,grupo_divergente,874,874,0,0
+2026-09,RENAULT/OROCH,Renault Oroch,familia,722,722,0,0
+2026-09,FIAT/DUCATO,Fiat Ducato,direto,700,700,0,0
+2026-09,RAM/DAKOTA,Ram Dakota,direto,673,673,0,0
+2026-09,GWM/POER,GWM Poer,familia,649,649,0,0
+2026-09,VW/AMAROK,Volkswagen Amarok,direto,436,436,0,0
+2026-09,EFFA/V21 + EFFA/V22,Effa V21 + Effa V22,grupo_familia,418,418,0,0
+2026-09,VW TRUCK E BUS/EXPRESS,Volkswagen Express,direto,411,411,0,0
+2026-09,KIA/K2500,Kia Bongo + Kia Bongo K2500,grupo_familia,397,398,1,1
+2026-09,FORD/MAVERICK,Ford Maverick,direto,367,367,0,0
+2026-09,RENAULT/KANGOO,Renault Kangoo,direto,367,367,0,0
+2026-09,PEUGEOT/EXPERT,Peugeot Expert,direto,290,290,0,0
+2026-09,FIAT/TITANO,Fiat Titano,direto,270,270,0,0
+2026-09,CITROEN/JUMPY,Citroën Jumpy,direto,217,218,1,1
+2026-09,FORD/TRANSIT,Ford Transit,direto,203,202,-1,1
+2026-09,RAM/2500,Ram 2500,direto,185,185,0,0
+2026-09,M.BENZ/SPRINTER 317 + M.BENZ/SPRINTER 417 + M.BENZ/ESPRINTER 320 + M.BENZ/SPRINTER,Mercedes-Benz E-Sprinter + Mercedes-Benz Sprinter,grupo_divergente,185,718,533,533
+2026-09,RAM/3500,Ram 3500,direto,156,156,0,0
+2026-09,FIAT/SCUDO,Fiat Scudo,direto,153,153,0,0
+2026-09,TOYOTA/HIACE,Toyota Hiace,direto,145,145,0,0
+2026-09,JAC/EJT3.5,JAC E-J T35,direto,111,111,0,0
+2026-09,FOTON/AUMARK S 315,,sem_correspondencia,100,,,
+2026-09,FORD/F150,Ford F-150,familia,79,82,3,3
+2026-09,RAM/1500,Ram 1500,direto,78,78,0,0
+2026-09,PEUGEOT/BOXER,Peugeot Boxer,direto,58,58,0,0
+2026-09,FOTON/TUNLAND,Foton Tunland,direto,50,50,0,0
+2026-09,BYD/SHARK,BYD Shark,direto,47,47,0,0
+2026-09,CITROEN/JUMPER,Citroën Jumper,direto,23,23,0,0
+2026-09,GM/SILVERADO,Chevrolet Silverado,direto,17,19,2,2
+2026-09,FEVER/ORCA,,sem_correspondencia,15,,,
+2026-09,SHINERAY/TLUX,,sem_correspondencia,14,,,
+2026-09,FOTON/EVIEW CONNECT,,sem_correspondencia,14,,,
+2026-09,KIA/TASMAN,Kia Tasman,direto,12,10,-2,2

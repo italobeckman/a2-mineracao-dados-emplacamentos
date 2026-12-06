@@ -1,0 +1,89 @@
+{
+  "gerado_em_utc": "2026-11-30T15:16:07+00:00",
+  "modo_disponibilidade": "reconstrucao",
+  "busca": "completa",
+  "validacao_interna": [
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08"
+  ],
+  "teste_externo": [
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "inicios": {
+    "curto": "2021-02",
+    "curto_atributos_longos": "2021-02",
+    "longo": "2009-02"
+  },
+  "sha256_entradas": {
+    "dados_autoo/painel/painel_reconstrucao.csv": "70f0c868d6fdf288b26e948832718b256a96165c1696990a45b010256397c972",
+    "dados_autoo/painel/painel_reconstrucao_treino_desde_2020.csv": "09ad654ab633b59be125bd4b2073af53e10f557d608e7f2d9471ba5863ac6402",
+    "dados_autoo/painel/mercado_mensal_reconstrucao.csv": "9d8ebc13b8e7584ef9c5156352c1ec7386d5ac146626fc6a434584819ca1931d",
+    "dados_autoo/painel/mercado_mensal_reconstrucao_treino_desde_2020.csv": "64d76ab797c16efc2f24aa5adec1e6e2b267fb186db1fe2fbc1813e1a1a093d1",
+    "dados_autoo/painel/esquema.json": "fcfa0fdf02557d629305b458ceb2beb38dcc86f5bb892612ee2df5f5be4ad419"
+  },
+  "motivos_indisponibilidade": {},
+  "escolhas_validacao": {
+    "total_direto": {
+      "metodo": "A__longo__ridge__hiperparametros_e_calibracao",
+      "mae": 14297.993978547358,
+      "wmape_pct": 7.007694613715454,
+      "n": 18,
+      "unidades_reais": 3672590.0
+    },
+    "total_nacional": {
+      "metodo": "B__curto__catboost__hiperparametros",
+      "mae": 11919.213462507709,
+      "wmape_pct": 5.722209733923127,
+      "n": 18,
+      "unidades_reais": 3749353.0
+    },
+    "modelo": {
+      "metodo": "B__longo__catboost__hiperparametros_e_calibracao",
+      "mae": 324.2486670169436,
+      "wmape_pct": 20.438863694129335,
+      "n": 2315,
+      "unidades_reais": 3672590.0
+    },
+    "total_soma": {
+      "metodo": "B__longo__ridge__padrao",
+      "wmape_pct": 6.783931722869067,
+      "mae": 13841.444336717615,
+      "n": 18.0,
+      "unidades_reais": 3672590.0
+    }
+  },
+  "versoes": {
+    "python": "3.14.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "catboost": "1.2.10"
+  }
+}

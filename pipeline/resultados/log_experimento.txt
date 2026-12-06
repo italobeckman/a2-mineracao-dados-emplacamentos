@@ -1,0 +1,37 @@
+Dataset: 30286 registros, 221 meses
+/home/italob/Documentos/s.i/mineracao de dados/a2/.venv/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+     familia cenario                                            params      n        MAE       RMSE   WMAPE_%       R2
+    CatBoost       B {"profundidade": 8, "taxa": 0.03, "arvores": 600} 1565.0 321.823640 623.010395 20.285995 0.932204
+    CatBoost       B {"profundidade": 6, "taxa": 0.03, "arvores": 600} 1565.0 324.023797 632.175400 20.424681 0.930195
+    CatBoost       B {"profundidade": 4, "taxa": 0.03, "arvores": 600} 1565.0 326.583473 637.183409 20.586029 0.929085
+    CatBoost       B  {"profundidade": 4, "taxa": 0.1, "arvores": 600} 1565.0 332.085516 644.586171 20.932848 0.927427
+    CatBoost       B  {"profundidade": 8, "taxa": 0.1, "arvores": 600} 1565.0 333.620216 647.679721 21.029587 0.926729
+    CatBoost       B  {"profundidade": 6, "taxa": 0.1, "arvores": 600} 1565.0 336.277385 652.812401 21.197080 0.925563
+       Ridge       B                                    {"alpha": 100} 1565.0 336.303224 669.273985 21.198709 0.921762
+    CatBoost       A {"profundidade": 6, "taxa": 0.03, "arvores": 600} 1565.0 336.309218 655.843045 21.199087 0.924870
+       Ridge       B                                     {"alpha": 10} 1565.0 336.619965 671.388961 21.218674 0.921266
+    CatBoost       A {"profundidade": 8, "taxa": 0.03, "arvores": 600} 1565.0 336.949729 663.111987 21.239461 0.923196
+       Ridge       B                                   {"alpha": 1000} 1565.0 338.602858 670.817549 21.343665 0.921400
+       Ridge       B                                      {"alpha": 1} 1565.0 342.733763 679.590953 21.604055 0.919331
+    CatBoost       A  {"profundidade": 4, "taxa": 0.1, "arvores": 600} 1565.0 344.459763 683.456027 21.712852 0.918411
+    CatBoost       A  {"profundidade": 8, "taxa": 0.1, "arvores": 600} 1565.0 344.720252 671.469077 21.729272 0.921248
+       Ridge       B                                    {"alpha": 0.1} 1565.0 345.500560 684.184290 21.778458 0.918237
+    CatBoost       A {"profundidade": 4, "taxa": 0.03, "arvores": 600} 1565.0 345.573473 679.297840 21.783054 0.919401
+       Ridge       A                                    {"alpha": 100} 1565.0 345.670957 697.599011 21.789199 0.914999
+       Ridge       A                                   {"alpha": 1000} 1565.0 346.525050 694.468496 21.843037 0.915760
+       Ridge       A                                     {"alpha": 10} 1565.0 346.786424 708.237016 21.859512 0.912387
+    CatBoost       A  {"profundidade": 6, "taxa": 0.1, "arvores": 600} 1565.0 348.059300 680.780523 21.939747 0.919048
+       Ridge       A                                      {"alpha": 1} 1565.0 352.749179 718.259222 22.235371 0.909890
+       Ridge       A                                    {"alpha": 0.1} 1565.0 355.487280 722.793870 22.407966 0.908748
+Último valor       A                                                {} 1565.0 390.939936 860.709814 24.642707 0.870603
+Escolhidos: [('Último valor', 'A', {}), ('CatBoost', 'B', {'profundidade': 8, 'taxa': 0.03, 'arvores': 600}), ('Ridge', 'B', {'alpha': 100}), ('CatBoost', 'A', {'profundidade': 6, 'taxa': 0.03, 'arvores': 600}), ('Ridge', 'A', {'alpha': 100})] (153s)
+/home/italob/Documentos/s.i/mineracao de dados/a2/.venv/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+     familia cenario      n        MAE       RMSE   WMAPE_%       R2
+Último valor       A 1706.0 442.411489 940.724252 26.966479 0.851801
+    CatBoost       B 1706.0 358.935741 750.420601 21.878350 0.905696
+       Ridge       B 1706.0 393.795447 803.922379 24.003167 0.891770
+    CatBoost       A 1706.0 368.712565 775.386778 22.474280 0.899317
+       Ridge       A 1706.0 385.212358 797.400543 23.479998 0.893519
+Concluído em 197s

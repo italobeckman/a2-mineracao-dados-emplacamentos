@@ -1,0 +1,151 @@
+{
+  "resultado": "validado",
+  "entradas": {
+    "dados_autoo/alvo.csv": "9dfe2103b8befa47fa4f50656667b0403979023097b680abc7dcb0124f1b56ce",
+    "dados_autoo/indicadores.csv": "68ef2a142dab2395636e9362b7228a593d50ca46feba9295d1667decf1b914d4",
+    "dados_autoo/painel/mercado_publicado.csv": "9d2cbc3e4d4badc59912936ffc155c6252d196f1ff8251dba95adb94b530716f",
+    "dados_autoo/fonte/totais_mensais.csv": "43ffb1648041274401cbc3db54e226133daeec46604b2b9f1027aad0cbd9054f"
+  },
+  "versoes": {
+    "painel.csv": {
+      "inicio": "2008-01",
+      "fim": "2026-09",
+      "meses": 225,
+      "linhas": 89227,
+      "modelos": 778,
+      "amostra": {
+        "elegivel_com_rotulo": 7718,
+        "elegivel_sem_rotulo": 54,
+        "inelegivel_com_rotulo": 44527,
+        "inelegivel_sem_rotulo": 36928
+      },
+      "primeiro_mes_elegivel_com_rotulo": "2021-06",
+      "primeiro_mes_com_rotulos_treino": "2021-08",
+      "meses_com_elegiveis_com_rotulo": 64,
+      "meses_com_elegiveis_com_rotulo_antes_2020": 0,
+      "alvos_com_data_simulada": 0,
+      "meses_com_denominador": 225,
+      "meses_totais_publicados_coincidem_com_modelos": 212,
+      "meses_soma_rotulos_acima_do_total_publicado": 0,
+      "meses_totais_disponiveis_no_corte": 0,
+      "teste": {
+        "meses": 12,
+        "alvos_elegiveis": 1717,
+        "alvos_elegiveis_com_rotulo": 1706,
+        "cobertura_min": 0.9523341462965125,
+        "cobertura_max": 0.9826090811629951,
+        "meses_com_total_disponivel": 0,
+        "meses_com_macro_disponivel": {
+          "juros": 12,
+          "renda": 12,
+          "desocupacao": 12
+        }
+      }
+    },
+    "painel/painel_treino_desde_2020.csv": {
+      "inicio": "2020-01",
+      "fim": "2026-09",
+      "meses": 81,
+      "linhas": 32384,
+      "modelos": 549,
+      "amostra": {
+        "elegivel_com_rotulo": 7718,
+        "elegivel_sem_rotulo": 54,
+        "inelegivel_com_rotulo": 10040,
+        "inelegivel_sem_rotulo": 14572
+      },
+      "primeiro_mes_elegivel_com_rotulo": "2021-06",
+      "primeiro_mes_com_rotulos_treino": "2021-08",
+      "meses_com_elegiveis_com_rotulo": 64,
+      "meses_com_elegiveis_com_rotulo_antes_2020": 0,
+      "alvos_com_data_simulada": 0,
+      "meses_com_denominador": 81,
+      "meses_totais_publicados_coincidem_com_modelos": 68,
+      "meses_soma_rotulos_acima_do_total_publicado": 0,
+      "meses_totais_disponiveis_no_corte": 0,
+      "teste": {
+        "meses": 12,
+        "alvos_elegiveis": 1717,
+        "alvos_elegiveis_com_rotulo": 1706,
+        "cobertura_min": 0.9523341462965125,
+        "cobertura_max": 0.9826090811629951,
+        "meses_com_total_disponivel": 0,
+        "meses_com_macro_disponivel": {
+          "juros": 12,
+          "renda": 12,
+          "desocupacao": 12
+        }
+      }
+    },
+    "painel/painel_reconstrucao.csv": {
+      "inicio": "2008-01",
+      "fim": "2026-09",
+      "meses": 225,
+      "linhas": 107404,
+      "modelos": 778,
+      "amostra": {
+        "elegivel_com_rotulo": 30286,
+        "elegivel_sem_rotulo": 187,
+        "inelegivel_com_rotulo": 21959,
+        "inelegivel_sem_rotulo": 54972
+      },
+      "primeiro_mes_elegivel_com_rotulo": "2008-05",
+      "primeiro_mes_com_rotulos_treino": "2008-07",
+      "meses_com_elegiveis_com_rotulo": 221,
+      "meses_com_elegiveis_com_rotulo_antes_2020": 140,
+      "alvos_com_data_simulada": 38019,
+      "meses_com_denominador": 225,
+      "meses_totais_publicados_coincidem_com_modelos": 212,
+      "meses_soma_rotulos_acima_do_total_publicado": 0,
+      "meses_totais_disponiveis_no_corte": 223,
+      "teste": {
+        "meses": 12,
+        "alvos_elegiveis": 1717,
+        "alvos_elegiveis_com_rotulo": 1706,
+        "cobertura_min": 0.9523341462965125,
+        "cobertura_max": 0.9826090811629951,
+        "meses_com_total_disponivel": 12,
+        "meses_com_macro_disponivel": {
+          "juros": 12,
+          "renda": 12,
+          "desocupacao": 12
+        }
+      }
+    },
+    "painel/painel_reconstrucao_treino_desde_2020.csv": {
+      "inicio": "2020-01",
+      "fim": "2026-09",
+      "meses": 81,
+      "linhas": 32756,
+      "modelos": 549,
+      "amostra": {
+        "elegivel_com_rotulo": 9361,
+        "elegivel_sem_rotulo": 59,
+        "inelegivel_com_rotulo": 8397,
+        "inelegivel_sem_rotulo": 14939
+      },
+      "primeiro_mes_elegivel_com_rotulo": "2020-05",
+      "primeiro_mes_com_rotulos_treino": "2020-07",
+      "meses_com_elegiveis_com_rotulo": 77,
+      "meses_com_elegiveis_com_rotulo_antes_2020": 0,
+      "alvos_com_data_simulada": 3532,
+      "meses_com_denominador": 81,
+      "meses_totais_publicados_coincidem_com_modelos": 68,
+      "meses_soma_rotulos_acima_do_total_publicado": 0,
+      "meses_totais_disponiveis_no_corte": 79,
+      "teste": {
+        "meses": 12,
+        "alvos_elegiveis": 1717,
+        "alvos_elegiveis_com_rotulo": 1706,
+        "cobertura_min": 0.9523341462965125,
+        "cobertura_max": 0.9826090811629951,
+        "meses_com_total_disponivel": 12,
+        "meses_com_macro_disponivel": {
+          "juros": 12,
+          "renda": 12,
+          "desocupacao": 12
+        }
+      }
+    }
+  }
+}

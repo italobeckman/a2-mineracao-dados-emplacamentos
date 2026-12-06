@@ -1,0 +1,43 @@
+=== RELATÓRIO DE AUDITORIA E VALIDAÇÃO DA FONTE AUTOO ===
+Cobertura temporal: 2008-01 a 2026-09 (225 meses; 144 meses antes de 2020)
+Anos com tabela anual válida: 19 (2008 a 2026); anos sem tabela (HTTP 404/sem tabela): 18 (1990–2007)
+Alvo (dados_autoo/alvo.csv): 65,460 linhas (52,245 observações numéricas; 13,215 células vazias)
+  - 2008–2019: 34,487 observações | 2020–2026-09: 17,758 observações
+  - Modelos únicos (marca, modelo_base): 778
+  - Datas comprovadas por ranking mensal coincidente: 51,857/52,245
+  - Diferenças entre Total anual publicado e soma das 12 colunas: 0
+  - Revisões entre coletas consecutivas: 0
+
+=== CONCILIAÇÃO DE MODELOS ===
+  - alias: 14
+  - correspondencia_direta: 278
+  - grupo_divergente: 2
+  - grupo_legado: 37
+  - pendencia: 2
+  - serie_publicada: 3
+  - somente_autoo: 444
+
+=== COMPARAÇÃO COM FENABRAVE (16 MESES: 15 DO LEGADO + 2026-09) ===
+  - Pares comparados (total): 1417 | Sem correspondência: 68
+  - Com grupos divergentes (Sprinter/Daily): exatos=1268/1417 (89.5%), WMAPE=0.136%
+  - Sem grupos divergentes: exatos=1253/1385 (90.5%), WMAPE=0.083%
+  - Maiores diferenças (excluindo grupo_divergente):
+    2021-06 | NISSAN/VERSA vs Nissan V-Drive + Nissan Versa | FB=667 AUTOO=1091 (dif=+424)
+    2026-09 | GEELY/EX5 EM-I vs Geely EX5 | FB=1572 AUTOO=1967 (dif=+395)
+    2026-08 | GEELY/EX5 EM-I vs Geely EX5 | FB=1346 AUTOO=1720 (dif=+374)
+    2021-10 | FIAT/DOBLO vs Fiat Doblò + Fiat Doblò Cargo | FB=205 AUTOO=481 (dif=+276)
+    2022-03 | FIAT/DOBLO vs Fiat Doblò + Fiat Doblò Cargo | FB=1 AUTOO=170 (dif=+169)
+    2023-12 | RENAULT/KANGOO E-TECH vs Renault Kangoo E-Tech | FB=141 AUTOO=0 (dif=-141)
+    2022-09 | BMW/320I vs BMW Série 3 | FB=278 AUTOO=377 (dif=+99)
+    2021-10 | BMW/320I vs BMW Série 3 | FB=417 AUTOO=493 (dif=+76)
+    2025-06 | VW/NIVUS vs Volkswagen Nivus | FB=4731 AUTOO=4791 (dif=+60)
+    2021-06 | BMW/320I vs BMW Série 3 | FB=475 AUTOO=527 (dif=+52)
+
+=== RECUPERAÇÃO DA JANELA SENATRAN ===
+  - 2023-06: Senatran válidos=165 (excluídos=0) | AUTOO=196 modelos, 179,356 unid. (rateio_frota_senatran_substituido_por_autoo)
+  - 2023-07: Senatran válidos=167 (excluídos=0) | AUTOO=195 modelos, 215,335 unid. (rateio_frota_senatran_substituido_por_autoo)
+  - 2023-12: Senatran válidos=0 (excluídos=173) | AUTOO=203 modelos, 235,950 unid. (ano_fabricacao_congelado_senatran_recuperado_por_autoo)
+  - 2024-01: Senatran válidos=0 (excluídos=173) | AUTOO=200 modelos, 151,669 unid. (ano_fabricacao_congelado_senatran_recuperado_por_autoo)
+  - 2024-02: Senatran válidos=0 (excluídos=173) | AUTOO=191 modelos, 154,946 unid. (ano_fabricacao_congelado_senatran_recuperado_por_autoo)
+  - 2024-03: Senatran válidos=0 (excluídos=173) | AUTOO=193 modelos, 175,457 unid. (ano_fabricacao_congelado_senatran_recuperado_por_autoo)
+  - 2024-04: Senatran válidos=0 (excluídos=173) | AUTOO=207 modelos, 207,811 unid. (ano_fabricacao_congelado_senatran_recuperado_por_autoo)

@@ -1,0 +1,23 @@
+# ambiente e caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# backups e rascunhos locais (11 GB)
+historico/
+Nova pasta/
+
+# cópias empacotadas das entregas (o conteúdo já está no repositório)
+entrega_1_proposta/
+entrega_2_pipeline/
+*.zip
+
+# material da disciplina (do professor)
+MD_AULA16_PROPOSTA_DATASET.pdf
+
+# downloads brutos de terceiros, recuperáveis com scripts/economia_coleta.py e scripts/autoo.py
+dados_externos/economia/bcb/
+dados_externos/economia/pnad/
+dados_externos/autoo/html/
+dados_externos/autoo/referencias/

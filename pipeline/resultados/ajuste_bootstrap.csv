@@ -1,0 +1,11 @@
+modelo,comparado a,redução do WMAPE (p.p.),IC 95% inf.,IC 95% sup.,conclusão
+Ensemble (CatBoost + LightGBM + XGBoost),CatBoost (grade pequena),0.3082822994777423,-0.02959998647517147,0.6772343087130295,empate (inconclusivo)
+Ensemble (CatBoost + LightGBM + XGBoost),Último valor,5.396411934687446,1.0971064958529246,11.645966964141918,melhor
+CatBoost (Optuna),CatBoost (grade pequena),-0.3389822959442981,-0.7975090771269734,0.1460912334931794,empate (inconclusivo)
+CatBoost (Optuna),Último valor,4.749147339265406,0.37122863626609587,11.064529865136501,melhor
+XGBoost (Optuna),CatBoost (grade pequena),0.2458055497099032,-0.39461900698418706,0.8365051951255944,empate (inconclusivo)
+XGBoost (Optuna),Último valor,5.333935184919607,0.9852616371618981,11.68249198382275,melhor
+Random Forest (Optuna),CatBoost (grade pequena),0.4194502461402898,-0.05044039053299594,0.8492312346420896,empate (inconclusivo)
+Random Forest (Optuna),Último valor,5.507579881349994,1.4363125490623405,11.44341151811464,melhor
+LightGBM (Optuna),CatBoost (grade pequena),0.33739095064873226,-0.15209345467653312,0.7647693768252803,empate (inconclusivo)
+LightGBM (Optuna),Último valor,5.425520585858436,1.2036355157999916,11.615118888074248,melhor

@@ -1,0 +1,6 @@
+comparação,redução do WMAPE (p.p.),IC 95% inferior,IC 95% superior,conclusão
+CatBoost B melhor que Último valor?,5.088129635209704,0.8729904393616275,11.281259998171452,"sim, consistente"
+Ridge B melhor que Último valor?,2.963312460539555,-0.671820774235951,8.193942925012255,inconclusivo
+CatBoost B melhor que Ridge B?,2.1248171746701487,0.9374982733223863,3.4515361596367864,"sim, consistente"
+CatBoost B melhor que CatBoost A?,0.5959305361851328,0.2967837083013823,0.9548810361016353,"sim, consistente"
+Ridge B melhor que Ridge A?,-0.5231683460889833,-1.5925877993113895,0.6579444219244691,inconclusivo

@@ -1,0 +1,11 @@
+{
+  "params": {
+    "depth": 9,
+    "learning_rate": 0.02232933890042775,
+    "iterations": 1200,
+    "l2_leaf_reg": 29.612646888409284,
+    "random_strength": 1.7909586616923239,
+    "bagging_temperature": 0.5249303219683978
+  },
+  "wmape_validacao": 19.960936753159274
+}

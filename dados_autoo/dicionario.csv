@@ -1,0 +1,63 @@
+campo,tipo,papel,descricao
+mes,mês ISO,controle,Mês-alvo no formato AAAA-MM.
+marca,texto,A e B,Marca canônica identificada no ranking por modelo.
+modelo_base,texto,A e B,Modelo-base canônico identificado no ranking por modelo.
+unidades,inteiro,controle,Unidades observadas no CSV do alvo. Zero publicado é um valor observado.
+data_corte,data ISO,controle,Fim do último dia civil anterior ao início do mês-alvo (horário de Brasília).
+data_disponibilidade_alvo,data ISO,controle,Data em que o rótulo desta linha entra no histórico de treino dos cortes posteriores.
+tipo_data_alvo,texto,controle,"Origem da data de disponibilidade do alvo, incluindo a simulação quando aplicável."
+fonte_disponibilidade_alvo,texto,controle,Fonte usada para certificar a disponibilidade do rótulo.
+fonte_alvo,texto,controle,Fonte fornecida pela coleta para a observação do alvo.
+linha_alvo_csv,inteiro,controle,"Linha física da observação no CSV do alvo, contando o cabeçalho."
+situacao_rotulo,texto,controle,Situação informada na coleta ou ausência de linha na fonte.
+elegivel,binário,controle,Resultado das regras de seleção calculado exclusivamente com o histórico disponível no corte.
+motivo_inelegibilidade,texto,controle,Primeira regra de elegibilidade que não foi satisfeita.
+rotulo_observado,binário,controle,Indica presença de unidades numéricas no alvo.
+status_amostra,texto,controle,Combinação das condições de elegibilidade e de observação do rótulo.
+mes_ultimo_disponivel,mês ISO,controle,Mês de referência de unidades_ultimo_disponivel.
+data_ultimo_disponivel,data ISO,controle,Disponibilidade de unidades_ultimo_disponivel.
+unidades_t1,inteiro,controle,"Auditoria do mês imediatamente anterior, preenchido apenas se seu fechamento for observável no corte."
+categoria,texto,controle,Última categoria com data de disponibilidade comprovada no corte.
+categoria_catalogo_alvo,texto,controle,Categoria fornecida na conciliação do alvo para fins de auditoria retrospectiva.
+mes_categoria,mês ISO,controle,Mês de origem da categoria disponível no corte.
+data_categoria,data ISO,controle,Data de disponibilidade da categoria utilizada.
+data_max_historico_modelo,data ISO,controle,Maior data de disponibilidade entre as observações históricas do modelo acessíveis no corte.
+observacoes_historico_modelo_com_data_simulada,inteiro,controle,Observações históricas acessíveis com data de disponibilidade aproximada.
+modo_disponibilidade,texto,controle,Cronologia estrita por evidência disponível ou reconstrução contrafactual.
+mes_mercado_ultimo_disponivel,mês ISO,controle,Referência do total de mercado mais recente disponível.
+data_mercado_ultimo_disponivel,data ISO,controle,Disponibilidade do total de mercado mais recente.
+tipo_data_mercado_ultimo_disponivel,texto,controle,Origem da data do total de mercado mais recente.
+meses_participacao_recente,texto,controle,"Referências comuns de modelo e mercado no cálculo da participação, separadas por barra vertical."
+data_max_historico_mercado,data ISO,controle,Maior data de disponibilidade entre os totais históricos de mercado acessíveis no corte.
+juros_mes_referencia,mês ISO,controle,Mês de referência do valor de juros escolhido no corte.
+juros_data_publicacao,data ISO,controle,Data de publicação informada pela coleta de juros para o valor selecionado.
+juros_data_disponibilidade,data ISO,controle,Primeira data elegível para usar o valor de juros selecionado.
+juros_linha_csv,inteiro,controle,Linha física do valor de juros em indicadores.csv.
+juros_flags,texto,controle,Flags da coleta e da disponibilidade da versão de juros utilizada.
+renda_mes_referencia,mês ISO,controle,Mês de referência do valor de renda escolhido no corte.
+renda_data_publicacao,data ISO,controle,Data de publicação informada pela coleta de renda para o valor selecionado.
+renda_data_disponibilidade,data ISO,controle,Primeira data elegível para usar o valor de renda selecionado.
+renda_linha_csv,inteiro,controle,Linha física do valor de renda em indicadores.csv.
+renda_flags,texto,controle,Flags da coleta e da disponibilidade da versão de renda utilizada.
+desocupacao_mes_referencia,mês ISO,controle,Mês de referência do valor de desocupacao escolhido no corte.
+desocupacao_data_publicacao,data ISO,controle,Data de publicação informada pela coleta de desocupacao para o valor selecionado.
+desocupacao_data_disponibilidade,data ISO,controle,Primeira data elegível para usar o valor de desocupacao selecionado.
+desocupacao_linha_csv,inteiro,controle,Linha física do valor de desocupacao em indicadores.csv.
+desocupacao_flags,texto,controle,Flags da coleta e da disponibilidade da versão de desocupacao utilizada.
+mes_do_ano,inteiro,A e B,"Mês do calendário do alvo, entre 1 e 12."
+unidades_ultimo_disponivel,inteiro,A e B,Volume no mês mais recente com rótulo publicado até o corte.
+defasagem_ultimo_disponivel,inteiro,A e B,Diferença em meses entre o alvo e a última referência disponível do modelo.
+unidades_t2,inteiro,A e B,"Volume publicado do segundo mês anterior ao alvo, se disponível no corte."
+unidades_t3,inteiro,A e B,"Volume publicado do terceiro mês anterior ao alvo, se disponível no corte."
+unidades_sazonal_t12,inteiro,A e B,"Volume publicado do mesmo mês do ano anterior, se disponível no corte."
+unidades_media_3m,real,A e B,Média nos meses observados da janela de t−4 a t−2.
+unidades_media_6m,real,A e B,Média nos meses observados da janela de t−7 a t−2.
+n_meses_hist_6m,inteiro,A e B,"Meses com volume publicado, inclusive zero, entre t−7 e t−2."
+unidades_soma_6m,inteiro,A e B,Soma dos volumes publicados entre t−7 e t−2.
+mercado_total_ultimo_disponivel,inteiro,A e B,Último total mensal de veículos leves do AUTOO disponível no corte.
+mercado_total_sazonal_t12,inteiro,A e B,Total de mercado do mesmo mês do ano anterior publicado até o corte.
+mercado_total_media_3m,real,A e B,Média do total de mercado nos meses disponíveis entre t−4 e t−2.
+participacao_recente,real,A e B,"Soma de unidades do modelo dividida pela soma do total de veículos leves nos mesmos meses de t−4 a t−2, entre os pares disponíveis."
+juros,real,B,Última taxa de juros de financiamento de veículos elegível (% ao mês).
+renda,real,B,"Última variação em 12 meses do rendimento médio real habitual (%), na mesma base de preços em cada divulgação."
+desocupacao,real,B,"Última taxa de desocupação elegível, trimestre móvel da PNAD Contínua (%)."

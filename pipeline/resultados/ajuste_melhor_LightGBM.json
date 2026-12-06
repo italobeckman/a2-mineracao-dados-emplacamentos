@@ -1,0 +1,12 @@
+{
+  "params": {
+    "num_leaves": 199,
+    "learning_rate": 0.01576139914393447,
+    "n_estimators": 400,
+    "min_child_samples": 66,
+    "subsample": 0.8508746233850762,
+    "colsample_bytree": 0.6720237191352979,
+    "reg_lambda": 0.03424955135524752
+  },
+  "wmape_validacao": 20.440642561081855
+}

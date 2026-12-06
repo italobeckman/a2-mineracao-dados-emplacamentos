@@ -1,0 +1,86 @@
+{
+  "versao": 1,
+  "chave": [
+    "mes",
+    "marca",
+    "modelo_base"
+  ],
+  "alvo": "unidades",
+  "A": [
+    "marca",
+    "modelo_base",
+    "mes_do_ano",
+    "unidades_ultimo_disponivel",
+    "defasagem_ultimo_disponivel",
+    "unidades_t2",
+    "unidades_t3",
+    "unidades_sazonal_t12",
+    "unidades_media_3m",
+    "unidades_media_6m",
+    "n_meses_hist_6m",
+    "unidades_soma_6m",
+    "mercado_total_ultimo_disponivel",
+    "mercado_total_sazonal_t12",
+    "mercado_total_media_3m",
+    "participacao_recente"
+  ],
+  "B": [
+    "marca",
+    "modelo_base",
+    "mes_do_ano",
+    "unidades_ultimo_disponivel",
+    "defasagem_ultimo_disponivel",
+    "unidades_t2",
+    "unidades_t3",
+    "unidades_sazonal_t12",
+    "unidades_media_3m",
+    "unidades_media_6m",
+    "n_meses_hist_6m",
+    "unidades_soma_6m",
+    "mercado_total_ultimo_disponivel",
+    "mercado_total_sazonal_t12",
+    "mercado_total_media_3m",
+    "participacao_recente",
+    "juros",
+    "renda",
+    "desocupacao"
+  ],
+  "categoricas": [
+    "marca",
+    "modelo_base"
+  ],
+  "baselines": {
+    "ultimo": [
+      "unidades_ultimo_disponivel"
+    ],
+    "sazonal": [
+      "unidades_sazonal_t12"
+    ],
+    "total_x_participacao": [
+      "mercado_total_ultimo_disponivel",
+      "participacao_recente"
+    ]
+  },
+  "painel_historico": "painel.csv",
+  "painel_treino_desde_2020": "painel/painel_treino_desde_2020.csv",
+  "painel_reconstrucao": "painel/painel_reconstrucao.csv",
+  "painel_reconstrucao_treino_desde_2020": "painel/painel_reconstrucao_treino_desde_2020.csv",
+  "mercado_historico": "painel/mercado_mensal.csv",
+  "mercado_treino_desde_2020": "painel/mercado_mensal_treino_desde_2020.csv",
+  "mercado_reconstrucao": "painel/mercado_mensal_reconstrucao.csv",
+  "mercado_reconstrucao_treino_desde_2020": "painel/mercado_mensal_reconstrucao_treino_desde_2020.csv",
+  "inicio_historico_treino": "2020-01",
+  "filtro_treino": "elegivel == 1 AND unidades IS NOT NULL AND mes < mes_previsto AND data_disponibilidade_alvo <= corte_da_previsao",
+  "filtro_avaliacao": "elegivel == 1 AND unidades IS NOT NULL no mês-alvo; elegíveis sem rótulo entram nas contagens de cobertura",
+  "corte": "último dia civil anterior ao mês-alvo; publicações do dia do corte entram no fim do dia",
+  "data_venda_sem_publicacao": {
+    "estrito": "data do snapshot coletado; indisponível sem evidência datada",
+    "reconstrucao": "dia 10 do mês seguinte, contrafactual"
+  },
+  "elegibilidade": {
+    "janela": "t−7 a t−2",
+    "meses_observados_minimos": 3,
+    "unidades_minimas": 300,
+    "atividade": "volume positivo em t−4 a t−2"
+  }
+}
