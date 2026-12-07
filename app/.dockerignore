@@ -8,3 +8,4 @@ __pycache__/
 README.md
 treinar_modelo_provisorio.py
 gerar_dados_app.py
+gerar_metricas_app.py
