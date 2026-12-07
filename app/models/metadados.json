@@ -1,0 +1,69 @@
+{
+  "provisorio": true,
+  "aviso": "Modelo provisório (scikit-learn) usado para desenvolver o app e o Docker enquanto a etapa de modelagem/comparação no PyCaret está em andamento.",
+  "modelo": "HistGradientBoostingRegressor (provisório)",
+  "origem": "app/treinar_modelo_provisorio.py (pipeline scikit-learn)",
+  "cenario": "B",
+  "atributos": [
+    "marca",
+    "modelo_base",
+    "mes_do_ano",
+    "unidades_ultimo_disponivel",
+    "defasagem_ultimo_disponivel",
+    "unidades_t2",
+    "unidades_t3",
+    "unidades_sazonal_t12",
+    "unidades_media_3m",
+    "unidades_media_6m",
+    "unidades_soma_6m",
+    "n_meses_hist_6m",
+    "mercado_total_ultimo_disponivel",
+    "mercado_total_sazonal_t12",
+    "mercado_total_media_3m",
+    "participacao_recente",
+    "juros",
+    "renda",
+    "desocupacao"
+  ],
+  "alvo": "unidades",
+  "transformacao_alvo": "log1p",
+  "periodo_treino": "2008-05 a 2025-09",
+  "n_treino": 28580,
+  "hiperparametros": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "min_samples_leaf": 20,
+    "random_state": 42
+  },
+  "metricas": {
+    "validacao": {
+      "periodo": "2024-09 a 2025-08",
+      "n": 1565,
+      "mae": 337.79,
+      "rmse": 666.07,
+      "wmape": 21.29,
+      "r2": 0.9225
+    },
+    "teste": {
+      "periodo": "2025-10 a 2026-09",
+      "n": 1706,
+      "mae": 360.79,
+      "rmse": 745.75,
+      "wmape": 21.99,
+      "r2": 0.9069
+    }
+  },
+  "data_treino": "2026-12-07T13:56:22+00:00",
+  "versoes": {
+    "python": "3.11.16",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "joblib": "1.3.2",
+    "pycaret": "3.3.2",
+    "catboost": "1.2.10",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  }
+}
