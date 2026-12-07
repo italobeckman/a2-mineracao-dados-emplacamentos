@@ -1,0 +1,99 @@
+{
+  "nome": "Ensemble Optuna (CatBoost + LightGBM + XGBoost)",
+  "origem": "pipeline_manual_optuna",
+  "depende_pycaret": false,
+  "tipo_objeto": "sklearn.ensemble.VotingRegressor",
+  "cenario": "B",
+  "atributos": [
+    "marca",
+    "modelo_base",
+    "mes_do_ano",
+    "unidades_ultimo_disponivel",
+    "defasagem_ultimo_disponivel",
+    "unidades_t2",
+    "unidades_t3",
+    "unidades_sazonal_t12",
+    "unidades_media_3m",
+    "unidades_media_6m",
+    "unidades_soma_6m",
+    "n_meses_hist_6m",
+    "mercado_total_ultimo_disponivel",
+    "mercado_total_sazonal_t12",
+    "mercado_total_media_3m",
+    "participacao_recente",
+    "juros",
+    "renda",
+    "desocupacao"
+  ],
+  "categoricos": [
+    "marca",
+    "modelo_base"
+  ],
+  "alvo": "unidades",
+  "hiperparametros": {
+    "CatBoost": {
+      "depth": 9,
+      "learning_rate": 0.02232933890042775,
+      "iterations": 1200,
+      "l2_leaf_reg": 29.612646888409284,
+      "random_strength": 1.7909586616923239,
+      "bagging_temperature": 0.5249303219683978
+    },
+    "LightGBM": {
+      "num_leaves": 199,
+      "learning_rate": 0.01576139914393447,
+      "n_estimators": 400,
+      "min_child_samples": 66,
+      "subsample": 0.8508746233850762,
+      "colsample_bytree": 0.6720237191352979,
+      "reg_lambda": 0.03424955135524752
+    },
+    "XGBoost": {
+      "max_depth": 9,
+      "learning_rate": 0.031553713357957536,
+      "n_estimators": 300,
+      "min_child_weight": 33.62038318873197,
+      "subsample": 0.6985672285370103,
+      "colsample_bytree": 0.6628571700089486,
+      "reg_lambda": 0.01803719365334503
+    }
+  },
+  "metricas_validacao": {
+    "periodo": "2024-09 a 2025-08",
+    "n": 1565,
+    "WMAPE_%": 19.8931
+  },
+  "metricas_teste": {
+    "periodo": "2025-10 a 2026-09",
+    "n": 1706,
+    "MAE": 353.8781,
+    "RMSE": 740.5692,
+    "WMAPE_%": 21.5701,
+    "R2": 0.908156
+  },
+  "melhor_pycaret_referencia": {
+    "nome": "PyCaret Blend (top 3) B",
+    "WMAPE_validacao_%": 20.7957,
+    "WMAPE_teste_%": 22.3118
+  },
+  "criterio_escolha": "Menor WMAPE na validação (janela expansível mês a mês, set/2024–ago/2025) entre todos os modelos avaliados.",
+  "justificativa": "O Ensemble Optuna (CatBoost + LightGBM + XGBoost) obteve o menor WMAPE na validação (19,89%) entre todos os modelos do pipeline manual e do PyCaret (melhor PyCaret: Blend top 3 com 20,80%). No teste independente (1.706 previsões), manteve vantagem (21,57% vs 22,31% do PyCaret Blend). Por não depender do PyCaret na inferência, também permite uma imagem Docker mais enxuta para o deploy.",
+  "treino_final": {
+    "data_treino_utc": "2026-12-07T15:02:18Z",
+    "periodo_dados": "2008-05 a 2026-09",
+    "n_registros": 30286,
+    "tempo_treino_s": 36.5,
+    "arquivo_modelo": "app/models/modelo_emplacamentos.pkl",
+    "tamanho_pkl_mb": 5.65
+  },
+  "versoes_bibliotecas": {
+    "python": "3.11.16",
+    "scikit-learn": "1.4.2",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "joblib": "1.3.2"
+  }
+}

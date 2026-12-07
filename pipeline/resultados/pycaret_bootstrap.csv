@@ -1,0 +1,8 @@
+modelo_avaliado,comparado_a,reducao_WMAPE_pp,IC_95_inf,IC_95_sup,conclusao
+PyCaret Blend (top 3) B,CatBoost B,-0.4334626205182346,-1.1018029972604664,0.1684226504491006,empate (inconclusivo)
+PyCaret Blend (top 3) B,Ensemble Optuna (CatBoost + LightGBM + XGBoost),-0.7417449199959769,-1.3107966192975502,-0.2374992062106961,pior (consistente)
+PyCaret Blend (top 3) B,Último valor,4.654667014691469,0.6669489598297589,10.681671691708948,melhor (consistente)
+PyCaret RandomForestRegressor B,CatBoost B,-0.35513711221647526,-1.020770423159763,0.21080246195843327,empate (inconclusivo)
+PyCaret RandomForestRegressor B,Ensemble Optuna (CatBoost + LightGBM + XGBoost),-0.6634194116942176,-1.2919228821472193,-0.09997193627360679,pior (consistente)
+PyCaret RandomForestRegressor B,Último valor,4.732992522993229,0.8595394904145606,10.530879433609165,melhor (consistente)
+PyCaret Blend (top 3) B,PyCaret RandomForestRegressor A,0.47186636709693275,-0.08538645518425989,1.161074687463876,empate (inconclusivo)
