@@ -15,10 +15,10 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-from scripts.figuras_proposta import gerar_figuras
+from figuras_proposta import gerar_figuras
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--raiz", type=Path, default=Path(__file__).resolve().parent)
+parser.add_argument("--raiz", type=Path, default=Path(__file__).resolve().parent.parent)
 parser.add_argument("--destino", required=True, type=Path)
 args = parser.parse_args()
 ROOT = args.raiz.resolve()

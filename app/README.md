@@ -69,7 +69,7 @@ pip install -r requirements.txt
 uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
 
-Se você já criou o ambiente PyCaret do repositório (`.venv-pycaret311` com `requirements-pycaret.txt`), basta ativá-lo, garantir `fastapi` e `uvicorn` instalados e rodar `uvicorn app.backend.main:app --host 0.0.0.0 --port 8000` a partir da raiz.
+Se você já criou o ambiente PyCaret do repositório (`.venv-pycaret311` com `notebook_pycaret/requirements.txt`), basta ativá-lo, garantir `fastapi` e `uvicorn` instalados e rodar `uvicorn app.backend.main:app --host 0.0.0.0 --port 8000` a partir da raiz.
 
 Acesse `http://localhost:8000` (interface web) ou `http://localhost:8000/docs` (Swagger).
 

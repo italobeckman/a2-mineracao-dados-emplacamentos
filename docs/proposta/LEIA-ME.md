@@ -1,5 +1,7 @@
 # Mineração de Dados – A2 – Entrega 1: Proposta de Dataset (Grupo 2)
 
+> Documento da Entrega 1, movido para `docs/proposta/`. Os caminhos citados abaixo são relativos à raiz do repositório.
+
 **Grupo 2:** Matheus, Ítalo, Alêcson e Gustavo · **Tarefa:** Regressão supervisionada
 
 Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por modelo-base, para o mês seguinte.
@@ -17,7 +19,7 @@ Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por mode
 | `dados_autoo/economia/` | Auditoria de temporalidade e comparação com SIDRA (`relatorio_indicadores.txt`). |
 | `dados_autoo/regressao/` | Resultados do experimento temporal, busca de hiperparâmetros (18 meses pré-teste), métricas na janela externa out/2025–set/2026 e bootstrap pareado em blocos. |
 | `diagrama_pipeline.png`, `diagrama_pipeline.svg`, `fig_mercado.png` | Figuras da proposta (fluxo do pipeline e evolução do mercado). Os relatórios textuais ficam em `dados_autoo/fonte/relatorio_validacao_fonte.txt`, `dados_autoo/economia/relatorio_indicadores.txt` e `dados_autoo/regressao/relatorio_regressao.txt`. |
-| `scripts/` e `gerar_proposta.py` | Pipeline reprodutível e gerador dos documentos finais. |
+| `scripts/` (inclui `gerar_proposta.py`) | Pipeline reprodutível e gerador dos documentos finais. |
 
 ## Principais números
 
@@ -48,7 +50,7 @@ python scripts/07_validar_dataset.py . --validar-apenas   # ou sem flag para reg
 PYTHONPATH=scripts python scripts/08_prototipo.py . --modo reconstrucao --busca rapida --meses-validacao 3
 
 # 3. Regerar figuras, DOCX e PDF da proposta
-python gerar_proposta.py --raiz . --destino .
+python scripts/gerar_proposta.py --raiz . --destino docs/proposta
 ```
 
 Para coleta online completa a partir das fontes primárias, consulte `scripts/autoo.py --coletar`, `scripts/autoo_mensal.py`, `scripts/autoo_validacao.py`, `scripts/economia_coleta.py` e `scripts/economia_indicadores.py`.

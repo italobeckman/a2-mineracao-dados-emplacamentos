@@ -18,7 +18,7 @@
 
 <br />
 
-<img src="prints/panorama.png" alt="Tela principal do Emplacamotors (aba Panorama) mostrando grade de previsões, filtros laterais e totais do mercado selecionado" width="900" />
+<img src="docs/prints/panorama.png" alt="Tela principal do Emplacamotors (aba Panorama) mostrando grade de previsões, filtros laterais e totais do mercado selecionado" width="900" />
 
 </div>
 
@@ -57,7 +57,7 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 
 - **Ganho sobre a referência:** o ensemble reduz o WMAPE em **5,40 p.p.** frente ao "Último valor" (IC 95%: 1,10 a 11,65 p.p., consistente no bootstrap por mês); o CatBoost B reduz **5,09 p.p.** (IC 95%: 0,87 a 11,28 p.p.). Entre o ensemble e o CatBoost B há empate estatístico (o ensemble reduz o WMAPE em 0,31 p.p., IC 95%: −0,03 a +0,68 p.p.).
 - **Com × sem socioeconômicos (B × A):** no CatBoost, incluir juros, renda e desocupação melhora o WMAPE em **0,60 p.p.** de forma consistente (IC 95%: 0,30 a 0,95 p.p.); no Ridge, a diferença é inconclusiva (−0,52 p.p.).
-- **Nota sobre a Entrega 1:** o WMAPE de 21,76% citado em [`LEIA-ME.md`](LEIA-ME.md) vem do protótipo inicial ([`scripts/08_prototipo.py`](scripts/08_prototipo.py), validação de 18 meses e pós-processamento). Os números finais do pipeline manual são os da tabela acima.
+- **Nota sobre a Entrega 1:** o WMAPE de 21,76% citado em [`LEIA-ME.md`](docs/proposta/LEIA-ME.md) vem do protótipo inicial ([`scripts/08_prototipo.py`](scripts/08_prototipo.py), validação de 18 meses e pós-processamento). Os números finais do pipeline manual são os da tabela acima.
 
 ### PyCaret × pipeline manual
 
@@ -100,12 +100,12 @@ O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráfic
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="prints/prever.png" alt="Aba Prever com selects encadeados, cenário socioeconômico, previsão, histórico e peso de cada atributo" width="440" />
+      <img src="docs/prints/prever.png" alt="Aba Prever com selects encadeados, cenário socioeconômico, previsão, histórico e peso de cada atributo" width="440" />
       <br />
       <sub><strong>Prever:</strong> previsão, referência "último valor", erro médio no teste, histórico e simulação de cenário.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="prints/metricas.png" alt="Aba Métricas com tabela comparativa de modelos, efeito socioeconômico, faixas de porte e gráfico previsto vs. real" width="440" />
+      <img src="docs/prints/metricas.png" alt="Aba Métricas com tabela comparativa de modelos, efeito socioeconômico, faixas de porte e gráfico previsto vs. real" width="440" />
       <br />
       <sub><strong>Métricas:</strong> comparação no teste, ganho sobre a referência, cenários A × B, dispersão e rankings.</sub>
     </td>
@@ -113,7 +113,7 @@ O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráfic
 </table>
 
 <p align="center">
-  <img src="prints/celular.png" alt="Visualização responsiva do Emplacamotors em tela de celular com botão Filtros" width="320" />
+  <img src="docs/prints/celular.png" alt="Visualização responsiva do Emplacamotors em tela de celular com botão Filtros" width="320" />
   <br />
   <sub><strong>Versão móvel (390 px):</strong> filtros recolhidos atrás do botão <em>Filtros</em> e grade adaptada para celular.</sub>
 </p>
@@ -122,8 +122,8 @@ O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráfic
 
 <table>
   <tr>
-    <td><img src="prints/docker_terminal.png" alt="Terminal com docker images, docker push da tag latest, container emplacamotors rodando e resposta do /health" width="440" /></td>
-    <td><img src="prints/docker_hub.png" alt="Página da imagem matheusnardi/emplacamentos-veiculos no Docker Hub com a tag latest" width="440" /></td>
+    <td><img src="docs/prints/docker_terminal.png" alt="Terminal com docker images, docker push da tag latest, container emplacamotors rodando e resposta do /health" width="440" /></td>
+    <td><img src="docs/prints/docker_hub.png" alt="Página da imagem matheusnardi/emplacamentos-veiculos no Docker Hub com a tag latest" width="440" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Push da imagem e container rodando a partir do Hub</sub></td>
@@ -134,7 +134,7 @@ O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráfic
 ### App online no Render
 
 <p align="center">
-  <img src="prints/render.png" alt="Emplacamotors rodando no Render a partir da imagem do Docker Hub" width="900" />
+  <img src="docs/prints/render.png" alt="Emplacamotors rodando no Render a partir da imagem do Docker Hub" width="900" />
   <br />
   <sub>Deploy no Render a partir da imagem do Docker Hub: <a href="https://emplacamentos-veiculos-latest.onrender.com/">emplacamentos-veiculos-latest.onrender.com</a>. No plano gratuito, o primeiro acesso após um período parado pode levar de 30 a 60 segundos.</sub>
 </p>
@@ -144,7 +144,7 @@ O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráfic
 <a id="como-funciona"></a>
 ## Como funciona
 
-![Diagrama do pipeline de dados e modelagem](diagrama_pipeline.png)
+![Diagrama do pipeline de dados e modelagem](docs/proposta/diagrama_pipeline.png)
 
 - **Os dados:** o alvo vem do **AUTOO** (jan/2008–set/2026: 225 meses, 778 séries conciliadas e 766 com volume positivo), conferido contra a **Fenabrave** em 16 meses (99,8% das unidades correspondidas, WMAPE de 0,136%). Os indicadores macroeconômicos vêm do **Banco Central (SGS 25471)** e do **IBGE (PNAD Contínua)**. O dataset de modelagem ([`dados_autoo/painel/painel_reconstrucao.csv`](dados_autoo/painel/painel_reconstrucao.csv)) soma **30.286 registros**, **427 modelos-base**, **53 marcas** e **221 meses-alvo** (validação: 1.565 registros em set/2024–ago/2025; teste: 1.706 registros observados em out/2025–set/2026, cobrindo 95,2% a 98,3% do mercado). Os 19 atributos estão definidos em [`pipeline/src/dados.py`](pipeline/src/dados.py).
 - **Regra de corte *as-of*:** todos os atributos de um mês-alvo usam apenas informações já publicadas até o último dia do mês anterior (`data_corte`), impedindo vazamento de dados futuros tanto nas variáveis quanto no conjunto de treino de cada mês.
@@ -187,7 +187,7 @@ uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
 
 ```bash
 uv venv .venv-pycaret311 --python 3.11
-uv pip install --python .venv-pycaret311/bin/python -r requirements-pycaret.txt
+uv pip install --python .venv-pycaret311/bin/python -r notebook_pycaret/requirements.txt
 ```
 
 **Pipeline manual (Entrega 2):**
@@ -210,20 +210,19 @@ A GPU é opcional: [`pipeline/src/dispositivo.py`](pipeline/src/dispositivo.py) 
 
 ```text
 a2-mineracao-dados-emplacamentos/
-├── app/                                 # Aplicação web FastAPI, frontend, modelo, dados recortados e Docker
-├── prints/                              # Capturas de tela da aplicação e do deploy
-├── notebook_pycaret/                    # Notebooks PyCaret e comparação com o pipeline manual (etapas 2–3)
-├── pipeline/                            # Pipeline manual, notebooks 01–03, resultados, relatório e slides
-├── scripts/                             # Coleta, conciliação, validação as-of e protótipo (Entrega 1)
-├── dados_autoo/                         # Dataset construído pelo grupo (alvo, indicadores, painéis, auditorias)
-├── dados_externos/                      # Séries econômicas e manifestos de coleta
-├── Proposta_Dataset_Grupo2_Regressao.*  # Proposta de dataset da Entrega 1 (PDF e DOCX)
-├── requirements-pycaret.txt             # Dependências fixadas do ambiente PyCaret (Python 3.11)
-├── diagrama_pipeline.png                # Diagrama do pipeline de dados e modelagem
-└── LEIA-ME.md                           # Documentação detalhada da Entrega 1
+├── app/                  # Aplicação web FastAPI, frontend, modelos, dados recortados e Docker
+├── pipeline/             # Pipeline manual, notebooks 01–03, resultados, relatório (LaTeX) e slides
+├── notebook_pycaret/     # Notebooks PyCaret, comparação com o pipeline manual e requirements.txt (Python 3.11)
+├── scripts/              # Coleta, conciliação, validação as-of, protótipo e gerador da proposta
+├── dados_autoo/          # Dataset construído pelo grupo (alvo, indicadores, painéis, auditorias)
+├── dados_externos/       # Séries econômicas e manifestos de coleta
+└── docs/
+    ├── proposta/         # Proposta da Entrega 1 (PDF e DOCX), figuras e LEIA-ME.md
+    ├── planos/           # Planos de implementação usados durante o trabalho
+    └── prints/           # Capturas de tela da aplicação e do deploy
 ```
 
-Documentos principais: [Proposta (PDF)](Proposta_Dataset_Grupo2_Regressao.pdf) · [Entrega 1 (`LEIA-ME.md`)](LEIA-ME.md) · [Pipeline (`pipeline/README.md`)](pipeline/README.md) · [Relatório Técnico (PDF)](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf) · [Apresentação (PDF)](pipeline/apresentacao/Apresentacao_Grupo2_Regressao.pdf) · [App e Docker (`app/README.md`)](app/README.md).
+Documentos principais: [Proposta (PDF)](docs/proposta/Proposta_Dataset_Grupo2_Regressao.pdf) · [Entrega 1 (`LEIA-ME.md`)](docs/proposta/LEIA-ME.md) · [Pipeline (`pipeline/README.md`)](pipeline/README.md) · [Relatório Técnico (PDF)](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf) · [Apresentação (PDF)](pipeline/apresentacao/Apresentacao_Grupo2_Regressao.pdf) · [App e Docker (`app/README.md`)](app/README.md).
 
 ---
 

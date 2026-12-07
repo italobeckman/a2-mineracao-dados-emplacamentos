@@ -1,6 +1,6 @@
 # Ambiente PyCaret (Python 3.11) — versões efetivamente usadas nos notebooks
 # de modelagem e comparação em notebook_pycaret/.
-# Recriar com: uv venv .venv-pycaret311 --python 3.11 && uv pip install --python .venv-pycaret311/bin/python -r requirements-pycaret.txt
+# Recriar com: uv venv .venv-pycaret311 --python 3.11 && uv pip install --python .venv-pycaret311/bin/python -r notebook_pycaret/requirements.txt
 pycaret==3.3.2
 catboost==1.2.10
 xgboost==3.2.0
