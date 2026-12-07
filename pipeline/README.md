@@ -34,16 +34,21 @@ A = sem indicadores socioeconômicos · B = com juros, renda e desocupação.
 
 **Comparação ampla (notebook 3, cenário B).** Árvores e SVR ficaram entre 21,6% e 22,5%, empatados com o CatBoost; lineares, rede neural e KNN ficaram entre 24,0% e 25,4%. Após o Optuna, o modelo escolhido pela validação é o **ensemble** (CatBoost + LightGBM + XGBoost): 19,89% na validação e **21,57% no teste**, empatado com o CatBoost simples (−0,31 p.p., IC 95% de −0,03 a 0,68).
 
+> **Nota:** o WMAPE de 21,76% citado em `../LEIA-ME.md` vem do protótipo da Entrega 1 (`../scripts/08_prototipo.py`, validação de 18 meses e combinação 75% CatBoost + 25% `total_previsto_x_participacao`). Os resultados finais da Entrega 2 são os desta pasta (`21,88%` no CatBoost B e `21,57%` no ensemble Optuna).
+
 ## Como reproduzir
 
+A partir da raiz do repositório:
+
 ```bash
-cd a2
 python -m venv .venv
 .venv/bin/pip install -r pipeline/requirements.txt
 cd pipeline
 ../.venv/bin/python -m src.experimento          # cerca de 4 min (32 núcleos)
 ../.venv/bin/python -m src.comparacao           # cerca de 40 min (o SVR é o mais lento)
-../.venv/bin/python -m src.ajuste               # cerca de 20 min; o XGBoost usa a GPU (CUDA)
+../.venv/bin/python -m src.ajuste               # cerca de 20 min; usa GPU se disponível, senão CPU
 ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 cd .. && .venv/bin/python pipeline/relatorio/gerar_relatorio.py   # requer Google Chrome ou Chromium
 ```
+
+A GPU é opcional: `src/dispositivo.py` detecta CUDA automaticamente e cai para CPU quando não há GPU (é possível forçar com `A2_DEVICE=cpu` ou `A2_DEVICE=cuda`). Os resultados versionados do Optuna foram gerados em GPU; em CPU o tempo é maior e os números podem variar levemente.

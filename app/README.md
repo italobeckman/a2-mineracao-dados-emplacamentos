@@ -26,32 +26,28 @@ app/
 
 ## Como rodar localmente
 
-### Usando a venv do projeto (`.venv-pycaret311`)
-
-A partir da raiz do repositório:
+### Criando um ambiente virtual Python 3.11 (a partir da raiz do repositório)
 
 ```bash
-/home/matheusn/dev/faculdade/2026-2/mineracao/.venv-pycaret311/bin/python -m uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
+python3.11 -m venv .venv-app
+source .venv-app/bin/activate       # Windows: .venv-app\Scripts\activate
+pip install -r app/requirements.txt
+uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
 ```
 
-Ou a partir de `app/`:
-
-```bash
-cd app
-/home/matheusn/dev/faculdade/2026-2/mineracao/.venv-pycaret311/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
-```
-
-Acesse `http://localhost:8000` (interface web) ou `http://localhost:8000/docs` (Swagger).
-
-### Criando um ambiente isolado a partir de `app/requirements.txt`
+Ou entrando em `app/`:
 
 ```bash
 cd app
 python3.11 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate           # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
+
+Se você já criou o ambiente PyCaret do repositório (`.venv-pycaret311` com `requirements-pycaret.txt`), basta ativá-lo, garantir `fastapi` e `uvicorn` instalados e rodar `uvicorn app.backend.main:app --host 0.0.0.0 --port 8000` a partir da raiz.
+
+Acesse `http://localhost:8000` (interface web) ou `http://localhost:8000/docs` (Swagger).
 
 ### Regenerar dados e modelo provisório
 

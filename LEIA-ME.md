@@ -16,7 +16,7 @@ Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por mode
 | `dados_autoo/fonte/` | Conciliação de modelos (`conciliacao_autoo.csv`), cobertura anual, comparação por modelo contra Fenabrave (`comparacao_fenabrave.csv`), totais mensais e recuperação da janela Senatran. |
 | `dados_autoo/economia/` | Auditoria de temporalidade e comparação com SIDRA (`relatorio_indicadores.txt`). |
 | `dados_autoo/regressao/` | Resultados do experimento temporal, busca de hiperparâmetros (18 meses pré-teste), métricas na janela externa out/2025–set/2026 e bootstrap pareado em blocos. |
-| `evidencias/` | Cópias das figuras (`diagrama_pipeline.png`, `fig_mercado.png`) e relatórios principais para consulta rápida. |
+| `diagrama_pipeline.png`, `diagrama_pipeline.svg`, `fig_mercado.png` | Figuras da proposta (fluxo do pipeline e evolução do mercado). Os relatórios textuais ficam em `dados_autoo/fonte/relatorio_validacao_fonte.txt`, `dados_autoo/economia/relatorio_indicadores.txt` e `dados_autoo/regressao/relatorio_regressao.txt`. |
 | `scripts/` e `gerar_proposta.py` | Pipeline reprodutível e gerador dos documentos finais. |
 
 ## Principais números
@@ -27,6 +27,7 @@ Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por mode
 - **Teste (out/2025–set/2026):** 1.717 alvos elegíveis, 1.706 observados (95,2% a 98,3% do mercado).
 - **Regressão, com métodos escolhidos na validação (mar/2024–ago/2025), antes do teste:** por modelo, `B__longo__catboost__hiperparametros_e_calibracao`, WMAPE **21,76%** (MAE 357,1), que combina 75% CatBoost + 25% `total_previsto_x_participacao`; melhor do cenário A, 21,72% (mesma combinação); CatBoost puro: 22,14% (A) e 22,40% (B); referências: `total_previsto_x_participacao` 22,71% (diferença de −0,95 p.p., IC 95% de −2,76 a +0,31, não conclusiva), `ultimo_publicado` 26,97% e `sazonal` 31,34%. Na soma dos elegíveis, `A__longo__ridge__hiperparametros_e_calibracao` (50% Ridge + 50% sazonal) teve 7,65% contra 8,34% do sazonal (não conclusivo).
 - Os menores valores da tabela de teste (21,50% por modelo e 5,76% no total) **não** devem ser citados como desempenho: só são conhecidos depois de olhar o teste.
+- **Relação com a Entrega 2 (`pipeline/`):** o WMAPE de **21,76%** acima refere-se ao protótipo da Entrega 1 (`scripts/08_prototipo.py`), que usava validação de 18 meses (mar/2024–ago/2025) e combinação pós-processada (75% CatBoost + 25% `total_previsto_x_participacao`). Os números finais da Entrega 2 estão em `pipeline/` (**21,88%** no CatBoost B e **21,57%** no ensemble Optuna, com validação de 12 meses set/2024–ago/2025).
 
 ## Limites conhecidos
 
