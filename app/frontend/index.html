@@ -171,12 +171,12 @@
 
     /* ---------- Hero / Resumo do Panorama ---------- */
     .panorama-hero {
-      background: linear-gradient(135deg, #111827 0%, #1f2937 62%, #7f1d1d 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 26px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
       margin-bottom: 20px;
-      box-shadow: var(--shadow-md);
     }
 
     .hero-top {
@@ -209,8 +209,8 @@
     .hero-sub {
       margin: 6px 0 0;
       font-size: 14px;
-      color: #d1d5db;
-      max-width: 640px;
+      color: var(--muted);
+      max-width: 680px;
     }
 
     .hero-month-wrap {
@@ -221,20 +221,12 @@
     }
 
     .hero-month-wrap label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #d1d5db;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
     }
 
     .hero-month-wrap select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 14px;
       font-weight: 650;
       cursor: pointer;
     }
@@ -245,26 +237,21 @@
     }
 
     .hero-stats {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
       gap: 14px;
     }
 
     .hero-stat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px 15px;
+      padding: 2px 0;
     }
 
     .hero-stat-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #d1d5db;
+      font-size: 12px;
+      color: var(--muted);
       font-weight: 650;
     }
 
@@ -275,16 +262,11 @@
       letter-spacing: -0.02em;
     }
 
-    .hero-stat-note {
-      margin-top: 3px;
-      font-size: 11.5px;
-      color: #fca5a5;
-    }
-
+    .hero-stat-note,
     .hero-stat-note-muted {
       margin-top: 3px;
-      font-size: 11.5px;
-      color: #d1d5db;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* ---------- Panorama Layout (Filtros + Grade) ---------- */
@@ -403,7 +385,7 @@
     }
 
     .input-icon-wrap input {
-      padding-left: 36px;
+      padding-left: 12px;
     }
 
     input:focus,
@@ -419,32 +401,34 @@
       cursor: not-allowed;
     }
 
+    /* Mesmo visual dos botões de tipo de gráfico (.tipo-grafico) */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      gap: 0;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
     }
 
     .seg-btn {
       border: 0;
-      background: transparent;
+      background: var(--surface);
       color: var(--ink-2);
-      padding: 7px 6px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border-strong);
     }
 
     .seg-btn.active {
-      background: var(--surface);
-      color: var(--red);
-      box-shadow: var(--shadow-sm);
+      background: var(--ink);
+      color: #ffffff;
     }
 
     /* ---------- Toolbar & Chips ---------- */
@@ -640,13 +624,11 @@
     }
 
     .kpi-card.kpi-blue {
-      background: var(--blue-soft);
-      border-color: var(--blue-border);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
-    .kpi-blue .kpi-label {
-      color: var(--blue);
-    }
+    .kpi-blue .kpi-label { color: var(--muted); }
 
     .nota-discreta {
       margin: 8px 0 0;
@@ -800,13 +782,13 @@
     }
 
     .kpi-card.kpi-red {
-      background: var(--red-soft);
-      border-color: var(--red-border);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
     .kpi-card.kpi-green {
-      background: var(--green-soft);
-      border-color: var(--green-border);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
     .kpi-label {
@@ -817,8 +799,33 @@
       color: var(--muted);
     }
 
-    .kpi-red .kpi-label { color: var(--red-dark); }
-    .kpi-green .kpi-label { color: var(--green); }
+    .kpi-red .kpi-label { color: var(--muted); }
+    .chart-wrap-barras { position: relative; height: 380px; }
+    .grafico { width: 100%; height: 100%; }
+    .grafico-top10 { height: 360px; }
+    .card-grafico-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .card-grafico-head .panel-title { margin: 0; }
+    .card-grafico-head .panel-sub { margin: 2px 0 0; }
+    .tipo-grafico { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+    .tipo-grafico button { border: 0; background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 6px 12px; cursor: pointer; }
+    .tipo-grafico button + button { border-left: 1px solid var(--border-strong); }
+    .tipo-grafico button.active { background: var(--ink); color: #ffffff; }
+    .tipo-grafico button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .fonte-grafico { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .grafico-indisponivel { margin: 0; padding: 24px; color: var(--muted); font-size: 13px; }
+    .tag-escolhido { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 11px; font-weight: 650; color: var(--ink-2); vertical-align: 1px; }
+    .cenario-socio { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
+    .cenario-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+    .cenario-head strong { font-size: 14.5px; }
+    .socio-hint { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .socio-hint.alterado { color: var(--blue); font-weight: 650; }
+    .socio-hint.fora { color: var(--amber); font-weight: 650; }
+    .nota-socio { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+    .nota-grafico { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .legenda-sinal { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin: 0 0 10px; }
+    .legenda-sinal span { display: inline-flex; align-items: center; gap: 6px; }
+    .legenda-sinal i.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .kpi-green .kpi-label { color: var(--muted); }
 
     .kpi-value {
       margin-top: 5px;
@@ -1075,28 +1082,23 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brand-home" role="button" tabindex="0">
-        <span class="brand-icon"><i data-lucide="car-front" width="20" height="20"></i></span>
         <span class="brand-name">Emplaca<span>motors</span></span>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções do Emplacamotors">
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="panorama">
-          <i data-lucide="layout-grid" width="16" height="16"></i>
           Panorama
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="prever">
-          <i data-lucide="sliders-horizontal" width="16" height="16"></i>
           Prever
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="metricas">
-          <i data-lucide="bar-chart-3" width="16" height="16"></i>
           Métricas
         </button>
       </nav>
 
       <div class="topbar-right">
         <span class="badge-provisorio" id="badge-provisorio">
-          <i data-lucide="flask-conical" width="14" height="14"></i>
           Modelo provisório
         </span>
       </div>
@@ -1109,16 +1111,9 @@
       <div class="panorama-hero">
         <div class="hero-top">
           <div>
-            <div class="hero-kicker">
-              <i data-lucide="trending-up" width="14" height="14"></i>
-              Mercado nacional de veículos leves
-            </div>
-            <h1>Encontre a previsão do seu carro</h1>
+            <h1>Previsões de emplacamento por modelo</h1>
             <p class="hero-sub">
-              Panorama neutro dos emplacamentos previstos no Brasil inteiro, modelo a modelo. Clique em qualquer carro para ver o valor real, a última venda no corte e simular cenários.
-            </p>
-            <p class="nota-discreta">
-              Previsões da avaliação mês a mês: para cada mês, o modelo foi treinado só com o que estava publicado até o corte.
+              Cada mês do teste foi previsto por um modelo treinado só com o que estava publicado até o fim do mês anterior. Os totais somam os modelos exibidos (cerca de 96% do mercado). Clique num carro para ver os detalhes.
             </p>
           </div>
 
@@ -1132,9 +1127,9 @@
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-label">Total previsto (selecionados)</div>
+            <div class="hero-stat-label">Total previsto</div>
             <div class="hero-stat-value" id="pan-total-previsto">—</div>
-            <div class="hero-stat-note">soma dos modelos selecionados; não cobre 100% do mercado</div>
+            <div class="hero-stat-note">soma dos modelos exibidos</div>
           </div>
           <div class="hero-stat">
             <div class="hero-stat-label">Total real no mês</div>
@@ -1156,7 +1151,6 @@
 
       <div class="mobile-filter-bar">
         <button type="button" class="btn-mobile-filtros" id="btn-mobile-filtros">
-          <i data-lucide="sliders-horizontal" width="16" height="16"></i>
           Filtros <span id="mobile-filtros-badge"></span>
         </button>
         <span class="catalog-count" id="mobile-count"></span>
@@ -1166,7 +1160,6 @@
         <aside class="sidebar" id="panorama-sidebar" aria-label="Filtros do Panorama">
           <div class="sidebar-header">
             <h2 class="sidebar-title">
-              <i data-lucide="filter" width="15" height="15"></i>
               Filtros
             </h2>
             <button type="button" class="btn-link-clear" id="btn-limpar-filtros">Limpar</button>
@@ -1175,7 +1168,6 @@
           <div class="filter-group">
             <label class="filter-label" for="filtro-busca">Buscar por nome ou marca</label>
             <div class="input-icon-wrap">
-              <i data-lucide="search" width="15" height="15"></i>
               <input id="filtro-busca" type="search" placeholder="Ex.: Polo, Strada, BYD..." autocomplete="off" />
             </div>
           </div>
@@ -1205,6 +1197,21 @@
         </aside>
 
         <div>
+          <div class="panel" id="panel-top10">
+            <div class="card-grafico-head">
+              <div>
+                <h2 class="panel-title" style="font-size: 16.5px;">Maiores previsões do mês</h2>
+                <p class="panel-sub" id="top10-sub">—</p>
+              </div>
+              <div class="tipo-grafico" role="group" aria-label="Tipo do gráfico de maiores previsões" data-grafico="top10">
+                <button type="button" data-tipo="bar" class="active">Barras</button>
+                <button type="button" data-tipo="column">Colunas</button>
+              </div>
+            </div>
+            <div id="grafico-top10" class="grafico-top10"></div>
+            <p class="fonte-grafico">Fonte: AUTOO (emplacamentos reais); previsões da avaliação mês a mês do Ensemble.</p>
+          </div>
+
           <div class="catalog-toolbar">
             <div class="catalog-count" id="catalog-count">Carregando modelos...</div>
             <div class="sort-wrap">
@@ -1230,10 +1237,10 @@
       <div class="panel">
         <h2 class="panel-title">Consultar ou simular uma previsão</h2>
         <p class="panel-sub">
-          Escolha marca, modelo e mês do período de teste (out/2025–set/2026) para consultar os atributos do corte ou ajustar valores no bloco avançado.
+          Out/2025 a set/2026 é o período de teste, com valor real para comparar. Out e nov/2026 vão além dos dados coletados.
         </p>
-        <p class="nota-prever">
-          Modelo único treinado até ago/2025; o Panorama usa a avaliação mês a mês, por isso os valores podem diferir um pouco.
+        <p class="nota-prever" id="prev-nota-modelo">
+          Meses do teste usam um modelo fixo treinado até ago/2025; o Panorama usa um modelo retreinado a cada mês, por isso os valores diferem um pouco.
         </p>
 
         <form id="form-prever">
@@ -1258,12 +1265,38 @@
             </div>
           </div>
 
+          <div class="cenario-socio" id="cenario-socio">
+            <div class="cenario-head">
+              <strong>Cenário socioeconômico</strong>
+              <button type="button" class="btn-link-clear" id="btn-socio-publicados">Usar valores publicados</button>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label class="filter-label" for="socio-juros">Juros do financiamento de veículos (% a.m.)</label>
+                <input id="socio-juros" type="number" step="0.01" data-socio="juros" disabled placeholder="Escolha o mês" />
+                <div class="socio-hint" id="hint-juros"></div>
+              </div>
+              <div>
+                <label class="filter-label" for="socio-renda">Variação da renda real em 12 meses (%)</label>
+                <input id="socio-renda" type="number" step="0.1" data-socio="renda" disabled placeholder="Escolha o mês" />
+                <div class="socio-hint" id="hint-renda"></div>
+              </div>
+              <div>
+                <label class="filter-label" for="socio-desocupacao">Taxa de desocupação (%)</label>
+                <input id="socio-desocupacao" type="number" step="0.1" data-socio="desocupacao" disabled placeholder="Escolha o mês" />
+                <div class="socio-hint" id="hint-desocupacao"></div>
+              </div>
+            </div>
+            <p class="nota-socio">
+              Associação aprendida, não causa e efeito: juros baixos coincidiram com desocupação alta e com a pandemia, então baixar os juros pode até reduzir a previsão. Os três indicadores pesam cerca de 4% nas previsões.
+            </p>
+          </div>
+
           <div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
             <span style="font-size: 12.5px; color: var(--muted);">
               Atributos calculados sem vazamento temporal até o fechamento do mês anterior ao alvo.
             </span>
             <button type="submit" class="btn-primary" id="btn-prever" disabled>
-              <i data-lucide="sparkles" width="16" height="16"></i>
               Ver previsão
             </button>
           </div>
@@ -1283,9 +1316,9 @@
 
           <div class="grid-3">
             <div class="kpi-card kpi-red">
-              <div class="kpi-label">Previsão (modelo único .pkl)</div>
+              <div class="kpi-label" id="prev-kpi-previsto-label">Previsão (modelo único .pkl)</div>
               <div class="kpi-value" id="prev-kpi-previsto">—</div>
-              <div class="kpi-sub">unidades estimadas no mês</div>
+              <div class="kpi-sub" id="prev-kpi-previsto-sub">unidades estimadas no mês</div>
             </div>
 
             <div class="kpi-card kpi-blue" id="prev-card-mensal">
@@ -1309,21 +1342,66 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-label">Erro típico</div>
+              <div class="kpi-label">Erro médio no teste</div>
               <div class="kpi-value" id="prev-kpi-erro-tipico">—</div>
               <div class="kpi-sub" id="prev-kpi-erro-origem">—</div>
             </div>
           </div>
 
           <div style="margin-top: 22px;">
-            <h3 style="margin: 0 0 4px; font-size: 15.5px; font-weight: 800;">Histórico de emplacamentos e ponto previsto</h3>
-            <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
-              Série real até o mês-alvo comparada à estimativa do modelo.
-            </p>
+            <div class="card-grafico-head">
+              <div>
+                <h3 class="panel-title" style="font-size: 15.5px;">Histórico e previsão</h3>
+                <p class="panel-sub">Em cinza, meses publicados depois do corte: o modelo não os usou.</p>
+              </div>
+              <div class="tipo-grafico" role="group" aria-label="Tipo do gráfico de histórico" data-grafico="hist">
+                <button type="button" data-tipo="line" class="active">Linhas</button>
+                <button type="button" data-tipo="column">Colunas</button>
+              </div>
+            </div>
             <div class="chart-wrap">
-              <canvas id="grafico-historico"></canvas>
+              <div id="grafico-historico" class="grafico"></div>
+            </div>
+            <p class="fonte-grafico">Fonte: AUTOO (emplacamentos mensais).</p>
+          </div>
+        </div>
+
+        <div class="panel" id="prev-panel-metricas">
+          <h3 class="panel-title" style="font-size: 16.5px;">Métricas deste carro no teste</h3>
+          <p class="panel-sub" id="prev-met-sub" style="margin-bottom: 14px;">—</p>
+          <div class="grid-4" id="prev-met-kpis"></div>
+          <div style="margin-top: 18px;">
+            <div class="card-grafico-head">
+              <p class="panel-sub">Real × previsto na avaliação mês a mês (modelo retreinado a cada corte).</p>
+              <div class="tipo-grafico" role="group" aria-label="Tipo do gráfico de desempenho" data-grafico="desemp">
+                <button type="button" data-tipo="line" class="active">Linhas</button>
+                <button type="button" data-tipo="column">Colunas</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="grafico-desempenho" class="grafico"></div>
+            </div>
+            <p class="fonte-grafico">Fonte: AUTOO (real); previsões do Ensemble no teste out/2025–set/2026.</p>
+          </div>
+        </div>
+
+        <div class="panel" id="prev-panel-pesos">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px;">
+            <h3 class="panel-title" style="font-size: 16.5px; margin: 0;">Peso de cada atributo na previsão</h3>
+            <div class="segmented" style="width: auto; grid-template-columns: repeat(2, auto);" role="group" aria-label="Escopo do gráfico de pesos">
+              <button type="button" class="seg-btn active" data-escopo-peso="local">Nesta previsão</button>
+              <button type="button" class="seg-btn" data-escopo-peso="global">Média no teste</button>
             </div>
           </div>
+          <p class="panel-sub" id="prev-pesos-sub" style="margin-bottom: 10px;">—</p>
+          <div class="legenda-sinal" id="prev-pesos-legenda">
+            <span><i class="sw" style="background:#1d4ed8"></i>aumenta</span>
+            <span><i class="sw" style="background:#c2410c"></i>reduz</span>
+          </div>
+          <div class="chart-wrap-barras">
+            <div id="grafico-pesos" class="grafico"></div>
+          </div>
+          <p class="fonte-grafico" id="prev-pesos-nota"></p>
         </div>
 
         <div class="panel">
@@ -1336,12 +1414,11 @@
           <details class="avancado" id="bloco-avancado">
             <summary>Avançado — editar atributos e recalcular previsão</summary>
             <p style="margin: 10px 0 14px; font-size: 13px; color: var(--muted);">
-              Altere qualquer atributo numérico abaixo para simular como a previsão responde. O valor real e o histórico continuam sendo os do mês selecionado.
+              Altere qualquer atributo numérico abaixo para simular como a previsão responde (juros, renda e desocupação ficam no cenário socioeconômico, acima). O valor real e o histórico continuam sendo os do mês selecionado.
             </p>
             <div class="attr-grid" id="prev-atributos-editaveis"></div>
             <div class="avancado-actions">
               <button type="button" class="btn-primary" id="btn-recalcular-override">
-                <i data-lucide="refresh-cw" width="15" height="15"></i>
                 Recalcular com atributos editados
               </button>
               <button type="button" class="btn-secondary" id="btn-restaurar-atributos">
@@ -1368,7 +1445,7 @@
             <h3 class="panel-title" style="font-size: 17px; margin: 0;">Comparação de modelos no teste</h3>
             <p class="panel-sub" style="margin: 2px 0 0;" id="met-nota-tabela"></p>
           </div>
-          <div class="segmented" style="width: auto; min-width: 220px;" role="group" aria-label="Filtro da tabela de modelos">
+          <div class="segmented" style="width: auto; grid-template-columns: repeat(2, auto);" role="group" aria-label="Filtro da tabela de modelos">
             <button type="button" class="seg-btn active" data-filtro-met="principais">Principais</button>
             <button type="button" class="seg-btn" data-filtro-met="todos">Todos</button>
           </div>
@@ -1459,11 +1536,29 @@
       </div>
 
       <div class="panel">
+        <div class="card-grafico-head">
+          <div>
+            <h3 class="panel-title" style="font-size: 17px;">Peso de cada atributo (média no teste)</h3>
+            <p class="panel-sub" id="met-pesos-sub">Carregando...</p>
+          </div>
+          <div class="tipo-grafico" role="group" aria-label="Tipo do gráfico de importância" data-grafico="impMet">
+            <button type="button" data-tipo="bar" class="active">Barras</button>
+            <button type="button" data-tipo="treemap">Treemap</button>
+          </div>
+        </div>
+        <div class="chart-wrap-barras">
+          <div id="grafico-pesos-met" class="grafico"></div>
+        </div>
+        <p class="fonte-grafico" id="met-pesos-grupos"></p>
+      </div>
+
+      <div class="panel">
         <h3 class="panel-title" style="font-size: 17px;">Previsto × Real no teste</h3>
         <p class="panel-sub" id="met-nota-scatter"></p>
         <div class="chart-wrap-tall">
-          <canvas id="grafico-scatter"></canvas>
+          <div id="grafico-scatter" class="grafico"></div>
         </div>
+        <p class="fonte-grafico">Fonte: AUTOO (real); previsões do Ensemble no teste. Arraste para dar zoom.</p>
       </div>
 
       <div class="grid-2">
@@ -1520,8 +1615,13 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- Highcharts 13.1.1 servido localmente (uso educacional gratuito; ver vendor/highcharts/LEIA-ME.txt) -->
+  <script src="/static/vendor/highcharts/highcharts.js"></script>
+  <script src="/static/vendor/highcharts/treemap.js"></script>
+  <script src="/static/vendor/highcharts/exporting.js"></script>
+  <script src="/static/vendor/highcharts/offline-exporting.js"></script>
+  <script src="/static/vendor/highcharts/export-data.js"></script>
+  <script src="/static/vendor/highcharts/accessibility.js"></script>
   <script>
     const NOMES_MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
@@ -1561,6 +1661,111 @@
     const fmtDec2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtDec3 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
+    // ---------- Highcharts: um tema para todos os gráficos ----------
+    // Paleta validada (scripts/validate_palette.js da skill de dataviz): real × previsto e aumenta × reduz
+    // passam na separação para daltonismo; os grupos do treemap levam rótulo visível.
+    const COR = {
+      tinta: "#111827", tinta2: "#374151", muted: "#6b7280", grade: "rgba(17, 24, 39, 0.07)", eixo: "#d1d5db",
+      real: "#1f2937", previsto: "#dc2626", depois: "#9ca3af", aumenta: "#1d4ed8", reduz: "#c2410c",
+      neutro: "#6b7280", outros: "#d1d5db"
+    };
+    const CORES_GRUPO = {
+      "Histórico do modelo": "#1d4ed8", "Mercado": "#c2410c", "Identificação": "#0d9488",
+      "Socioeconômicos": "#7c3aed", "Calendário": "#a16207"
+    };
+    const temGraficos = typeof Highcharts !== "undefined";
+    if (temGraficos) {
+      Highcharts.setOptions({
+        lang: {
+          decimalPoint: ",", thousandsSep: ".",
+          months: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+          shortMonths: NOMES_MESES,
+          weekdays: ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"],
+          contextButtonTitle: "Menu do gráfico", downloadPNG: "Baixar PNG", downloadJPEG: "Baixar JPEG",
+          downloadSVG: "Baixar SVG", downloadPDF: "Baixar PDF", downloadCSV: "Baixar CSV", downloadXLS: "Baixar XLS",
+          viewData: "Ver tabela de dados", hideData: "Ocultar tabela de dados", viewFullscreen: "Tela cheia",
+          exitFullscreen: "Sair da tela cheia", printChart: "Imprimir", resetZoom: "Desfazer zoom",
+          resetZoomTitle: "Voltar ao zoom 1:1", noData: "Sem dados", loading: "Carregando...",
+          numericSymbols: [" mil", " mi", " bi", " tri", " quatri", " quint"]
+        },
+        chart: {
+          backgroundColor: "transparent",
+          style: { fontFamily: getComputedStyle(document.body).fontFamily },
+          spacing: [30, 4, 10, 4]  // o topo abriga o botão de menu sem cobrir o gráfico
+        },
+        title: { text: null },
+        subtitle: { text: null },
+        credits: { enabled: false },
+        xAxis: {
+          lineColor: COR.eixo, tickColor: COR.eixo,
+          labels: { style: { color: COR.muted, fontSize: "12px" } },
+          title: { style: { color: COR.muted, fontWeight: "500" } }
+        },
+        yAxis: {
+          gridLineColor: COR.grade,
+          labels: { style: { color: COR.muted, fontSize: "12px" } },
+          title: { style: { color: COR.muted, fontWeight: "500" } }
+        },
+        legend: { itemStyle: { color: COR.tinta2, fontWeight: "500", fontSize: "12.5px" }, symbolRadius: 2 },
+        tooltip: {
+          backgroundColor: "#ffffff", borderColor: "#e5e7eb", borderRadius: 8, shadow: false,
+          style: { color: COR.tinta, fontSize: "12.5px" }
+        },
+        plotOptions: {
+          series: { animation: false },
+          column: { borderRadius: 3, borderWidth: 0 },
+          bar: { borderRadius: 3, borderWidth: 0 }
+        },
+        exporting: {
+          fallbackToExportServer: false,
+          buttons: {
+            contextButton: {
+              menuItems: ["downloadPNG", "downloadSVG", "downloadCSV", "separator", "viewData"],
+              symbolStroke: COR.muted,
+              theme: { fill: "transparent" }
+            }
+          }
+        }
+      });
+    }
+
+    function criarGrafico(id, chave, opcoes) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      if (estado[chave]) {
+        estado[chave].destroy();
+        estado[chave] = null;
+      }
+      if (!temGraficos) {
+        el.innerHTML = '<p class="grafico-indisponivel">Gráfico indisponível: a biblioteca de gráficos não carregou.</p>';
+        return null;
+      }
+      estado[chave] = Highcharts.chart(id, opcoes);
+      return estado[chave];
+    }
+
+    function pontoDoContexto(ctx) {
+      return ctx && ctx.point ? ctx.point : ctx;
+    }
+
+    // Botões "Linhas / Colunas / Barras / Treemap" de cada gráfico
+    const REDESENHAR = {
+      hist: () => estado.ultimaPrevisao && renderizarGraficoHistorico(estado.ultimaPrevisao),
+      desemp: () => estado.ultimaPrevisao && renderizarGraficoDesempenho(estado.ultimaPrevisao),
+      top10: () => renderizarTop10(filtrarEOrdenarItens()),
+      impMet: () => renderizarPesosMetricas()
+    };
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tipo-grafico button");
+      if (!btn) return;
+      const grupo = btn.closest(".tipo-grafico");
+      const chave = grupo.dataset.grafico;
+      estado.tipos[chave] = btn.dataset.tipo;
+      grupo.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      grupo.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (REDESENHAR[chave]) REDESENHAR[chave]();
+    });
+
     function formatarMes(mesStr) {
       if (!mesStr || !mesStr.includes("-")) return mesStr || "—";
       const [ano, mes] = mesStr.split("-");
@@ -1572,6 +1777,7 @@
       if (mesStr >= "2025-10" && mesStr <= "2026-09") return "Período de teste (out/2025–set/2026)";
       if (mesStr >= "2024-09" && mesStr <= "2025-08") return "Período de validação (set/2024–ago/2025)";
       if (mesStr === "2025-09") return "Mês intermediário (set/2025)";
+      if (mesStr > "2026-09") return "Previsão além dos dados (sem valor real)";
       return "Período histórico";
     }
 
@@ -1596,6 +1802,16 @@
       ultimaPrevisao: null,
       graficoHist: null,
       graficoScatter: null,
+      graficoDesempenho: null,
+      cenario: null,
+      graficoPesos: null,
+      graficoPesosMet: null,
+      escopoPeso: "local",
+      tipos: { hist: "line", desemp: "line", top10: "bar", impMet: "bar" },
+      graficoTop10: null,
+      tokenCenario: 0,
+      tokenPrevisao: 0,
+      importancia: null,
       marcasCarregadas: false
     };
 
@@ -1728,7 +1944,8 @@
     function filtrarEOrdenarItens() {
       if (!estado.catalogo) return [];
       const f = estado.filtros;
-      const termo = f.busca.trim().toLowerCase();
+      const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const termo = semAcento(f.busca.trim());
 
       let lista = estado.catalogo.itens.filter((it) => {
         if (f.marca && it.marca !== f.marca) return false;
@@ -1736,7 +1953,7 @@
         if (f.tendencia === "altas" && !(it.variacao_pct !== null && it.variacao_pct > 0)) return false;
         if (f.tendencia === "quedas" && !(it.variacao_pct !== null && it.variacao_pct < 0)) return false;
         if (termo) {
-          const texto = `${it.marca} ${it.modelo_base}`.toLowerCase();
+          const texto = semAcento(`${it.marca} ${it.modelo_base}`);
           if (!texto.includes(termo)) return false;
         }
         return true;
@@ -1827,6 +2044,7 @@
       cardsGrid.replaceChildren();
       if (!itens.length) {
         cardsGrid.innerHTML = '<div class="empty-state">Nenhum modelo encontrado com os filtros atuais.</div>';
+        renderizarTop10(itens);
         return;
       }
 
@@ -1853,8 +2071,8 @@
         }
 
         const erroVal = it.erro_tipico && it.erro_tipico.valor !== null
-          ? `± ${fmtInt.format(Math.round(it.erro_tipico.valor))} un.`
-          : "± —";
+          ? `erro médio no teste: ${fmtInt.format(Math.round(it.erro_tipico.valor))} un.`
+          : "erro médio indisponível";
         const erroTooltip = it.erro_tipico && it.erro_tipico.origem
           ? `Erro típico: ${it.erro_tipico.origem}`
           : "Erro típico indisponível";
@@ -1890,6 +2108,7 @@
         frag.appendChild(card);
       }
       cardsGrid.appendChild(frag);
+      renderizarTop10(itens);
     }
 
     panMesSelect.addEventListener("change", () => carregarCatalogo(panMesSelect.value));
@@ -2004,8 +2223,84 @@
       const resp = await fetch(`/meses?marca=${encodeURIComponent(marca)}&modelo=${encodeURIComponent(modelo)}`);
       if (!resp.ok) throw new Error("Falha ao carregar meses.");
       const meses = await resp.json();
-      popularSelect(prevMes, [...meses].reverse(), "Selecione o mês", (m) => `${formatarMes(m)} (${m})`);
+      popularSelect(prevMes, [...meses].reverse(), "Selecione o mês", (m) =>
+        m > "2026-09" ? `${formatarMes(m)} (${m}) — previsão além dos dados` : `${formatarMes(m)} (${m})`
+      );
     }
+
+    // ---------- Cenário socioeconômico ----------
+    const SOCIO = ["juros", "renda", "desocupacao"];
+    const socioInputs = Object.fromEntries(SOCIO.map((s) => [s, document.getElementById(`socio-${s}`)]));
+
+    async function carregarCenario(mes) {
+      const token = ++estado.tokenCenario;
+      estado.cenario = null;
+      btnPrever.disabled = true;
+      for (const s of SOCIO) {
+        socioInputs[s].value = "";
+        socioInputs[s].disabled = true;
+        document.getElementById(`hint-${s}`).textContent = "";
+      }
+      if (!mes) return;
+      const resp = await fetch(`/cenario?mes=${encodeURIComponent(mes)}`);
+      // Uma troca rápida de mês pode fazer a resposta antiga chegar por último: descarta.
+      if (token !== estado.tokenCenario || prevMes.value !== mes) return;
+      if (!resp.ok) return;
+      const cenario = await resp.json();
+      if (token !== estado.tokenCenario || prevMes.value !== mes) return;
+      estado.cenario = cenario;
+      btnPrever.disabled = !(prevMarca.value && prevModelo.value && prevMes.value);
+      for (const s of SOCIO) {
+        socioInputs[s].value = estado.cenario.publicados[s] ?? "";
+        socioInputs[s].disabled = false;
+      }
+      atualizarDicasSocio();
+    }
+
+    function atualizarDicasSocio() {
+      const c = estado.cenario;
+      if (!c) return;
+      for (const s of SOCIO) {
+        const hint = document.getElementById(`hint-${s}`);
+        const pub = c.publicados[s];
+        const faixa = (c.faixa_treino || {})[s];
+        const val = socioInputs[s].value === "" ? null : Number(socioInputs[s].value);
+        const fmt = (v) => fmtDec2.format(v);
+        hint.className = "socio-hint";
+        if (val !== null && faixa && (val < faixa.min || val > faixa.max)) {
+          hint.classList.add("fora");
+          hint.textContent = `fora do que o modelo viu no treino (${fmt(faixa.min)} a ${fmt(faixa.max)}): ele trata como o extremo mais próximo`;
+        } else if (val !== null && pub !== null && Math.abs(val - pub) > 1e-9) {
+          hint.classList.add("alterado");
+          hint.textContent = `alterado · publicado até ${c.data_corte.split("-").reverse().join("/")}: ${fmt(pub)}`;
+        } else {
+          hint.textContent = pub !== null
+            ? `publicado até ${c.data_corte.split("-").reverse().join("/")}${faixa ? ` · treino: ${fmt(faixa.min)} a ${fmt(faixa.max)}` : ""}`
+            : "indisponível no corte";
+        }
+      }
+    }
+
+    function overridesSocio() {
+      const c = estado.cenario;
+      if (!c) return {};
+      const out = {};
+      for (const s of SOCIO) {
+        if (socioInputs[s].value === "") {
+          throw new Error("Preencha juros, renda e desocupação (ou use 'Usar valores publicados').");
+        }
+        const v = Number(socioInputs[s].value);
+        if (c.publicados[s] === null || Math.abs(v - c.publicados[s]) > 1e-9) out[s] = v;
+      }
+      return out;
+    }
+
+    SOCIO.forEach((s) => socioInputs[s].addEventListener("input", atualizarDicasSocio));
+    document.getElementById("btn-socio-publicados").addEventListener("click", () => {
+      if (!estado.cenario) return;
+      for (const s of SOCIO) socioInputs[s].value = estado.cenario.publicados[s] ?? "";
+      atualizarDicasSocio();
+    });
 
     prevMarca.addEventListener("change", () => carregarModelosPrever(prevMarca.value).catch((e) => {
       prevErro.textContent = e.message;
@@ -2019,6 +2314,7 @@
 
     prevMes.addEventListener("change", () => {
       btnPrever.disabled = !(prevMarca.value && prevModelo.value && prevMes.value);
+      carregarCenario(prevMes.value);
     });
 
     async function abrirPreverPreenchido(marca, modelo, mes) {
@@ -2032,6 +2328,7 @@
       await carregarMesesPrever(marca, modelo);
       prevMes.value = mes;
       btnPrever.disabled = false;
+      await carregarCenario(mes);
       await executarPrevisao(null);
     }
 
@@ -2045,27 +2342,57 @@
         modelo_base: prevModelo.value,
         mes: prevMes.value
       };
-      if (atributosOverride) {
-        payload.atributos_override = atributosOverride;
-      }
-
+      const token = ++estado.tokenPrevisao;
       btnPrever.disabled = true;
       try {
+        // Edições do bloco avançado (só se forem do mesmo carro e mês) + cenário do formulário
+        const avancado = atributosOverride ?? edicoesAvancadasValidas(payload);
+        const overrides = { ...avancado, ...overridesSocio() };
+        if (Object.keys(overrides).length) {
+          payload.atributos_override = overrides;
+        }
         const resp = await fetch("/prever", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
         const dados = await resp.json();
-        if (!resp.ok) throw new Error(dados.detail || "Não foi possível calcular a previsão.");
+        if (token !== estado.tokenPrevisao) return;  // chegou depois de outra consulta
+        if (!resp.ok) {
+          const det = Array.isArray(dados.detail) ? dados.detail.map((d) => d.msg).join("; ") : dados.detail;
+          throw new Error(det || "Não foi possível calcular a previsão.");
+        }
         estado.ultimaPrevisao = dados;
         renderizarResultadoPrever(dados);
       } catch (e) {
+        if (token !== estado.tokenPrevisao) return;
         prevErro.textContent = e.message;
         prevErro.style.display = "block";
       } finally {
-        btnPrever.disabled = false;
+        if (token === estado.tokenPrevisao) btnPrever.disabled = false;
       }
+    }
+
+    // Edições do bloco avançado que diferem do publicado, se a última previsão é do mesmo carro e mês
+    function edicoesAvancadasValidas(payload) {
+      const ult = estado.ultimaPrevisao;
+      if (!ult || ult.marca !== payload.marca || ult.modelo_base !== payload.modelo_base || ult.mes !== payload.mes) {
+        return {};
+      }
+      const out = {};
+      document.querySelectorAll("#prev-atributos-editaveis input[data-attr]").forEach((inp) => {
+        const chave = inp.dataset.attr;
+        const original = ult.atributos_originais[chave];
+        if (inp.value === "") {
+          if (original !== null && original !== undefined) {
+            throw new Error(`Campo vazio no bloco avançado: ${ROTULOS_ATRIBUTOS[chave] || chave}. Use 'Restaurar valores do corte'.`);
+          }
+          return;
+        }
+        const v = Number(inp.value);
+        if (original === null || original === undefined || Math.abs(v - original) > 1e-9) out[chave] = v;
+      });
+      return out;
     }
 
     function renderizarResultadoPrever(dados) {
@@ -2074,14 +2401,27 @@
       document.getElementById("prev-tag-periodo").textContent = classificarPeriodo(dados.mes);
 
       document.getElementById("prev-kpi-previsto").textContent = `${fmtInt.format(Math.round(dados.previsto))} un.`;
+      const mu = dados.modelo_usado || {};
+      const fimTreino = (mu.periodo_treino || "").split(" a ").pop();
+      document.getElementById("prev-kpi-previsto-label").textContent =
+        mu.tipo_mes === "futuro" ? "Previsão (modelo do corte deste mês)" : "Previsão (modelo único .pkl)";
+      const wmPkl = (dados.metricas_gerais_teste || {}).wmape_pkl;
+      document.getElementById("prev-kpi-previsto-sub").textContent = fimTreino
+        ? `treinado até ${formatarMes(fimTreino)}` +
+          (mu.tipo_mes === "futuro"
+            ? " · sem valor real para comparar"
+            : (wmPkl != null ? ` · WMAPE no teste: ${fmtDec2.format(wmPkl)}%` : ""))
+        : "unidades estimadas no mês";
 
       const cardMensal = document.getElementById("prev-card-mensal");
       if (dados.previsao_avaliacao_mensal !== null && dados.previsao_avaliacao_mensal !== undefined) {
         cardMensal.style.display = "block";
         document.getElementById("prev-kpi-mensal").textContent =
           `${fmtInt.format(Math.round(dados.previsao_avaliacao_mensal))} un.`;
+        const wmMensal = (dados.metricas_gerais_teste || {}).wmape;
         document.getElementById("prev-kpi-mensal-sub").textContent =
-          dados.modelo_avaliacao_mensal || "avaliação mês a mês no teste";
+          (dados.override_aplicado ? "sem a simulação · " : "") +
+          `modelo retreinado a cada mês` + (wmMensal != null ? ` · WMAPE no teste: ${fmtDec2.format(wmMensal)}%` : "");
       } else {
         cardMensal.style.display = "none";
       }
@@ -2106,13 +2446,16 @@
         document.getElementById("prev-kpi-real-sub").textContent =
           `erro: ${fmtInt.format(Math.round(dados.erro_abs))} un.${pctTxt}`;
       } else {
-        document.getElementById("prev-kpi-real").textContent = "Indisponível";
-        document.getElementById("prev-kpi-real-sub").textContent = "alvo não publicado neste mês";
+        const futuro = (dados.modelo_usado || {}).tipo_mes === "futuro";
+        document.getElementById("prev-kpi-real").textContent = futuro ? "Ainda sem dado" : "Indisponível";
+        document.getElementById("prev-kpi-real-sub").textContent = futuro
+          ? "mês depois do fim dos dados coletados (set/2026)"
+          : "alvo não publicado neste mês";
       }
 
       const et = dados.erro_tipico || {};
       document.getElementById("prev-kpi-erro-tipico").textContent =
-        et.valor !== null && et.valor !== undefined ? `± ${fmtInt.format(Math.round(et.valor))} un.` : "—";
+        et.valor !== null && et.valor !== undefined ? `${fmtInt.format(Math.round(et.valor))} un.` : "—";
       document.getElementById("prev-kpi-erro-origem").textContent = et.origem || "—";
 
       if (!dados.elegivel) {
@@ -2121,8 +2464,24 @@
         prevAvisoEleg.style.display = "block";
       }
       if (dados.override_aplicado) {
-        prevAvisoOver.textContent =
-          "Simulação ativa: a previsão acima usa atributos editados manualmente no bloco avançado.";
+        const editados = Object.keys(dados.atributos_usados).filter((k) => {
+          const a = dados.atributos_usados[k], o = dados.atributos_originais[k];
+          return typeof a === "number" && typeof o === "number" ? Math.abs(a - o) > 1e-9 : a !== o;
+        });
+        const lista = editados
+          .map((k) => `${ROTULOS_ATRIBUTOS[k] || k}: ${formatarAtributo(k, dados.atributos_usados[k])} (publicado ${formatarAtributo(k, dados.atributos_originais[k])})`)
+          .join("; ");
+        let txt = `Cenário simulado — ${lista || "sem mudança efetiva"}.`;
+        if (dados.previsto_publicado !== null && dados.previsto_publicado !== undefined) {
+          const delta = dados.previsto - dados.previsto_publicado;
+          const pct = dados.previsto_publicado > 0 ? 100 * delta / dados.previsto_publicado : null;
+          txt += ` Com os valores publicados: ${fmtInt.format(Math.round(dados.previsto_publicado))} un.; com o cenário: ${fmtInt.format(Math.round(dados.previsto))} un.` +
+            (pct !== null ? ` (${pct > 0 ? "+" : ""}${fmtDec1.format(pct)}%).` : ".");
+        }
+        if ((dados.socio_fora_da_faixa || []).length) {
+          txt += ` Atenção: ${dados.socio_fora_da_faixa.map((k) => ROTULOS_ATRIBUTOS[k] || k).join(", ")} fora da faixa vista no treino; o modelo trata como o extremo mais próximo.`;
+        }
+        prevAvisoOver.textContent = txt;
         prevAvisoOver.style.display = "block";
       }
 
@@ -2130,10 +2489,10 @@
       const princWrap = document.getElementById("prev-atributos-principais");
       princWrap.replaceChildren();
       for (const chave of ATRIBUTOS_PRINCIPAIS) {
-        if (!(chave in dados.atributos_usados)) continue;
+        if (!(chave in dados.atributos_originais)) continue;
         const div = document.createElement("div");
         div.className = "attr-card";
-        div.innerHTML = `<label>${ROTULOS_ATRIBUTOS[chave] || chave}</label><div class="attr-read">${formatarAtributo(chave, dados.atributos_usados[chave])}</div>`;
+        div.innerHTML = `<label>${ROTULOS_ATRIBUTOS[chave] || chave}</label><div class="attr-read">${formatarAtributo(chave, dados.atributos_originais[chave])}</div>`;
         princWrap.appendChild(div);
       }
 
@@ -2141,7 +2500,7 @@
       const editWrap = document.getElementById("prev-atributos-editaveis");
       editWrap.replaceChildren();
       for (const [chave, valor] of Object.entries(dados.atributos_usados)) {
-        if (chave === "marca" || chave === "modelo_base") continue;
+        if (chave === "marca" || chave === "modelo_base" || SOCIO.includes(chave)) continue;
         const div = document.createElement("div");
         div.className = "attr-card";
         const lbl = document.createElement("label");
@@ -2158,77 +2517,365 @@
       }
 
       prevResultado.style.display = "block";
-      if (typeof Chart !== "undefined") {
-        renderizarGraficoHistorico(dados);
+      renderizarMetricasCarro(dados);
+      renderizarGraficoHistorico(dados);
+      renderizarGraficoDesempenho(dados);
+      renderizarPesos();
+    }
+
+    // ---------- Métricas do carro selecionado ----------
+    function renderizarMetricasCarro(dados) {
+      const painel = document.getElementById("prev-panel-metricas");
+      const d = dados.desempenho_teste;
+      const g = dados.metricas_gerais_teste || {};
+      if (!d) {
+        painel.style.display = "none";
+        return;
+      }
+      painel.style.display = "block";
+      document.getElementById("prev-met-sub").textContent =
+        `${dados.marca} ${dados.modelo_base}: ${d.n_meses} ${d.n_meses === 1 ? "mês" : "meses"} no teste (out/2025–set/2026), comparado ao modelo inteiro (${fmtInt.format(1706)} previsões).`;
+      const vies = d.vies_pct;
+      const viesTxt = vies === null ? "—" : `${vies > 0 ? "+" : ""}${fmtDec1.format(vies)}%`;
+      const viesSub = vies === null ? "" : (vies < 0 ? "o modelo subestima este carro" : "o modelo superestima este carro");
+      const ref = g.referencia_ultimo_valor_wmape;
+      document.getElementById("prev-met-kpis").innerHTML = `
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">WMAPE deste carro</div>
+          <div class="kpi-value">${d.wmape !== null ? fmtDec1.format(d.wmape) + "%" : "—"}</div>
+          <div class="kpi-sub">modelo inteiro: ${g.wmape != null ? fmtDec2.format(g.wmape) + "%" : "—"}${ref != null ? ` · repetir o último valor: ${fmtDec2.format(ref)}%` : ""}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MAE deste carro</div>
+          <div class="kpi-value">${fmtInt.format(Math.round(d.mae))} un.</div>
+          <div class="kpi-sub">modelo inteiro: ${g.mae != null ? fmtInt.format(Math.round(g.mae)) + " un." : "—"} por carro e mês</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Viés (previsto − real)</div>
+          <div class="kpi-value">${viesTxt}</div>
+          <div class="kpi-sub">${viesSub}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Volume médio real</div>
+          <div class="kpi-value">${fmtInt.format(Math.round(d.media_real))} un.</div>
+          <div class="kpi-sub">por mês no teste</div>
+        </div>
+      `;
+    }
+
+    function renderizarGraficoDesempenho(dados) {
+      const d = dados.desempenho_teste;
+      if (!d) return;
+      const tipo = estado.tipos.desemp;
+      const idx = d.serie.findIndex((p) => p.mes === dados.mes);
+      criarGrafico("grafico-desempenho", "graficoDesempenho", {
+        chart: { type: tipo },
+        xAxis: {
+          categories: d.serie.map((p) => formatarMes(p.mes)),
+          plotBands: idx >= 0 ? [{
+            from: idx - 0.5, to: idx + 0.5, color: "rgba(17, 24, 39, 0.05)",
+            label: { text: "mês escolhido", y: 12, style: { color: COR.muted, fontSize: "11px" } }
+          }] : []
+        },
+        yAxis: { min: 0, title: { text: "Emplacamentos (un.)" } },
+        tooltip: {
+          shared: true,
+          formatter() {
+            const pts = this.points || [this];
+            const real = pts.find((p) => p.series.index === 0);
+            const prev = pts.find((p) => p.series.index === 1);
+            let txt = `<b>${pts[0].category ?? pts[0].key}</b>`;
+            for (const p of pts) {
+              txt += `<br><span style="color:${p.color}">●</span> ${p.series.name}: <b>${fmtInt.format(Math.round(p.y))} un.</b>`;
+            }
+            if (real && prev && real.y) {
+              const pct = 100 * (prev.y - real.y) / real.y;
+              txt += `<br>Erro: ${pct > 0 ? "+" : ""}${fmtDec1.format(pct)}%`;
+            }
+            return txt;
+          }
+        },
+        plotOptions: { series: { marker: { radius: 3.5 } } },
+        series: [
+          { name: "Real", data: d.serie.map((p) => p.real), color: COR.real },
+          {
+            name: "Previsto (avaliação mês a mês)", data: d.serie.map((p) => p.previsto), color: COR.previsto,
+            dashStyle: tipo === "line" ? "ShortDash" : "Solid"
+          }
+        ],
+        exporting: { filename: `desempenho_teste_${dados.marca}_${dados.modelo_base}` }
+      });
+    }
+
+    // ---------- Top 10 do Panorama ----------
+    function renderizarTop10(itens) {
+      const sub = document.getElementById("top10-sub");
+      const top = [...itens].sort((a, b) => b.previsto - a.previsto).slice(0, 10);
+      if (!top.length) {
+        sub.textContent = "Nenhum modelo com os filtros atuais.";
+        criarGrafico("grafico-top10", "graficoTop10", { series: [] });
+        return;
+      }
+      const mes = estado.catalogo ? formatarMes(estado.catalogo.mes) : "";
+      const media = top.reduce((acc, it) => acc + it.previsto, 0) / top.length;
+      sub.textContent = `${mes} · os ${top.length} maiores entre ${fmtInt.format(itens.length)} modelos com os filtros atuais · média dos ${top.length}: ${fmtInt.format(Math.round(media))} un. (linha tracejada)`;
+      const temReal = top.some((it) => it.real !== null);
+      const tipo = estado.tipos.top10;
+      criarGrafico("grafico-top10", "graficoTop10", {
+        chart: { type: tipo },
+        xAxis: { categories: top.map((it) => `${it.marca} ${it.modelo_base}`), lineColor: COR.eixo },
+        yAxis: {
+          min: 0,
+          title: { text: "Emplacamentos (un.)" },
+          plotLines: [{
+            value: media, color: COR.muted, dashStyle: "ShortDash", width: 1, zIndex: 4
+          }]
+        },
+        tooltip: { shared: true, valueDecimals: 0, valueSuffix: " un." },
+        plotOptions: {
+          series: { pointPadding: 0.06, groupPadding: 0.14 },
+          bar: { dataLabels: { enabled: true, style: { fontWeight: "500", color: COR.tinta2, textOutline: "none", fontSize: "11px" } } },
+          column: { dataLabels: { enabled: false } }
+        },
+        series: [
+          { name: "Previsto", data: top.map((it) => Math.round(it.previsto)), color: COR.previsto },
+          ...(temReal ? [{ name: "Real", data: top.map((it) => it.real), color: COR.real, dataLabels: { enabled: false } }] : [])
+        ],
+        exporting: { filename: `maiores_previsoes_${estado.catalogo ? estado.catalogo.mes : ""}` }
+      });
+    }
+
+    // ---------- Peso de cada atributo (SHAP) ----------
+    const COR_AUMENTA = "#1d4ed8";
+    const COR_REDUZ = "#c2410c";
+    const COR_NEUTRA = "#6b7280";
+    const MAX_BARRAS = 10;
+
+    async function carregarImportancia() {
+      if (estado.importancia) return estado.importancia;
+      try {
+        const resp = await fetch("/importancia");
+        if (!resp.ok) throw new Error();
+        estado.importancia = await resp.json();
+      } catch {
+        estado.importancia = null;
+      }
+      return estado.importancia;
+    }
+
+    function desenharBarrasPesos(id, chave, itens, opcoes) {
+      criarGrafico(id, chave, {
+        chart: { type: "bar", spacingRight: 18 },
+        xAxis: { categories: itens.map((i) => i.rotulo), lineColor: COR.eixo },
+        yAxis: {
+          title: { text: opcoes.tituloEixo },
+          labels: { formatter() { return `${fmtInt.format(this.value)}%`; } },
+          plotLines: [{ value: 0, color: COR.eixo, width: 1, zIndex: 3 }]
+        },
+        legend: { enabled: false },
+        tooltip: {
+          formatter() {
+            const p = pontoDoContexto(this);
+            return `<b>${p.category}</b><br>${itens[p.index].dica}`;
+          }
+        },
+        plotOptions: {
+          bar: {
+            dataLabels: {
+              enabled: true,
+              formatter() {
+                const p = pontoDoContexto(this);
+                return `${opcoes.comSinal && p.y > 0 ? "+" : ""}${fmtDec1.format(p.y)}%`;
+              },
+              style: { fontWeight: "500", color: COR.tinta2, textOutline: "none", fontSize: "11.5px" }
+            }
+          }
+        },
+        series: [{ name: opcoes.rotuloSerie, data: itens.map((i) => ({ y: i.valor, color: i.cor })) }],
+        exporting: { filename: opcoes.arquivo || "pesos_atributos" }
+      });
+    }
+
+    function itensGlobais(imp) {
+      const lista = imp.atributos.slice(0, MAX_BARRAS).map((a) => ({
+        rotulo: ROTULOS_ATRIBUTOS[a.atributo] || a.atributo,
+        valor: a.participacao_pct,
+        cor: COR_NEUTRA,
+        dica: `${fmtDec1.format(a.participacao_pct)}% do peso total · grupo ${a.grupo}`
+      }));
+      const resto = imp.atributos.slice(MAX_BARRAS);
+      if (resto.length) {
+        const soma = resto.reduce((s, a) => s + a.participacao_pct, 0);
+        lista.push({ rotulo: `Outros ${resto.length} atributos`, valor: soma, cor: "#d1d5db", dica: `${fmtDec1.format(soma)}% somados` });
+      }
+      return lista;
+    }
+
+    async function renderizarPesos() {
+      const dados = estado.ultimaPrevisao;
+      const sub = document.getElementById("prev-pesos-sub");
+      const nota = document.getElementById("prev-pesos-nota");
+      const legenda = document.getElementById("prev-pesos-legenda");
+
+      if (estado.escopoPeso === "global") {
+        const imp = await carregarImportancia();
+        if (!imp) {
+          sub.textContent = "Importância média indisponível (rode app/gerar_importancia_app.py).";
+          return;
+        }
+        legenda.style.display = "none";
+        sub.textContent = `Quanto cada atributo move as previsões, em média, nas ${fmtInt.format(imp.n)} previsões do teste.`;
+        nota.textContent = "Média do |SHAP| (escala log do alvo, média dos três modelos). Mostra quanto o atributo pesa, não se aumenta ou reduz.";
+        desenharBarrasPesos("grafico-pesos", "graficoPesos", itensGlobais(imp), {
+          rotuloSerie: "Peso médio", tituloEixo: "participação no peso total (%)", arquivo: "importancia_atributos"
+        });
+        return;
+      }
+
+      const exp = dados && dados.explicacao;
+      if (!exp) {
+        sub.textContent = "Explicação indisponível para esta previsão.";
+        legenda.style.display = "none";
+        return;
+      }
+      legenda.style.display = "flex";
+      const somaAbs = exp.contribuicoes.reduce((s, c) => s + Math.abs(c.phi_log), 0) || 1;
+      const top = exp.contribuicoes.slice(0, MAX_BARRAS);
+      const itens = top.map((c) => {
+        const fator = Math.exp(c.phi_log);
+        const valorAtrib = dados.atributos_usados[c.atributo];
+        return {
+          rotulo: ROTULOS_ATRIBUTOS[c.atributo] || c.atributo,
+          valor: 100 * c.phi_log / somaAbs,
+          cor: c.phi_log >= 0 ? COR_AUMENTA : COR_REDUZ,
+          dica: `valor no corte: ${formatarAtributo(c.atributo, valorAtrib)}<br>fator na escala log: ×${fmtDec2.format(fator)}`
+        };
+      });
+      const resto = exp.contribuicoes.slice(MAX_BARRAS);
+      if (resto.length) {
+        const soma = resto.reduce((s, c) => s + c.phi_log, 0);
+        itens.push({
+          rotulo: `Outros ${resto.length} atributos`,
+          valor: 100 * soma / somaAbs,
+          cor: "#d1d5db",
+          dica: `somados, fator na escala log: ×${fmtDec2.format(Math.exp(soma))}`
+        });
+      }
+      const diferenca = Math.abs(dados.previsto - exp.previsao_explicada);
+      sub.textContent =
+        `Do valor típico do treino (${fmtInt.format(Math.round(exp.ponto_de_partida))} un., média geométrica) até ${fmtInt.format(Math.round(exp.previsao_explicada))} un.`;
+      nota.textContent =
+        `Positivo aumenta, negativo reduz; o tamanho é a fatia de cada atributo no ajuste (|SHAP| na escala log). ` +
+        `A explicação é da média geométrica dos três modelos; o cartão mostra a média simples (${fmtInt.format(Math.round(dados.previsto))} un.), ` +
+        `diferença de ${fmtInt.format(Math.round(diferenca))} un. nesta previsão.`;
+      desenharBarrasPesos("grafico-pesos", "graficoPesos", itens, {
+        rotuloSerie: "Peso nesta previsão", tituloEixo: "peso no ajuste (%; negativo = reduz)", comSinal: true,
+        arquivo: `pesos_${dados.marca}_${dados.modelo_base}_${dados.mes}`
+      });
+    }
+
+    document.querySelectorAll("[data-escopo-peso]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.escopoPeso = btn.dataset.escopoPeso;
+        document.querySelectorAll("[data-escopo-peso]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderizarPesos();
+      });
+    });
+
+    async function renderizarPesosMetricas() {
+      const imp = await carregarImportancia();
+      const sub = document.getElementById("met-pesos-sub");
+      if (!imp) {
+        sub.textContent = "Importância indisponível (rode app/gerar_importancia_app.py).";
+        return;
+      }
+      sub.textContent = `Média do |SHAP| nas ${fmtInt.format(imp.n)} previsões do teste: quanto cada atributo move a previsão, sem dizer se aumenta ou reduz.`;
+      document.getElementById("met-pesos-grupos").textContent =
+        "Por grupo: " + imp.grupos.map((g) => `${g.grupo} ${fmtDec1.format(g.participacao_pct)}%`).join(" · ") +
+        ". Atributos quase idênticos (t−2 e último volume) dividem o mesmo peso entre si.";
+      if (estado.tipos.impMet === "treemap") {
+        const dadosTree = [];
+        for (const g of imp.grupos) {
+          dadosTree.push({ id: g.grupo, name: g.grupo, color: CORES_GRUPO[g.grupo] || COR.neutro });
+        }
+        for (const a of imp.atributos) {
+          if (a.participacao_pct <= 0) continue;
+          dadosTree.push({
+            name: ROTULOS_ATRIBUTOS[a.atributo] || a.atributo, parent: a.grupo, value: a.participacao_pct,
+            color: CORES_GRUPO[a.grupo] || COR.neutro
+          });
+        }
+        criarGrafico("grafico-pesos-met", "graficoPesosMet", {
+          series: [{
+            type: "treemap", name: "Peso", layoutAlgorithm: "squarified", allowTraversingTree: false,
+            data: dadosTree,
+            levels: [
+              {
+                level: 1, borderWidth: 3, borderColor: "#ffffff",
+                dataLabels: {
+                  enabled: true, align: "left", verticalAlign: "top", padding: 6,
+                  style: { fontSize: "13px", fontWeight: "700", color: "#ffffff", textOutline: "none" }
+                }
+              },
+              {
+                level: 2, borderWidth: 1, borderColor: "rgba(255, 255, 255, 0.7)",
+                dataLabels: {
+                  enabled: true,
+                  formatter() { const p = pontoDoContexto(this); return p.value >= 2 ? `${p.name}<br>${fmtDec1.format(p.value)}%` : ""; },
+                  style: { fontSize: "11px", fontWeight: "500", color: "#ffffff", textOutline: "none" }
+                }
+              }
+            ]
+          }],
+          tooltip: { formatter() { const p = pontoDoContexto(this); return `<b>${p.name}</b>: ${fmtDec1.format(p.value)}% do peso`; } },
+          exporting: { filename: "importancia_atributos_treemap" }
+        });
+      } else {
+        desenharBarrasPesos("grafico-pesos-met", "graficoPesosMet", itensGlobais(imp), {
+          rotuloSerie: "Peso médio", tituloEixo: "participação no peso total (%)", arquivo: "importancia_atributos"
+        });
       }
     }
 
     function renderizarGraficoHistorico(dados) {
-      const mapa = new Map(dados.historico.map((p) => [p.mes, p.unidades]));
-      const mesesEixo = dados.historico.map((p) => p.mes);
-      if (!mapa.has(dados.mes)) mesesEixo.push(dados.mes);
+      const tipo = estado.tipos.hist;
+      const porMes = new Map(dados.historico.map((p) => [p.mes, p]));
+      const meses = dados.historico.map((p) => p.mes);
+      if (!porMes.has(dados.mes)) meses.push(dados.mes);
 
-      const labels = mesesEixo.map(formatarMes);
-      const serieReal = mesesEixo.map((m) => (mapa.has(m) ? mapa.get(m) : null));
-      const seriePrev = mesesEixo.map((m) => (m === dados.mes ? dados.previsto : null));
+      const noCorte = meses.map((m) => (porMes.has(m) && porMes.get(m).publicado_no_corte ? porMes.get(m).unidades : null));
+      const depois = meses.map((m) => (porMes.has(m) && !porMes.get(m).publicado_no_corte ? porMes.get(m).unidades : null));
+      if (tipo === "line" && depois.some((v) => v !== null)) {
+        // liga a linha cinza ao último mês publicado no corte
+        let ult = -1;
+        noCorte.forEach((v, i) => { if (v !== null) ult = i; });
+        if (ult >= 0) depois[ult] = noCorte[ult];
+      }
+      const prev = meses.map((m) => (m === dados.mes ? dados.previsto : null));
+      const media6 = (dados.atributos_originais || {}).unidades_media_6m;
 
-      const ctx = document.getElementById("grafico-historico").getContext("2d");
-      if (estado.graficoHist) estado.graficoHist.destroy();
-
-      estado.graficoHist = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels,
-          datasets: [
-            {
-              label: "Emplacamentos reais",
-              data: serieReal,
-              borderColor: "#1f2937",
-              backgroundColor: "rgba(31, 41, 55, 0.08)",
-              borderWidth: 2.5,
-              tension: 0.22,
-              fill: true,
-              pointRadius: 3.5,
-              pointBackgroundColor: "#1f2937"
-            },
-            {
-              label: `Previsto (${formatarMes(dados.mes)})`,
-              data: seriePrev,
-              borderColor: "#dc2626",
-              backgroundColor: "#dc2626",
-              pointRadius: 8,
-              pointHoverRadius: 10,
-              pointBorderColor: "#ffffff",
-              pointBorderWidth: 2.5,
-              showLine: false
-            }
-          ]
+      criarGrafico("grafico-historico", "graficoHist", {
+        chart: { type: tipo },
+        xAxis: { categories: meses.map(formatarMes), crosshair: { color: COR.grade } },
+        yAxis: {
+          min: 0,
+          title: { text: "Emplacamentos (un.)" },
+          plotLines: media6 ? [{
+            value: media6, color: COR.muted, dashStyle: "ShortDash", width: 1, zIndex: 3,
+            label: { text: `Média de 6 meses no corte: ${fmtInt.format(Math.round(media6))}`, align: "left", x: 4, style: { color: COR.muted, fontSize: "11.5px" } }
+          }] : []
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { position: "top", labels: { usePointStyle: true, padding: 14 } },
-            tooltip: {
-              callbacks: {
-                label(c) {
-                  if (c.parsed.y === null || c.parsed.y === undefined) return null;
-                  return `${c.dataset.label}: ${fmtDec1.format(c.parsed.y)} un.`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              ticks: { callback: (v) => fmtInt.format(v) },
-              grid: { color: "rgba(17, 24, 39, 0.06)" }
-            },
-            x: { grid: { display: false } }
+        tooltip: { shared: true, valueDecimals: 0, valueSuffix: " un." },
+        plotOptions: { series: { marker: { radius: 3 } }, column: { grouping: false } },
+        series: [
+          { name: "Publicado até o corte", data: noCorte, color: COR.real },
+          { name: "Publicado depois do corte", data: depois, color: COR.depois, dashStyle: "ShortDash" },
+          {
+            name: `Previsão (${formatarMes(dados.mes)})`, data: prev, color: COR.previsto,
+            marker: { enabled: true, radius: 6, symbol: "diamond" }
           }
-        }
+        ],
+        exporting: { filename: `historico_${dados.marca}_${dados.modelo_base}_${dados.mes}` }
       });
     }
 
@@ -2238,14 +2885,15 @@
     });
 
     document.getElementById("btn-recalcular-override").addEventListener("click", () => {
-      const overrides = {};
-      document.querySelectorAll("#prev-atributos-editaveis input[data-attr]").forEach((inp) => {
-        overrides[inp.dataset.attr] = inp.value === "" ? null : Number(inp.value);
-      });
-      executarPrevisao(overrides);
+      executarPrevisao(null);  // envia só o que foi editado (edicoesAvancadasValidas)
     });
 
     document.getElementById("btn-restaurar-atributos").addEventListener("click", () => {
+      estado.ultimaPrevisao = null;  // descarta as edições do bloco avançado
+      if (estado.cenario) {
+        for (const s of SOCIO) socioInputs[s].value = estado.cenario.publicados[s] ?? "";
+        atualizarDicasSocio();
+      }
       executarPrevisao(null);
     });
 
@@ -2279,6 +2927,7 @@
             m.destaque ||
             m.origem === "referencia" ||
             m.origem === "pipeline_manual" ||
+            m.origem === "optuna" ||
             m.origem === "pycaret"
           )
         : dados.modelos;
@@ -2292,7 +2941,7 @@
           : (m.origem === "pycaret" ? "tag-origem tag-pycaret" : "tag-origem");
 
         tr.innerHTML = `
-          <td>${m.destaque ? "⭐ " : ""}${m.modelo}</td>
+          <td>${m.modelo}${m.destaque ? '<span class="tag-escolhido">escolhido</span>' : ""}</td>
           <td>${m.cenario}</td>
           <td><span class="${origClass}">${ROTULO_ORIGEM[m.origem] || m.origem}</span></td>
           <td class="num">${fmtDec1.format(m.mae)}</td>
@@ -2307,74 +2956,34 @@
     }
 
     function renderizarScatter(dados) {
-      const ctx = document.getElementById("grafico-scatter").getContext("2d");
-      if (estado.graficoScatter) estado.graficoScatter.destroy();
-
       const pontos = dados.pares_teste.map((p) => ({
-        x: p.real,
-        y: p.previsto,
-        label: `${p.marca} ${p.modelo_base} (${formatarMes(p.mes)})`
+        x: p.real, y: p.previsto, nome: `${p.marca} ${p.modelo_base} (${formatarMes(p.mes)})`
       }));
       const maxVal = Math.max(...pontos.map((p) => Math.max(p.x, p.y)), 1000);
-      const teto = Math.ceil(maxVal / 1000) * 1000;
-
-      estado.graficoScatter = new Chart(ctx, {
-        type: "scatter",
-        data: {
-          datasets: [
-            {
-              label: `Previsões no teste (${fmtInt.format(pontos.length)} pares)`,
-              data: pontos,
-              backgroundColor: "rgba(220, 38, 38, 0.42)",
-              borderColor: "rgba(220, 38, 38, 0.72)",
-              pointRadius: 3.2,
-              pointHoverRadius: 6
-            },
-            {
-              type: "line",
-              label: "Linha perfeita (previsto = real)",
-              data: [{ x: 0, y: 0 }, { x: teto, y: teto }],
-              borderColor: "#111827",
-              borderDash: [6, 6],
-              borderWidth: 1.8,
-              pointRadius: 0,
-              fill: false
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          plugins: {
-            legend: { position: "top", labels: { usePointStyle: true } },
-            tooltip: {
-              callbacks: {
-                label(c) {
-                  const raw = c.raw;
-                  if (raw && raw.label) {
-                    return `${raw.label}: real ${fmtInt.format(Math.round(raw.x))} | previsto ${fmtInt.format(Math.round(raw.y))}`;
-                  }
-                  return `${c.dataset.label}`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: {
-              title: { display: true, text: "Emplacamentos reais (un.)" },
-              min: 0,
-              max: teto,
-              ticks: { callback: (v) => fmtInt.format(v) }
-            },
-            y: {
-              title: { display: true, text: "Emplacamentos previstos (un.)" },
-              min: 0,
-              max: teto,
-              ticks: { callback: (v) => fmtInt.format(v) }
-            }
+      const passo = maxVal > 20000 ? 5000 : 2000;
+      const teto = Math.ceil(maxVal / passo) * passo;
+      const eixo = { min: 0, max: teto, tickInterval: passo, startOnTick: true, endOnTick: true };
+      criarGrafico("grafico-scatter", "graficoScatter", {
+        chart: { type: "scatter", zooming: { type: "xy" } },
+        xAxis: { ...eixo, title: { text: "Emplacamentos reais (un.)" }, gridLineWidth: 1, gridLineColor: COR.grade },
+        yAxis: { ...eixo, title: { text: "Emplacamentos previstos (un.)" } },
+        legend: { enabled: true },
+        tooltip: {
+          formatter() {
+            const p = pontoDoContexto(this);
+            if (p.series.type !== "scatter") return false;
+            return `<b>${p.options.nome}</b><br>Real: ${fmtInt.format(Math.round(p.x))} un.<br>Previsto: ${fmtInt.format(Math.round(p.y))} un.`;
           }
-        }
+        },
+        plotOptions: { scatter: { turboThreshold: 0, marker: { radius: 2.5, symbol: "circle" } } },
+        series: [
+          { name: `Previsões no teste (${fmtInt.format(pontos.length)})`, data: pontos, color: "rgba(220, 38, 38, 0.45)" },
+          {
+            type: "line", name: "Previsto = real", data: [[0, 0], [teto, teto]], color: COR.tinta2,
+            dashStyle: "ShortDash", lineWidth: 1.5, marker: { enabled: false }, enableMouseTracking: false
+          }
+        ],
+        exporting: { filename: "previsto_x_real_teste" }
       });
     }
 
@@ -2396,9 +3005,9 @@
       const kpisWrap = document.getElementById("met-kpis-topo");
       kpisWrap.innerHTML = `
         <div class="kpi-card kpi-red">
-          <div class="kpi-label">Melhor na validação</div>
+          <div class="kpi-label">WMAPE no teste (modelo escolhido na validação)</div>
           <div class="kpi-value">${fmtDec2.format(melhor.wmape)}%</div>
-          <div class="kpi-sub">${melhor.modelo} · R² ${fmtDec3.format(melhor.r2)} (val.: ${melhor.wmape_validacao !== null ? fmtDec2.format(melhor.wmape_validacao) + "%" : "—"})</div>
+          <div class="kpi-sub">${melhor.modelo} · R² ${fmtDec3.format(melhor.r2)} · validação: ${melhor.wmape_validacao !== null ? fmtDec2.format(melhor.wmape_validacao) + "%" : "—"}</div>
         </div>
         <div class="kpi-card kpi-green">
           <div class="kpi-label">Ganho sobre "${g.referencia_modelo || "Último valor"}"</div>
@@ -2418,7 +3027,7 @@
       `;
 
       document.getElementById("met-nota-tabela").textContent =
-        "Modelo destacado com ⭐ escolhido pela menor WMAPE na validação (nunca pelo teste).";
+        "Linha destacada: modelo escolhido pela menor WMAPE na validação (nunca pelo teste).";
       renderizarTabelaModelos(dados);
 
       // Bloco PyCaret × pipeline manual
@@ -2441,7 +3050,7 @@
           if (isDest) tr.className = "row-destaque";
           const tagCls = r.origem === "PyCaret" ? "tag-origem tag-pycaret" : "tag-origem";
           tr.innerHTML = `
-            <td>${isDest ? "⭐ " : ""}${r.modelo}</td>
+            <td>${r.modelo}${isDest ? '<span class="tag-escolhido">escolhido</span>' : ""}</td>
             <td><span class="${tagCls}">${r.origem}</span></td>
             <td class="num">${fmtDec2.format(r.wmape_validacao)}%</td>
             <td class="num">${fmtDec2.format(r.wmape_teste)}%</td>
@@ -2478,7 +3087,7 @@
 
       // Tabela faixas de porte
       document.getElementById("met-nota-faixas").textContent =
-        `Modelos com pelo menos ${dados.min_meses_erro_proprio} meses no teste usam MAE próprio; os demais usam o MAE da faixa de porte abaixo.`;
+        `Faixa pelo volume conhecido no corte (média dos 6 meses até t−2), não pelo valor real do mês. Carros com pelo menos ${dados.min_meses_erro_proprio} meses no teste usam o próprio erro médio; os demais, o da faixa.`;
       const tbodyFaixas = document.getElementById("met-tabela-faixas");
       tbodyFaixas.replaceChildren();
       for (const f of dados.faixas_porte || []) {
@@ -2498,10 +3107,9 @@
         tbodyFaixas.appendChild(tr);
       }
 
+      renderizarPesosMetricas();
       document.getElementById("met-nota-scatter").textContent = dados.nota_detalhes || "";
-      if (typeof Chart !== "undefined") {
-        renderizarScatter(dados);
-      }
+      renderizarScatter(dados);
 
       // Rankings
       const rk = dados.ranking_modelos || {};
@@ -2542,9 +3150,6 @@
     });
 
     // ---------- Inicialização ----------
-    if (typeof lucide !== "undefined") {
-      lucide.createIcons();
-    }
     carregarSobre();
     carregarCatalogo();
   </script>

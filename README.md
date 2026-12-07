@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚗 Emplacamotors
+# Emplacamotors
 
 **Previsão de emplacamentos de veículos leves no Brasil, modelo a modelo**
 
@@ -24,7 +24,7 @@
 
 ---
 
-## 💡 O projeto
+## O projeto
 
 Montadoras, concessionárias e analistas do setor automotivo acompanham mês a mês o ritmo de emplacamentos de cada modelo no Brasil. O **Emplacamotors** modela essa série como um problema de regressão supervisionada, estimando as unidades emplacadas de cada modelo-base no mês seguinte a partir apenas do que já havia sido publicado até o fechamento do mês anterior.
 
@@ -38,7 +38,7 @@ Montadoras, concessionárias e analistas do setor automotivo acompanham mês a m
 ---
 
 <a id="resultados"></a>
-## 📊 Resultados
+## Resultados
 
 Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em janela expansível mês a mês, sem usar o teste na escolha de hiperparâmetros. Os detalhes estatísticos estão no [relatório técnico](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf) e nos notebooks em [`pipeline/notebooks/`](pipeline/notebooks/).
 
@@ -46,7 +46,7 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 
 | Modelo | Cenário | MAE (un.) | RMSE (un.) | WMAPE | R² |
 |---|---|---:|---:|---:|---:|
-| **⭐ Ensemble ajustado com Optuna (CatBoost + LightGBM + XGBoost)** | **B** | **353,9** | **740,6** | **21,57%** | **0,908** |
+| **Ensemble ajustado com Optuna (CatBoost + LightGBM + XGBoost)** | **B** | **353,9** | **740,6** | **21,57%** | **0,908** |
 | CatBoost | B | 358,9 | 750,4 | 21,88% | 0,906 |
 | CatBoost | A | 368,7 | 775,4 | 22,47% | 0,899 |
 | Ridge | A | 385,2 | 797,4 | 23,48% | 0,894 |
@@ -55,7 +55,7 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 
 *Cenário A = 16 atributos sem indicadores socioeconômicos · Cenário B = 19 atributos com juros, renda e desocupação.*
 
-- **Ganho sobre a referência:** o ensemble reduz o WMAPE em **5,40 p.p.** frente ao "Último valor" (IC 95%: 1,10 a 11,65 p.p., consistente no bootstrap por mês); o CatBoost B reduz **5,09 p.p.** (IC 95%: 0,87 a 11,28 p.p.). Entre o ensemble e o CatBoost B há empate estatístico (−0,31 p.p., IC 95%: −0,03 a +0,68 p.p.).
+- **Ganho sobre a referência:** o ensemble reduz o WMAPE em **5,40 p.p.** frente ao "Último valor" (IC 95%: 1,10 a 11,65 p.p., consistente no bootstrap por mês); o CatBoost B reduz **5,09 p.p.** (IC 95%: 0,87 a 11,28 p.p.). Entre o ensemble e o CatBoost B há empate estatístico (o ensemble reduz o WMAPE em 0,31 p.p., IC 95%: −0,03 a +0,68 p.p.).
 - **Com × sem socioeconômicos (B × A):** no CatBoost, incluir juros, renda e desocupação melhora o WMAPE em **0,60 p.p.** de forma consistente (IC 95%: 0,30 a 0,95 p.p.); no Ridge, a diferença é inconclusiva (−0,52 p.p.).
 - **Nota sobre a Entrega 1:** o WMAPE de 21,76% citado em [`LEIA-ME.md`](LEIA-ME.md) vem do protótipo inicial ([`scripts/08_prototipo.py`](scripts/08_prototipo.py), validação de 18 meses e pós-processamento). Os números finais do pipeline manual são os da tabela acima.
 
@@ -65,7 +65,7 @@ Comparação sobre exatamente as mesmas **1.706 previsões do teste** (`out/2025
 
 | Modelo | Origem | Cenário | MAE (un.) | RMSE (un.) | WMAPE teste | R² teste | WMAPE val. |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **⭐ Ensemble Optuna (CatBoost + LightGBM + XGBoost)** | **Pipeline manual (Optuna)** | **B** | **353,88** | **740,57** | **21,57%** | **0,9082** | **19,89%** |
+| **Ensemble Optuna (CatBoost + LightGBM + XGBoost)** | **Pipeline manual (Optuna)** | **B** | **353,88** | **740,57** | **21,57%** | **0,9082** | **19,89%** |
 | CatBoost B | Pipeline manual | B | 358,94 | 750,42 | 21,88% | 0,9057 | 20,29% |
 | PyCaret Blend (top 3) B | PyCaret | B | 366,05 | 759,21 | 22,31% | 0,9035 | 20,80% |
 | PyCaret RandomForestRegressor B | PyCaret | B | 364,76 | 760,41 | 22,23% | 0,9032 | 20,90% |
@@ -77,32 +77,32 @@ Comparação sobre exatamente as mesmas **1.706 previsões do teste** (`out/2025
 
 ![Comparação de WMAPE entre PyCaret e pipeline manual](pipeline/resultados/figuras/pycaret_comparacao_wmape.png)
 
-O **pipeline manual (Ensemble Optuna)** venceu por obter o menor WMAPE na validação (**19,89%** contra **20,80%** do melhor modelo do PyCaret, `PyCaret Blend (top 3) B`) e manter vantagem estatisticamente consistente no teste independente (**21,57%** contra **22,31%**, diferença de −0,74 p.p. para o PyCaret no bootstrap pareado em blocos por mês, **IC 95% de −1,31 a −0,24 p.p.**).
+O **Ensemble Optuna** foi escolhido por ter o menor WMAPE na validação (**19,89%** contra **20,80%** do melhor modelo do PyCaret, `PyCaret Blend (top 3) B`) e ficou à frente também no teste (**21,57%** contra **22,31%**; o PyCaret erra 0,74 p.p. a mais, IC 95% de 0,24 a 1,31 p.p. no bootstrap pareado por mês). Os dois fluxos usam o mesmo dataset e o mesmo teste, mas diferem em pré-processamento (o PyCaret usou Yeo-Johnson no alvo, imputação pela média e target encoding), busca de hiperparâmetros e seleção interna (folds por linha, não por mês), então a comparação é entre fluxos de trabalho, não entre algoritmos.
 
 ### Modelo da aplicação
 
 - **Escolhido (pela validação):** **Ensemble Optuna (CatBoost + LightGBM + XGBoost)**, Cenário B (`depende_pycaret: false`).
 - **Métricas (avaliação mês a mês no Panorama):** WMAPE validação **19,89%**, WMAPE teste **21,57%**, MAE **353,88**, RMSE **740,57**, R² **0,9082** (1.706 previsões).
 - **Artefato `.pkl` da aba Prever:** mesmo Ensemble retreinado até `ago/2025` (`data_corte = 2025-09-30`, 28.450 registros, excluindo `set/2025` para evitar vazamento), obtendo WMAPE **22,23%** e R² **0,9008** no teste como modelo único fixo.
-- **Imagem Docker enxuta:** como o vencedor não usa PyCaret em inferência (apenas nos notebooks) e usa `xgboost-cpu==3.2.0`, a imagem final caiu de **3,21 GB** (955 MB comprimido) para **1,36 GB** (**325 MB** comprimido), consumindo **165–182 MiB** de RAM.
+- **Imagem Docker enxuta:** como o vencedor não usa PyCaret em inferência (apenas nos notebooks) e usa `xgboost-cpu==3.2.0`, a imagem final caiu de **3,21 GB** (955 MB comprimido) para **1,36 GB** (**325 MB** comprimido), consumindo **165–182 MiB** de RAM na versão original; com a explicação SHAP e os modelos de out/nov 2026, **226 MiB** em repouso e **312 MiB** após previsões (medido localmente; ver `app/README.md`).
 
 ### Veredito do grupo
 
-> O modelo é útil: o Ensemble erra cerca de 354 unidades por carro e por mês (WMAPE de 21,6%), 20% menos que repetir o último valor conhecido (27,0%), com diferença confirmada pelo bootstrap. Ele acerta bem as tendências dos carros médios e grandes, mas é conservador nos campeões de venda, cujos picos ele subestima. O PyCaret chegou perto (22,3%), mas o pipeline feito à mão venceu, o que mostra que o ganho veio principalmente do dataset e do pré-processamento, não da escolha do algoritmo.
+> O modelo é útil: o Ensemble erra cerca de 354 unidades por carro e por mês (WMAPE de 21,6%), 20% menos que repetir o último valor conhecido (27,0%), com diferença confirmada pelo bootstrap. Ele acerta bem as tendências dos carros médios e grandes, mas é conservador: no teste, a soma das previsões ficou 8,2% abaixo do total real. O PyCaret, com o mesmo dataset e o mesmo teste, chegou perto (22,3%), e o pipeline feito à mão ficou à frente por 0,74 p.p. (IC 95% de 0,24 a 1,31). Como os dois fluxos diferem em pré-processamento, busca de hiperparâmetros e seleção, isso compara fluxos de trabalho, não algoritmos.
 
 ---
 
 <a id="demo"></a>
-## 🖥️ A demo
+## A demo
 
-O **Emplacamotors** organiza a aplicação em três abas restritas ao período de teste (`out/2025–set/2026`), sem etapa de build no frontend: **Panorama** (grade de cards no estilo portal com previsões da avaliação mês a mês, filtros, busca, ordenação e erro típico — exibida no topo), **Prever** (formulário preenchido ao clicar num card, comparando o modelo único `.pkl` com a avaliação mês a mês, última venda no corte T-2, valor real, histórico em Chart.js e bloco avançado editável) e **Métricas** (tabelas, gráfico previsto × real e rankings alimentados por `/metricas`).
+O **Emplacamotors** tem três abas, sem etapa de build no frontend e com gráficos em Highcharts servido localmente: **Panorama** (as 10 maiores previsões do mês e uma grade de cards com as previsões da avaliação mês a mês no teste `out/2025–set/2026`, com filtros, busca e erro médio de cada carro), **Prever** (marca, modelo e mês do teste ou de out/nov 2026, com cenário de juros, renda e desocupação editável; mostra a previsão, o valor real, o histórico com o que já estava publicado no corte, as métricas do carro no teste e o peso de cada atributo pelo SHAP) e **Métricas** (comparação de modelos, PyCaret × manual, cenários A × B, erro por faixa de porte, importância dos atributos, previsto × real e rankings).
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="prints/prever.png" alt="Aba Prever com selects encadeados, referência último valor, erro típico e histórico em Chart.js" width="440" />
+      <img src="prints/prever.png" alt="Aba Prever com selects encadeados, cenário socioeconômico, previsão, histórico e peso de cada atributo" width="440" />
       <br />
-      <sub><strong>Prever:</strong> previsão, referência "último valor", erro típico, histórico e simulação no bloco avançado.</sub>
+      <sub><strong>Prever:</strong> previsão, referência "último valor", erro médio no teste, histórico e simulação de cenário.</sub>
     </td>
     <td align="center" width="50%">
       <img src="prints/metricas.png" alt="Aba Métricas com tabela comparativa de modelos, efeito socioeconômico, faixas de porte e gráfico previsto vs. real" width="440" />
@@ -142,7 +142,7 @@ O **Emplacamotors** organiza a aplicação em três abas restritas ao período d
 ---
 
 <a id="como-funciona"></a>
-## 🧠 Como funciona
+## Como funciona
 
 ![Diagrama do pipeline de dados e modelagem](diagrama_pipeline.png)
 
@@ -154,7 +154,7 @@ O **Emplacamotors** organiza a aplicação em três abas restritas ao período d
 ---
 
 <a id="como-rodar"></a>
-## 🚀 Como rodar
+## Como rodar
 
 ### Docker Hub (mais rápido)
 
@@ -206,7 +206,7 @@ A GPU é opcional: [`pipeline/src/dispositivo.py`](pipeline/src/dispositivo.py) 
 
 ---
 
-## 📁 Estrutura
+## Estrutura
 
 ```text
 a2-mineracao-dados-emplacamentos/
@@ -227,6 +227,6 @@ Documentos principais: [Proposta (PDF)](Proposta_Dataset_Grupo2_Regressao.pdf) �
 
 ---
 
-## 👥 Autores
+## Autores
 
 **Grupo 2** — Matheus, Ítalo, Alêcson e Gustavo · Mineração de Dados (2026/2)

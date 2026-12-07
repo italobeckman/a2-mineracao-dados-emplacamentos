@@ -1,0 +1,95 @@
+{
+  "gerado_em": "2026-12-07T18:21:07+00:00",
+  "ultimo_mes_com_dados": "2026-09",
+  "meses": [
+    {
+      "mes": "2026-10",
+      "data_corte": "2026-09-30",
+      "periodo_treino": "2008-05 a 2026-08",
+      "n_treino": 30139,
+      "n_carros": 153,
+      "arquivo_modelo": "app/models/modelo_futuro_2026-10.pkl",
+      "tamanho_pkl_mb": 5.62,
+      "socioeconomicos_publicados": {
+        "juros": {
+          "valor": 1.97,
+          "mes_referencia": "2026-08"
+        },
+        "renda": {
+          "valor": 3.7,
+          "mes_referencia": "2026-08"
+        },
+        "desocupacao": {
+          "valor": 5.3,
+          "mes_referencia": "2026-08"
+        }
+      },
+      "faixa_socioeconomicos_treino": {
+        "juros": {
+          "min": 1.43,
+          "max": 2.7
+        },
+        "renda": {
+          "min": -11.4,
+          "max": 8.6
+        },
+        "desocupacao": {
+          "min": 5.1,
+          "max": 14.7
+        }
+      }
+    },
+    {
+      "mes": "2026-11",
+      "data_corte": "2026-10-31",
+      "periodo_treino": "2008-05 a 2026-09",
+      "n_treino": 30286,
+      "n_carros": 154,
+      "arquivo_modelo": "app/models/modelo_futuro_2026-11.pkl",
+      "tamanho_pkl_mb": 5.65,
+      "socioeconomicos_publicados": {
+        "juros": {
+          "valor": 1.96,
+          "mes_referencia": "2026-09"
+        },
+        "renda": {
+          "valor": 3.6,
+          "mes_referencia": "2026-09"
+        },
+        "desocupacao": {
+          "valor": 5.2,
+          "mes_referencia": "2026-09"
+        }
+      },
+      "faixa_socioeconomicos_treino": {
+        "juros": {
+          "min": 1.43,
+          "max": 2.7
+        },
+        "renda": {
+          "min": -11.4,
+          "max": 8.6
+        },
+        "desocupacao": {
+          "min": 5.1,
+          "max": 14.7
+        }
+      }
+    }
+  ],
+  "faixa_socioeconomicos_modelo_teste": {
+    "juros": {
+      "min": 1.43,
+      "max": 2.7
+    },
+    "renda": {
+      "min": -11.4,
+      "max": 8.6
+    },
+    "desocupacao": {
+      "min": 5.8,
+      "max": 14.7
+    }
+  },
+  "nota": "Meses depois do fim dos dados: atributos calculados por scripts/painel_autoo.py com o que estava publicado no corte; não há valor real para comparar."
+}

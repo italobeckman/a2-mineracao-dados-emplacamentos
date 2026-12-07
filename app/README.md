@@ -6,9 +6,15 @@ O frontend (**Emplacamotors**) oferece três abas sem etapa de build, restritas 
 
 - **Panorama:** grade de cards usando as previsões da **avaliação mês a mês** (`app/dados/previsoes_teste_app.csv`, 1.706 linhas — janela expansível onde cada mês foi previsto por um modelo treinado apenas com o que já estava publicado no corte), garantindo paridade exata de WMAPE e totais com a aba Métricas.
 - **Prever:** consulta e simulação por marca/modelo/mês usando o modelo único serializado (`.pkl`, treinado até `ago/2025` com corte em `2025-09-30`), exibindo ao lado a previsão da avaliação mês a mês, a última venda conhecida no corte (T-2), o valor real, o erro típico, o histórico real (desde jan/2024) e o bloco avançado editável.
-- **Métricas:** comparação completa de modelos, cenários A × B, dispersão previsto × real, faixas de porte e rankings vindos de `/metricas`.
+- **Prever** aceita os 12 meses do teste e também **out/2026 e nov/2026** (previsão além dos dados, sem valor real), e tem um bloco de **cenário socioeconômico** (juros, renda e desocupação) pré-preenchido com os valores publicados até o corte, que pode ser alterado para simular. O resultado mostra a previsão com os valores publicados e com o cenário, e avisa quando um valor sai da faixa vista no treino.
+- **Prever** também mostra as **métricas deste carro no teste** (WMAPE, MAE e viés do carro contra o modelo inteiro, com o gráfico real × previsto mês a mês) e o **peso de cada atributo** na previsão (valores SHAP do ensemble; alterna entre "Nesta previsão" e "Média no teste").
+- **Métricas:** comparação completa de modelos, importância média dos atributos, cenários A × B, dispersão previsto × real, faixas de porte e rankings vindos de `/metricas`.
 
-> **Nota sobre meses fora do teste:** `/catalogo` e `/prever` recusam com **HTTP 422** qualquer mês fora de `2025-10..2026-09` (meses anteriores ficam em `painel_app.csv` apenas para desenhar a série histórica real). Para prever `out/2026`, é necessário regerar o painel completo com os scripts em `scripts/` e depois executar `app/gerar_dados_app.py`.
+> **Nota sobre meses fora do teste:** `/catalogo` recusa com **HTTP 422** qualquer mês fora de `2025-10..2026-09`; `/prever` aceita também `2026-10` e `2026-11`. Meses anteriores ficam em `painel_app.csv` apenas para desenhar a série histórica real.
+>
+> **Meses futuros (`app/gerar_previsao_futura.py`):** os atributos de out/2026 e nov/2026 são calculados chamando `scripts/painel_autoo.construir`, a mesma função que gerou o painel; o script confere que as 107.404 linhas já existentes saem idênticas antes de usar as novas. Cada mês futuro tem o seu modelo (`models/modelo_futuro_AAAA-MM.pkl`), treinado com os alvos publicados até o corte daquele mês (out/2026: até ago/2026, n = 30.139; nov/2026: até set/2026, n = 30.286). Dez/2026 em diante precisa de novos dados coletados, pois o t−2 ainda não existe no painel.
+>
+> **Cenário socioeconômico:** o modelo aprendeu associações, não causa e efeito; os três indicadores andam juntos no histórico (juros baixos coincidiram com desocupação alta e com a pandemia), então mexer em um deles pode ter efeito contraintuitivo. O modelo dos meses do teste nunca viu desocupação abaixo de 5,8% no treino, e em 10 dos 12 meses do teste o valor publicado é menor: as árvores tratam como o menor valor visto.
 
 ## Estrutura
 
@@ -17,7 +23,8 @@ app/
 ├── backend/
 │   └── main.py                    # API FastAPI e entrega do frontend
 ├── frontend/
-│   └── index.html                 # Interface web (selects encadeados + gráfico Chart.js)
+│   ├── index.html                 # Interface web (HTML + JS puro, gráficos em Highcharts)
+│   └── vendor/highcharts/         # Highcharts 13.1.1 servido localmente (funciona sem internet; ver LEIA-ME.txt)
 ├── dados/
 │   ├── painel_app.csv             # Recorte enxuto do painel (2024-01 a 2026-09, ~690 KB)
 │   └── previsoes_teste_app.csv    # Previsões da avaliação mês a mês no teste (1.706 linhas, ~146 KB)
@@ -25,9 +32,15 @@ app/
 │   ├── modelo_emplacamentos.pkl           # Ensemble definitivo treinado até ago/2025 (5,60 MB; vai na imagem)
 │   ├── modelo_emplacamentos_completo.pkl  # Mesmo Ensemble treinado até set/2026 (5,65 MB; fora da imagem)
 │   ├── metadados.json                     # Contrato de atributos, hiperparâmetros, métricas e decisão final
+│   ├── importancia.json                   # Peso médio (|SHAP|) de cada atributo no teste
+│   ├── modelo_futuro_2026-10.pkl          # Ensemble treinado até ago/2026 (corte 30/09/2026)
+│   ├── modelo_futuro_2026-11.pkl          # Ensemble treinado até set/2026 (corte 31/10/2026)
+│   ├── futuro.json                        # Meses futuros, cortes, treinos e faixas socioeconômicas
 │   └── metricas.json                      # Métricas do teste (inclui PyCaret), faixas de porte e scatter (~194 KB)
 ├── gerar_dados_app.py                     # Gera app/dados/painel_app.csv e app/dados/previsoes_teste_app.csv
 ├── gerar_metricas_app.py                  # Monta app/models/metricas.json a partir de pipeline/resultados/
+├── gerar_importancia_app.py               # Gera app/models/importancia.json (SHAP no teste)
+├── gerar_previsao_futura.py               # Atributos e modelos de out/nov 2026
 ├── treinar_modelo_app.py                  # Treina o Ensemble definitivo até ago/2025 (corte 2025-09-30)
 ├── requirements.txt                       # Dependências enxutas de inferência (sem PyCaret, com xgboost-cpu)
 ├── Dockerfile                             # Imagem Python 3.11-slim preparada para execução local e Render
@@ -65,9 +78,15 @@ A partir da raiz do repositório (requer `dados_autoo/painel/painel_reconstrucao
 
 ```bash
 python app/treinar_modelo_app.py
+python app/gerar_dados_app.py      # antes das métricas: gerar_metricas_app.py lê app/dados/painel_app.csv
 python app/gerar_metricas_app.py
-python app/gerar_dados_app.py
+# meses futuros (out/nov 2026): atributos + um modelo por mês, também no container
+docker run --rm -v "$PWD:/repo" -w /repo matheusnardi/emplacamentos-veiculos:dev python app/gerar_previsao_futura.py
+# importância dos atributos: precisa das versões da imagem (Python 3.11), por isso roda no container
+docker run --rm -v "$PWD/app:/app" -w /app matheusnardi/emplacamentos-veiculos:dev python gerar_importancia_app.py
 ```
+
+As faixas de porte de `metricas.json` são definidas pelo volume conhecido no corte (`unidades_media_6m`), não pelo valor real do mês: agrupar pelo próprio alvo cria um viés artificial (as linhas de venda alta parecem subestimadas e as de venda baixa, superestimadas).
 
 ### Modelo completo para meses futuros (`modelo_emplacamentos_completo.pkl`)
 
@@ -127,10 +146,12 @@ docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos
 | `/sobre` | `GET` | Conteúdo completo de `app/models/metadados.json` |
 | `/catalogo?mes=AAAA-MM` | `GET` | Previsões da avaliação mês a mês do Panorama (`2025-10..2026-09`, padrão `2026-09`; `422` fora do teste) |
 | `/metricas` | `GET` | Conteúdo completo de `app/models/metricas.json` (tabelas, scatter, faixas de porte) |
+| `/cenario?mes=AAAA-MM` | `GET` | Juros, renda e desocupação publicados até o corte do mês e a faixa vista no treino |
+| `/importancia` | `GET` | Peso médio de cada atributo no teste (`app/models/importancia.json`) |
 | `/marcas` | `GET` | Lista ordenada de marcas com registros no período de teste |
 | `/modelos?marca=...` | `GET` | Lista ordenada de modelos base da marca no teste (`404` se inexistente) |
 | `/meses?marca=...&modelo=...` | `GET` | Lista ordenada de meses do teste (`2025-10..2026-09`) disponíveis (`404` se inexistente) |
-| `/prever` | `POST` | Recebe `{marca, modelo_base, mes, atributos_override?}` (`422` fora do teste) e retorna previsão do `.pkl`, previsão mês a mês, real, última venda (T-2), erro típico e histórico |
+| `/prever` | `POST` | Recebe `{marca, modelo_base, mes, atributos_override?}` (`422` fora do teste e dos meses futuros, ou com atributo desconhecido ou fora do domínio) e retorna previsão do `.pkl`, previsão mês a mês, real, última venda (T-2), erro médio no teste, histórico (com a marcação do que já estava publicado no corte), `explicacao` (SHAP da previsão), `desempenho_teste` (métricas do carro no teste) e `metricas_gerais_teste` |
 
 Exemplo de chamada em `/prever`:
 
@@ -152,3 +173,10 @@ curl -X POST http://localhost:8000/prever \
 | Imagem `matheusnardi/emplacamentos-veiculos:dev` | **1,36 GB** em disco (**325 MB** comprimido) | Antes com PyCaret + XGBoost/NVIDIA: 3,21 GB / 955 MB comprimido (**−58% disco, −66% comprimido**) |
 | RAM em repouso (`docker stats`) | **165,1 MiB** | Limite do plano gratuito do Render: 512 MiB |
 | RAM após previsões (`docker stats`) | **182,3 MiB** | Inferência validada com diferença `0,0` frente ao ambiente local |
+| Com SHAP e meses futuros (07/12, máquina de 32 núcleos) | **226 MiB** em repouso; **312 MiB** após 20 previsões nos 3 modelos | Na mesma máquina, a versão anterior ficava em 206 MiB após previsões. O SHAP do CatBoost roda com 1 thread (com todas, gastava ~100 MB a mais). Imagem: 1,38 GB em disco |
+
+## Gráficos e design
+
+Os gráficos usam **Highcharts 13.1.1**, servido de `frontend/vendor/highcharts/` (sem CDN, funciona offline). O Highcharts é gratuito para uso educacional (trabalho de curso); uso comercial exige licença ([highcharts.com/education](https://www.highcharts.com/education/)). Cada gráfico tem menu de exportação (PNG, SVG, CSV e tabela de dados), fonte no rodapé e, onde ajuda, botões para trocar o tipo (Linhas/Colunas, Barras/Treemap), no estilo do painel do CIGMA/SEMARH-TO. As cores foram validadas para daltonismo (real × previsto e aumenta × reduz).
+
+As previsões e as explicações SHAP rodam numa única thread fixa (`EXECUTOR_MODELO` em `backend/main.py`): com 54 consultas simultâneas o pico ficou em 319 MiB num container limitado a 512 MiB (antes, chegava ao limite).

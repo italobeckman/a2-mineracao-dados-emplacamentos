@@ -9,13 +9,15 @@ Protocolo temporal respeitado em todas as rotas:
   mesmo WMAPE) com a aba Métricas (`/metricas`).
 - A aba Prever (`/prever`) usa o modelo único serializado (`modelo_emplacamentos.pkl`,
   treinado até ago/2025 com corte em 2025-09-30) para permitir a edição de atributos
-  no bloco avançado, e devolve ao lado a previsão da avaliação mês a mês quando existir.
+  no bloco avançado, e devolve ao lado a previsão da avaliação mês a mês quando existir,
+  o peso de cada atributo (SHAP, `explicacao.py`) e as métricas do carro no teste.
 """
 
 from __future__ import annotations
 
 import json
 import math
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +29,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
 
+from .explicacao import explicar_linha
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 MODELO_PATH = BASE_DIR / "models" / "modelo_emplacamentos.pkl"
@@ -34,6 +38,10 @@ METADADOS_PATH = BASE_DIR / "models" / "metadados.json"
 METRICAS_PATH = BASE_DIR / "models" / "metricas.json"
 PAINEL_PATH = BASE_DIR / "dados" / "painel_app.csv"
 PREVISOES_TESTE_PATH = BASE_DIR / "dados" / "previsoes_teste_app.csv"
+IMPORTANCIA_PATH = BASE_DIR / "models" / "importancia.json"
+FUTURO_META_PATH = BASE_DIR / "models" / "futuro.json"
+PAINEL_FUTURO_PATH = BASE_DIR / "dados" / "painel_futuro.csv"
+SOCIOECONOMICOS = ["juros", "renda", "desocupacao"]
 
 INICIO_TESTE = "2025-10"
 FIM_TESTE = "2026-09"
@@ -94,7 +102,10 @@ def _valor_json(valor: Any) -> Any:
         return None
     if isinstance(valor, (float, np.floating)):
         v = float(valor)
-        return None if (math.isnan(v) or math.isinf(v)) else round(v, 4)
+        # 8 algarismos significativos: arredondar casas decimais zerava a precisão de
+        # atributos pequenos (ex.: participacao_recente = 0,0400265 virava 0,04), e o
+        # bloco avançado reenviava o valor arredondado, mudando a previsão sem edição.
+        return None if (math.isnan(v) or math.isinf(v)) else float(f"{v:.8g}")
     if isinstance(valor, (int, np.integer)):
         return int(valor)
     if pd.isna(valor):
@@ -128,6 +139,11 @@ def _calcular_erro_tipico(
     mae_modelos = metricas.get("mae_por_modelo") or {}
     faixas = metricas.get("faixas_porte") or []
 
+    # A faixa exibida vem do volume conhecido no corte deste mês (média de t-7 a t-2),
+    # nunca da média do carro no teste inteiro, que usaria meses posteriores ao card.
+    faixa = _faixa_por_volume(volume_referencia, faixas)
+    nome_faixa = faixa.get("faixa") if faixa else None
+
     info = mae_modelos.get(f"{marca}|{modelo_base}")
     if info and int(info.get("meses_teste", 0)) >= min_meses:
         n_meses = int(info["meses_teste"])
@@ -135,18 +151,17 @@ def _calcular_erro_tipico(
             "valor": round(float(info["mae"]), 1),
             "tipo": "proprio",
             "meses_teste": n_meses,
-            "faixa_porte": info.get("faixa_porte"),
-            "origem": f"erro deste modelo no teste, {n_meses} meses",
+            "faixa_porte": nome_faixa,
+            "origem": f"erro médio deste carro nos {n_meses} meses do teste",
         }
 
-    faixa = _faixa_por_volume(volume_referencia, faixas)
     if faixa and faixa.get("mae") is not None:
         return {
             "valor": round(float(faixa["mae"]), 1),
             "tipo": "faixa",
             "meses_teste": int(info["meses_teste"]) if info else 0,
-            "faixa_porte": faixa.get("faixa"),
-            "origem": "erro típico de carros desse porte",
+            "faixa_porte": nome_faixa,
+            "origem": "erro médio de carros desse porte no teste",
         }
 
     return {
@@ -266,17 +281,114 @@ modelo, METADADOS, METRICAS, PAINEL, PREVISOES_TESTE, ATRIBUTOS = _carregar_arte
     MODELO_CATALOGO,
 ) = _construir_catalogo(PREVISOES_TESTE, PAINEL, METRICAS)
 
-# Índices de seleção restritos exclusivamente aos meses do período de teste (2025-10..2026-09)
-PAINEL_TESTE = PAINEL[PAINEL["mes"].isin(MESES_TESTE_SET)]
-MARCAS: list[str] = sorted(PAINEL_TESTE["marca"].unique().tolist())
+IMPORTANCIA: dict[str, Any] = (
+    json.loads(IMPORTANCIA_PATH.read_text(encoding="utf-8")) if IMPORTANCIA_PATH.exists() else {}
+)
+
+
+def _desempenho_teste(marca: str, modelo_base: str) -> dict[str, Any] | None:
+    """Erro do carro no teste inteiro (avaliação mês a mês), para exibir ao lado da previsão."""
+    sub = PREVISOES_TESTE[
+        (PREVISOES_TESTE["marca"] == marca) & (PREVISOES_TESTE["modelo_base"] == modelo_base)
+    ].sort_values("mes")
+    if sub.empty:
+        return None
+    real = sub["unidades"].to_numpy(dtype=float)
+    prev = np.clip(sub["previsto"].to_numpy(dtype=float), 0.0, None)
+    erro = prev - real
+    soma_real = float(real.sum())
+    return {
+        "n_meses": int(len(sub)),
+        "mae": round(float(np.abs(erro).mean()), 1),
+        "wmape": round(100.0 * float(np.abs(erro).sum()) / soma_real, 2) if soma_real > 0 else None,
+        "vies_pct": round(100.0 * float(erro.sum()) / soma_real, 2) if soma_real > 0 else None,
+        "media_real": round(float(real.mean()), 1),
+        "serie": [
+            {"mes": str(m), "real": round(float(r), 1), "previsto": round(float(p), 1)}
+            for m, r, p in zip(sub["mes"], real, prev)
+        ],
+    }
+
+
+_TESTE_GERAL = (METADADOS.get("metricas") or {}).get("teste") or {}
+METRICAS_GERAIS_TESTE: dict[str, Any] = {
+    "modelo": METADADOS.get("modelo"),
+    "wmape_pkl": (METADADOS.get("metricas_pkl_teste") or {}).get("wmape"),
+    "mae_pkl": (METADADOS.get("metricas_pkl_teste") or {}).get("mae"),
+    "wmape": _TESTE_GERAL.get("wmape"),
+    "mae": _TESTE_GERAL.get("mae"),
+    "r2": _TESTE_GERAL.get("r2"),
+    "referencia_ultimo_valor_wmape": (METRICAS.get("ganho_sobre_referencia") or {}).get("referencia_wmape"),
+}
+
+# ---------- Meses depois do fim dos dados (gerados por app/gerar_previsao_futura.py) ----------
+# Cada mês futuro tem o seu modelo, treinado só com os alvos publicados até o corte daquele mês.
+FUTURO_META: dict[str, Any] = (
+    json.loads(FUTURO_META_PATH.read_text(encoding="utf-8")) if FUTURO_META_PATH.exists() else {}
+)
+MODELOS_FUTUROS: dict[str, Any] = {}
+INFO_FUTURO: dict[str, dict[str, Any]] = {}
+PAINEL_FUTURO = pd.DataFrame(columns=PAINEL.columns)
+if FUTURO_META and PAINEL_FUTURO_PATH.exists():
+    PAINEL_FUTURO = pd.read_csv(PAINEL_FUTURO_PATH, low_memory=False)
+    for _col in ("marca", "modelo_base", "mes"):
+        PAINEL_FUTURO[_col] = PAINEL_FUTURO[_col].astype(str).str.strip()
+    for _info in FUTURO_META.get("meses", []):
+        MODELOS_FUTUROS[_info["mes"]] = joblib.load(BASE_DIR / "models" / Path(_info["arquivo_modelo"]).name)
+        INFO_FUTURO[_info["mes"]] = _info
+MESES_FUTUROS: list[str] = sorted(MODELOS_FUTUROS)
+MESES_PERMITIDOS: set[str] = MESES_TESTE_SET | set(MESES_FUTUROS)
+FAIXA_SOCIO_MODELO_TESTE: dict[str, Any] = FUTURO_META.get("faixa_socioeconomicos_modelo_teste") or {}
+
+
+def _faixa_socio(mes: str) -> dict[str, Any]:
+    """Faixa de juros/renda/desocupação vista no treino do modelo que responde ao mês."""
+    if mes in INFO_FUTURO:
+        return INFO_FUTURO[mes].get("faixa_socioeconomicos_treino") or {}
+    return FAIXA_SOCIO_MODELO_TESTE
+
+# Painel de consulta da aba Prever: meses do teste (com alvo) + meses futuros (sem alvo)
+if "elegivel" not in PAINEL.columns:  # painel_app antigo: só tinha linhas elegíveis
+    PAINEL["elegivel"] = 1
+PAINEL_FUTURO = PAINEL_FUTURO.assign(elegivel=1)  # gerar_previsao_futura.py só grava elegíveis
+PAINEL_PREVER = pd.concat(
+    [PAINEL, PAINEL_FUTURO[[c for c in PAINEL.columns if c in PAINEL_FUTURO.columns]]],
+    ignore_index=True,
+)
+
+# Índices de seleção: só meses do teste (2025-10..2026-09) e meses futuros
+PAINEL_SELECAO = PAINEL_PREVER[
+    PAINEL_PREVER["mes"].isin(MESES_PERMITIDOS) & (PAINEL_PREVER["elegivel"] == 1)
+]
+MARCAS: list[str] = sorted(PAINEL_SELECAO["marca"].unique().tolist())
 MODELOS_POR_MARCA: dict[str, list[str]] = {
     marca: sorted(grupo["modelo_base"].unique().tolist())
-    for marca, grupo in PAINEL_TESTE.groupby("marca", sort=False)
+    for marca, grupo in PAINEL_SELECAO.groupby("marca", sort=False)
 }
 MESES_POR_MODELO: dict[tuple[str, str], list[str]] = {
     (marca, modelo_base): sorted(grupo["mes"].unique().tolist())
-    for (marca, modelo_base), grupo in PAINEL_TESTE.groupby(["marca", "modelo_base"], sort=False)
+    for (marca, modelo_base), grupo in PAINEL_SELECAO.groupby(["marca", "modelo_base"], sort=False)
 }
+
+
+def _descricao_modelo(mes: str) -> dict[str, Any]:
+    """Qual modelo responde a cada mês na aba Prever."""
+    if mes in INFO_FUTURO:
+        info = INFO_FUTURO[mes]
+        return {
+            "tipo_mes": "futuro",
+            "nome": METADADOS.get("modelo"),
+            "periodo_treino": info["periodo_treino"],
+            "data_corte": info["data_corte"],
+            "n_treino": info["n_treino"],
+        }
+    return {
+        "tipo_mes": "teste",
+        "nome": METADADOS.get("modelo"),
+        "periodo_treino": METADADOS.get("periodo_treino"),
+        "data_corte": METADADOS.get("data_corte_treino"),
+        "n_treino": METADADOS.get("n_treino"),
+    }
 
 app = FastAPI(
     title="Emplacamotors — Previsão de Emplacamentos de Veículos",
@@ -289,6 +401,56 @@ app = FastAPI(
 
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+
+
+# Todas as previsões e explicações rodam numa única thread fixa. Uma trava simples não
+# basta: o CatBoost cria um pool de threads para cada thread do Python que o chama, e com
+# 24 consultas simultâneas vindas de threads diferentes o container chegou a 512 MiB
+# (limite do Render gratuito). Com uma thread só, a memória fica perto da de uso sequencial.
+EXECUTOR_MODELO = ThreadPoolExecutor(max_workers=1, thread_name_prefix="modelo")
+
+# Domínio aceito no bloco avançado e no cenário socioeconômico (valores fora disso dão 422).
+DOMINIO_OVERRIDE: dict[str, tuple[float, float, bool]] = {
+    # atributo: (mínimo, máximo, inteiro)
+    "mes_do_ano": (1, 12, True),
+    "defasagem_ultimo_disponivel": (1, 24, True),
+    "n_meses_hist_6m": (0, 6, True),
+    "participacao_recente": (0.0, 1.0, False),
+    "juros": (0.0, 20.0, False),
+    "renda": (-50.0, 50.0, False),
+    "desocupacao": (0.0, 50.0, False),
+}
+CONTAGENS_OVERRIDE = {
+    "unidades_ultimo_disponivel", "unidades_t2", "unidades_t3", "unidades_sazonal_t12",
+    "unidades_media_3m", "unidades_media_6m", "unidades_soma_6m",
+    "mercado_total_ultimo_disponivel", "mercado_total_sazonal_t12", "mercado_total_media_3m",
+}
+
+
+def _validar_override(col: str, val: Any) -> float:
+    """Converte e valida um valor editado; levanta HTTP 422 com a regra violada."""
+    if col not in ATRIBUTOS or col in ("marca", "modelo_base"):
+        raise HTTPException(status_code=422, detail=f"Atributo '{col}' não pode ser editado.")
+    if val is None or val == "":
+        raise HTTPException(
+            status_code=422,
+            detail=f"Valor vazio para '{col}'. Use 'Restaurar valores do corte' para voltar ao publicado.",
+        )
+    try:
+        num = float(val)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail=f"Valor inválido para '{col}': {val}") from exc
+    if math.isnan(num) or math.isinf(num):
+        raise HTTPException(status_code=422, detail=f"Valor não finito para '{col}'.")
+    if col in CONTAGENS_OVERRIDE and num < 0:
+        raise HTTPException(status_code=422, detail=f"'{col}' não pode ser negativo.")
+    if col in DOMINIO_OVERRIDE:
+        minimo, maximo, inteiro = DOMINIO_OVERRIDE[col]
+        if not (minimo <= num <= maximo):
+            raise HTTPException(status_code=422, detail=f"'{col}' deve ficar entre {minimo} e {maximo}.")
+        if inteiro and num != int(num):
+            raise HTTPException(status_code=422, detail=f"'{col}' deve ser inteiro.")
+    return num
 
 
 class PedidoPrevisao(BaseModel):
@@ -306,13 +468,14 @@ class PedidoPrevisao(BaseModel):
         return valor
 
 
-def _validar_mes_teste(mes: str, contexto: str) -> None:
-    """Recusa com HTTP 422 qualquer mês fora da janela de teste (2025-10 a 2026-09)."""
-    if mes not in MESES_TESTE_SET:
+def _validar_mes_teste(mes: str, contexto: str, aceitar_futuro: bool = False) -> None:
+    """Recusa com HTTP 422 meses fora do teste (2025-10 a 2026-09); a aba Prever aceita também os futuros."""
+    if mes not in MESES_TESTE_SET and not (aceitar_futuro and mes in MESES_FUTUROS):
+        extra = f" ou meses futuros {', '.join(MESES_FUTUROS)}" if aceitar_futuro and MESES_FUTUROS else ""
         raise HTTPException(
             status_code=422,
             detail=(
-                f"Mês '{mes}' fora do período de teste permitido ({INICIO_TESTE} a {FIM_TESTE}) "
+                f"Mês '{mes}' fora do período permitido ({INICIO_TESTE} a {FIM_TESTE}{extra}) "
                 f"em {contexto}. Meses anteriores participaram do treino e ficam disponíveis "
                 "apenas como série histórica real no gráfico."
             ),
@@ -340,6 +503,7 @@ def health():
         "previsoes_catalogo": int(len(PREVISAO_MENSAL_MAP)),
         "meses_catalogo": len(MESES_CATALOGO),
         "mes_padrao_catalogo": MES_PADRAO_CATALOGO,
+        "meses_futuros": MESES_FUTUROS,
     }
 
 
@@ -356,6 +520,35 @@ def obter_metricas():
             detail="Arquivo app/models/metricas.json não encontrado.",
         )
     return METRICAS
+
+
+@app.get("/importancia")
+def obter_importancia():
+    if not IMPORTANCIA:
+        raise HTTPException(
+            status_code=404,
+            detail="Arquivo app/models/importancia.json não encontrado (rode gerar_importancia_app.py).",
+        )
+    return IMPORTANCIA
+
+
+@app.get("/cenario")
+def obter_cenario(mes: str = Query(..., min_length=7, max_length=7, description="Mês-alvo AAAA-MM.")):
+    """Indicadores socioeconômicos publicados até o corte do mês (iguais para todos os carros)."""
+    mes = mes.strip()
+    _validar_mes_teste(mes, "GET /cenario", aceitar_futuro=True)
+    linhas = PAINEL_PREVER[PAINEL_PREVER["mes"] == mes]
+    if linhas.empty:
+        raise HTTPException(status_code=404, detail=f"Sem dados para o mês '{mes}'.")
+    primeira = linhas.iloc[0]
+    corte = (pd.Period(mes, freq="M").to_timestamp() - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    return {
+        "mes": mes,
+        "tipo_mes": "futuro" if mes in MESES_FUTUROS else "teste",
+        "data_corte": corte,
+        "publicados": {s: _valor_json(primeira[s]) for s in SOCIOECONOMICOS},
+        "faixa_treino": _faixa_socio(mes),
+    }
 
 
 @app.get("/catalogo")
@@ -415,13 +608,14 @@ def listar_meses(
 
 @app.post("/prever")
 def prever(pedido: PedidoPrevisao):
-    _validar_mes_teste(pedido.mes, "POST /prever")
+    _validar_mes_teste(pedido.mes, "POST /prever", aceitar_futuro=True)
+    modelo_mes = MODELOS_FUTUROS.get(pedido.mes, modelo)
 
     mascara_modelo = (
-        (PAINEL["marca"] == pedido.marca)
-        & (PAINEL["modelo_base"] == pedido.modelo_base)
+        (PAINEL_PREVER["marca"] == pedido.marca)
+        & (PAINEL_PREVER["modelo_base"] == pedido.modelo_base)
     )
-    linhas_modelo = PAINEL.loc[mascara_modelo]
+    linhas_modelo = PAINEL_PREVER.loc[mascara_modelo]
     if linhas_modelo.empty:
         raise HTTPException(
             status_code=404,
@@ -431,7 +625,7 @@ def prever(pedido: PedidoPrevisao):
             ),
         )
 
-    linha = linhas_modelo.loc[linhas_modelo["mes"] == pedido.mes]
+    linha = linhas_modelo.loc[(linhas_modelo["mes"] == pedido.mes) & (linhas_modelo["elegivel"] == 1)]
     if linha.empty:
         raise HTTPException(
             status_code=404,
@@ -446,30 +640,28 @@ def prever(pedido: PedidoPrevisao):
     atributos_originais = {col: _valor_json(entrada.at[0, col]) for col in ATRIBUTOS}
 
     override_aplicado = False
-    if pedido.atributos_override:
-        for col, val in pedido.atributos_override.items():
-            if col not in ATRIBUTOS or col in ("marca", "modelo_base"):
-                continue
-            if val is None or val == "":
-                entrada.at[0, col] = np.nan
-            else:
-                try:
-                    num = float(val)
-                except (TypeError, ValueError) as exc:
-                    raise HTTPException(
-                        status_code=422,
-                        detail=f"Valor inválido para o atributo '{col}': {val}",
-                    ) from exc
-                if math.isnan(num) or math.isinf(num):
-                    raise HTTPException(
-                        status_code=422,
-                        detail=f"Valor não finito para o atributo '{col}'.",
-                    )
-                entrada.at[0, col] = num
+    for col, val in (pedido.atributos_override or {}).items():
+        num = _validar_override(col, val)
+        original = registro.at[0, col]
+        if pd.isna(original) or abs(float(original) - num) > 1e-12:
+            entrada.at[0, col] = num
             override_aplicado = True
 
+    def _calcular() -> tuple[float, float | None, dict[str, Any] | None]:
+        bruto_ = float(np.asarray(modelo_mes.predict(entrada), dtype=float).ravel()[0])
+        publicado_ = (
+            round(max(0.0, float(np.asarray(modelo_mes.predict(registro[ATRIBUTOS]), dtype=float).ravel()[0])), 2)
+            if override_aplicado
+            else None
+        )
+        try:
+            explicacao_ = explicar_linha(modelo_mes, entrada, ATRIBUTOS)
+        except Exception:  # a explicação é complementar; não derruba a previsão
+            explicacao_ = None
+        return bruto_, publicado_, explicacao_
+
     try:
-        bruto = float(np.asarray(modelo.predict(entrada), dtype=float).ravel()[0])
+        bruto, previsto_publicado, explicacao = EXECUTOR_MODELO.submit(_calcular).result()
     except Exception as exc:
         raise HTTPException(
             status_code=500,
@@ -490,30 +682,22 @@ def prever(pedido: PedidoPrevisao):
         erro_abs = None
         erro_pct = None
 
-    ref_ult = (
-        entrada.at[0, "unidades_ultimo_disponivel"]
-        if "unidades_ultimo_disponivel" in entrada.columns
-        else None
-    )
+    ref_ult = registro.at[0, "unidades_ultimo_disponivel"]
     referencia_ultimo_valor = (
         round(float(ref_ult), 2) if ref_ult is not None and pd.notna(ref_ult) else None
     )
 
     vol_ref = (
-        float(entrada.at[0, "unidades_media_6m"])
-        if "unidades_media_6m" in entrada.columns and pd.notna(entrada.at[0, "unidades_media_6m"])
+        float(registro.at[0, "unidades_media_6m"])
+        if pd.notna(registro.at[0, "unidades_media_6m"])
         else (referencia_ultimo_valor or previsto)
     )
     erro_tipico = _calcular_erro_tipico(pedido.marca, pedido.modelo_base, vol_ref, METRICAS)
 
-    n_meses_6m = entrada.at[0, "n_meses_hist_6m"] if "n_meses_hist_6m" in entrada.columns else 6
-    soma_6m = entrada.at[0, "unidades_soma_6m"] if "unidades_soma_6m" in entrada.columns else 300
-    motivos: list[str] = []
-    if pd.notna(n_meses_6m) and float(n_meses_6m) < 3:
-        motivos.append("menos de 3 meses de histórico em 6 meses")
-    if pd.notna(soma_6m) and float(soma_6m) < 300:
-        motivos.append("menos de 300 unidades acumuladas em 6 meses")
-    elegivel = len(motivos) == 0
+    # Só linhas elegíveis no corte (regra de scripts/painel_autoo.py::elegibilidade, calculada com
+    # o histórico publicado) chegam à seleção; edições do bloco avançado não mudam isso.
+    elegivel = bool(int(registro.at[0, "elegivel"])) if "elegivel" in registro.columns else True
+    motivos: list[str] = [] if elegivel else ["fora da regra de elegibilidade no corte"]
 
     # Histórico real (pode incluir meses anteriores ao teste apenas como série real)
     hist_df = (
@@ -523,8 +707,13 @@ def prever(pedido: PedidoPrevisao):
         ]
         .sort_values("mes")
     )
+    limite_corte = (pd.Period(pedido.mes, freq="M") - 2).strftime("%Y-%m")
     historico = [
-        {"mes": str(row.mes), "unidades": round(float(row.unidades), 2)}
+        {
+            "mes": str(row.mes),
+            "unidades": round(float(row.unidades), 2),
+            "publicado_no_corte": str(row.mes) <= limite_corte,
+        }
         for row in hist_df.itertuples(index=False)
     ]
 
@@ -539,6 +728,13 @@ def prever(pedido: PedidoPrevisao):
         "modelo_base": pedido.modelo_base,
         "mes": pedido.mes,
         "previsto": previsto,
+        "previsto_publicado": previsto_publicado,
+        "modelo_usado": _descricao_modelo(pedido.mes),
+        "socio_fora_da_faixa": [
+            s for s in SOCIOECONOMICOS
+            if s in (faixa := _faixa_socio(pedido.mes)) and atributos_usados.get(s) is not None
+            and not (faixa[s]["min"] <= float(atributos_usados[s]) <= faixa[s]["max"])
+        ],
         "previsao_avaliacao_mensal": previsao_avaliacao_mensal,
         "modelo_avaliacao_mensal": modelo_avaliacao_mensal,
         "real": real,
@@ -552,4 +748,7 @@ def prever(pedido: PedidoPrevisao):
         "historico": historico,
         "atributos_usados": atributos_usados,
         "atributos_originais": atributos_originais,
+        "explicacao": explicacao,
+        "desempenho_teste": _desempenho_teste(pedido.marca, pedido.modelo_base),
+        "metricas_gerais_teste": METRICAS_GERAIS_TESTE,
     }

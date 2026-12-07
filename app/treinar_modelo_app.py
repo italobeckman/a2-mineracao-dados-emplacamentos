@@ -100,18 +100,8 @@ def carregar_hiperparametros() -> tuple[dict, dict, dict]:
     return p_cat, p_lgb, p_xgb
 
 
-def main() -> None:
-    print("Carregando painel e aplicando corte temporal de 2025-10 (treino até ago/2025)...")
-    dados = dataset_modelagem(carregar_painel())
-    treino, teste_primeiro_mes = separar(dados, TESTE[0])
-    corte_treino = teste_primeiro_mes["data_corte"].iloc[0]
-
-    X_treino = treino[ATRIBUTOS].copy()
-    y_treino = treino[ALVO].to_numpy(dtype=float)
-
-    p_cat, p_lgb, p_xgb = carregar_hiperparametros()
-
-    t0 = time.time()
+def treinar_ensemble(X_treino: pd.DataFrame, y_treino: np.ndarray, p_cat: dict, p_lgb: dict, p_xgb: dict) -> VotingRegressor:
+    """Treina o Ensemble (CatBoost + LightGBM + XGBoost, alvo em log1p) com os hiperparâmetros do Optuna."""
     est_cat = TransformedTargetRegressor(
         regressor=CatBoostRegressor(
             loss_function="RMSE",
@@ -155,6 +145,22 @@ def main() -> None:
     )
     modelo_app.estimators_ = [est_cat, est_lgb, est_xgb]
     modelo_app.named_estimators_ = Bunch(catboost=est_cat, lightgbm=est_lgb, xgboost=est_xgb)
+    return modelo_app
+
+
+def main() -> None:
+    print("Carregando painel e aplicando corte temporal de 2025-10 (treino até ago/2025)...")
+    dados = dataset_modelagem(carregar_painel())
+    treino, teste_primeiro_mes = separar(dados, TESTE[0])
+    corte_treino = teste_primeiro_mes["data_corte"].iloc[0]
+
+    X_treino = treino[ATRIBUTOS].copy()
+    y_treino = treino[ALVO].to_numpy(dtype=float)
+
+    p_cat, p_lgb, p_xgb = carregar_hiperparametros()
+
+    t0 = time.time()
+    modelo_app = treinar_ensemble(X_treino, y_treino, p_cat, p_lgb, p_xgb)
     tempo_fit = time.time() - t0
 
     # Avaliação do modelo único (.pkl do app) no teste externo (out/2025..set/2026)
