@@ -14,7 +14,7 @@
 
 [Resultados](#resultados) · [Demo](#demo) · [Como funciona](#como-funciona) · [Como rodar](#como-rodar)
 
-**Docker Hub:** [matheusnardi/emplacamentos-veiculos](https://hub.docker.com/r/matheusnardi/emplacamentos-veiculos) · **App online (Render):** <!-- TODO etapa 7: link do Render -->
+**Docker Hub:** [matheusnardi/emplacamentos-veiculos](https://hub.docker.com/r/matheusnardi/emplacamentos-veiculos) · **App online (Render):** [emplacamentos-veiculos-latest.onrender.com](https://emplacamentos-veiculos-latest.onrender.com/)
 
 <br />
 
@@ -131,7 +131,13 @@ O **Emplacamotors** organiza a aplicação em três abas restritas ao período d
   </tr>
 </table>
 
-<!-- TODO etapa 7: captura do app no Render (prints/render.png) -->
+### App online no Render
+
+<p align="center">
+  <img src="prints/render.png" alt="Emplacamotors rodando no Render a partir da imagem do Docker Hub" width="900" />
+  <br />
+  <sub>Deploy no Render a partir da imagem do Docker Hub: <a href="https://emplacamentos-veiculos-latest.onrender.com/">emplacamentos-veiculos-latest.onrender.com</a>. No plano gratuito, o primeiro acesso após um período parado pode levar de 30 a 60 segundos.</sub>
+</p>
 
 ---
 
