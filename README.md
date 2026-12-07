@@ -118,7 +118,20 @@ O **Emplacamotors** organiza a aplicação em três abas restritas ao período d
   <sub><strong>Versão móvel (390 px):</strong> filtros recolhidos atrás do botão <em>Filtros</em> e grade adaptada para celular.</sub>
 </p>
 
-<!-- TODO etapa 7: capturas do deploy (prints/docker_terminal.png, prints/docker_hub.png e prints/render.png) -->
+### Publicação no Docker Hub
+
+<table>
+  <tr>
+    <td><img src="prints/docker_terminal.png" alt="Terminal com docker images, docker push da tag latest, container emplacamotors rodando e resposta do /health" width="440" /></td>
+    <td><img src="prints/docker_hub.png" alt="Página da imagem matheusnardi/emplacamentos-veiculos no Docker Hub com a tag latest" width="440" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Push da imagem e container rodando a partir do Hub</sub></td>
+    <td align="center"><sub>Imagem publicada no Docker Hub (≈ 310 MB comprimida)</sub></td>
+  </tr>
+</table>
+
+<!-- TODO etapa 7: captura do app no Render (prints/render.png) -->
 
 ---
 
