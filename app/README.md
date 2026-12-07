@@ -2,7 +2,9 @@
 
 Aplicação FastAPI + frontend HTML/JS puro + container Docker para consultar previsões mensais de emplacamentos de veículos leves no Brasil (Grupo 2 — Mineração de Dados).
 
-O usuário escolhe **Marca → Modelo → Mês-alvo**; o backend recupera no painel os atributos históricos, de mercado e macroeconômicos disponíveis no corte (sem vazamento temporal), executa a inferência e retorna a previsão comparada ao valor real e ao histórico mensal.
+O frontend (**Emplacamotors**) oferece três abas sem etapa de build: **Panorama** (grade pré-calculada dos modelos elegíveis no período de teste, com filtros, busca, ordenação, variação e erro típico), **Prever** (consulta por marca/modelo/mês, referência "último valor", gráfico histórico e simulação no bloco avançado) e **Métricas** (comparação completa de modelos, cenários A × B, dispersão previsto × real, faixas de porte e rankings vindos de `/metricas`).
+
+> **Nota sobre meses futuros (ex.: out/2026):** o painel termina em `2026-09` e o backend **não** calcula atributos de meses futuros em tempo de serviço (o que geraria divergência entre treino e inferência). Para prever `out/2026`, é necessário regerar o painel completo com os scripts de coleta e integração em `scripts/` e depois executar `app/gerar_dados_app.py`.
 
 ## Estrutura
 
@@ -16,8 +18,10 @@ app/
 │   └── painel_app.csv             # Recorte enxuto do painel (2024-01 a 2026-09, ~690 KB)
 ├── models/
 │   ├── modelo_emplacamentos.pkl   # Modelo serializado (atualmente provisório)
-│   └── metadados.json             # Contrato de atributos, nome do modelo e métricas
+│   ├── metadados.json             # Contrato de atributos, nome do modelo e métricas
+│   └── metricas.json              # Métricas do teste, faixas de porte e pares previsto × real (~190 KB)
 ├── gerar_dados_app.py             # Script que gera app/dados/painel_app.csv a partir do painel completo
+├── gerar_metricas_app.py          # Script que monta app/models/metricas.json a partir de pipeline/resultados/
 ├── treinar_modelo_provisorio.py   # Treina o modelo provisório (scikit-learn) para desenvolvimento
 ├── requirements.txt               # Dependências fixadas de inferência (compatíveis com PyCaret 3.3.2)
 ├── Dockerfile                     # Imagem Python 3.11-slim preparada para execução local e Render
@@ -49,13 +53,14 @@ Se você já criou o ambiente PyCaret do repositório (`.venv-pycaret311` com `r
 
 Acesse `http://localhost:8000` (interface web) ou `http://localhost:8000/docs` (Swagger).
 
-### Regenerar dados e modelo provisório
+### Regenerar dados, métricas e modelo provisório
 
-A partir da raiz do repositório (requer `dados_autoo/painel/painel_reconstrucao.csv`):
+A partir da raiz do repositório (requer `dados_autoo/painel/painel_reconstrucao.csv` e `pipeline/resultados/`):
 
 ```bash
 python app/gerar_dados_app.py
 python app/treinar_modelo_provisorio.py
+python app/gerar_metricas_app.py
 ```
 
 ## Como rodar em Docker
@@ -107,13 +112,15 @@ docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos
 
 | Rota | Método | Descrição |
 |---|---|---|
-| `/` | `GET` | Página web da aplicação |
-| `/health` | `GET` | Status do serviço, nome do modelo, flag `provisorio` e total de registros |
+| `/` | `GET` | Página web Emplacamotors (3 abas: Panorama, Prever e Métricas) |
+| `/health` | `GET` | Status do serviço, nome do modelo, flag `provisorio` e resumo do catálogo |
 | `/sobre` | `GET` | Conteúdo completo de `app/models/metadados.json` |
+| `/catalogo?mes=AAAA-MM` | `GET` | Previsões pré-calculadas do Panorama (padrão: último mês do teste, `2026-09`) |
+| `/metricas` | `GET` | Conteúdo completo de `app/models/metricas.json` (tabelas, scatter, faixas de porte) |
 | `/marcas` | `GET` | Lista ordenada de marcas disponíveis no painel |
 | `/modelos?marca=...` | `GET` | Lista ordenada de modelos base da marca (`404` se inexistente) |
 | `/meses?marca=...&modelo=...` | `GET` | Lista ordenada de meses `AAAA-MM` disponíveis (`404` se inexistente) |
-| `/prever` | `POST` | Recebe `{marca, modelo_base, mes}` e retorna previsão, real, erros, histórico e atributos |
+| `/prever` | `POST` | Recebe `{marca, modelo_base, mes, atributos_override?}` e retorna previsão, referência, erro típico, histórico e atributos |
 
 Exemplo de chamada em `/prever`:
 
@@ -128,7 +135,8 @@ curl -X POST http://localhost:8000/prever \
 | Item | Valor medido | Observação |
 |---|---|---|
 | `app/dados/painel_app.csv` | **689,6 KB** (4.416 linhas) | Recorte elegível de `2024-01` a `2026-09` (original completo: 70 MB) |
+| `app/models/metricas.json` | **189,9 KB** | 23 modelos na tabela, 4 faixas de porte, 176 modelos com MAE, 1.706 pares previsto × real |
 | `app/models/modelo_emplacamentos.pkl` | **877,9 KB** | `HistGradientBoostingRegressor` + `OneHotEncoder` + `log1p` |
 | Imagem `matheusnardi/emplacamentos-veiculos:dev` | **3,21 GB** em disco (**955 MB** comprimido) | Inclui `pycaret==3.3.2`, `catboost==1.2.10`, `xgboost==3.2.0` e `lightgbm==4.7.0` |
-| RAM em repouso (`docker stats`) | **125,6 MiB** | Limite do plano gratuito do Render: 512 MiB |
-| RAM após previsão (`docker stats`) | **125,7 MiB** | Reavaliar ao substituir pelo modelo final caso carregue PyCaret em runtime |
+| RAM em repouso (`docker stats`) | **179,5 MiB** | Com os 12 meses do Panorama pré-calculados; limite gratuito do Render: 512 MiB |
+| RAM após previsão (`docker stats`) | **181,1 MiB** | Reavaliar ao substituir pelo modelo final caso carregue PyCaret em runtime |

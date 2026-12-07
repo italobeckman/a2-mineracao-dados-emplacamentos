@@ -18,7 +18,7 @@
 
 <br />
 
-<img src="prints/2_resultado.png" alt="Tela principal do Emplacamotors mostrando previsão de emplacamentos, comparação com o valor real e gráfico histórico" width="900" />
+<img src="prints/panorama.png" alt="Tela principal do Emplacamotors (aba Panorama) mostrando grade de previsões, filtros laterais e totais do mercado selecionado" width="900" />
 
 </div>
 
@@ -76,24 +76,29 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 <a id="demo"></a>
 ## 🖥️ A demo
 
-Na versão atual, a aplicação reúne a seleção encadeada (**Marca → Modelo → Mês-alvo**) e a visualização do resultado em uma única página servida pelo FastAPI, sem etapa de build no frontend.
+O **Emplacamotors** organiza a aplicação em três abas sem etapa de build no frontend: **Panorama** (grade de cards no estilo portal de classificados com filtros, busca, ordenação e erro típico — exibida no topo), **Prever** (formulário preenchido ao clicar num card, histórico em Chart.js e bloco avançado editável) e **Métricas** (tabelas, gráfico previsto × real e rankings alimentados por `/metricas`).
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="prints/1_selecao.png" alt="Formulário de seleção encadeada de marca, modelo e mês-alvo" width="440" />
+      <img src="prints/prever.png" alt="Aba Prever com selects encadeados, referência último valor, erro típico e histórico em Chart.js" width="440" />
       <br />
-      <sub><strong>Seleção:</strong> marca, modelo e mês carregados via API (<code>/marcas</code>, <code>/modelos</code>, <code>/meses</code>).</sub>
+      <sub><strong>Prever:</strong> previsão, referência "último valor", erro típico, histórico e simulação no bloco avançado.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="prints/2_resultado.png" alt="Cartão de previsão, valor real, erros e gráfico histórico em Chart.js" width="440" />
+      <img src="prints/metricas.png" alt="Aba Métricas com tabela comparativa de modelos, efeito socioeconômico, faixas de porte e gráfico previsto vs. real" width="440" />
       <br />
-      <sub><strong>Resultado:</strong> previsto, real, erro absoluto/percentual, histórico em Chart.js e atributos do corte.</sub>
+      <sub><strong>Métricas:</strong> comparação no teste, ganho sobre a referência, cenários A × B, dispersão e rankings.</sub>
     </td>
   </tr>
 </table>
 
-<!-- TODO: abas Panorama/Métricas, se implementadas -->
+<p align="center">
+  <img src="prints/celular.png" alt="Visualização responsiva do Emplacamotors em tela de celular com botão Filtros" width="320" />
+  <br />
+  <sub><strong>Versão móvel (390 px):</strong> filtros recolhidos atrás do botão <em>Filtros</em> e grade adaptada para celular.</sub>
+</p>
+
 <!-- TODO etapa 7: capturas do deploy (prints/docker_terminal.png, prints/docker_hub.png e prints/render.png) -->
 
 ---

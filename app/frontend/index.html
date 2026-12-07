@@ -3,28 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Previsão de Emplacamentos de Veículos — Brasil</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232457d6'/%3E%3Cpath d='M14 40l4-12c1-3 4-5 7-5h14c3 0 6 2 7 5l4 12v7h-6v-3H20v3h-6v-7zm9-12l-2 6h22l-2-6H23z' fill='%23fff'/%3E%3C/svg%3E" />
+  <title>Emplacamotors — Previsão de Emplacamentos de Veículos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dc2626'/%3E%3Cpath d='M14 40l4-12c1-3 4-5 7-5h14c3 0 6 2 7 5l4 12v7h-6v-3H20v3h-6v-7zm9-12l-2 6h22l-2-6H23z' fill='%23fff'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f3f4f7;
       --surface: #ffffff;
-      --surface-soft: #f8fafd;
-      --ink: #16213e;
-      --muted: #5a6882;
-      --border: #dce3f0;
-      --accent: #2457d6;
-      --accent-dark: #1a41a8;
-      --accent-soft: #eaf0ff;
-      --pred: #e85d04;
-      --pred-soft: #fff2e8;
-      --ok: #137a52;
-      --ok-soft: #e6f7ef;
-      --warn: #9a5b00;
-      --warn-soft: #fff6e0;
-      --err: #b42318;
-      --err-soft: #fef3f2;
-      --shadow: 0 18px 48px rgba(22, 33, 62, 0.08);
+      --surface-soft: #f8f9fb;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-soft: #ecfdf5;
+      --green-border: #bbf7d0;
+      --amber: #92400e;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
     }
 
     * {
@@ -34,263 +40,805 @@
     body {
       margin: 0;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 4%, #e3ecff 0, transparent 34%),
-        radial-gradient(circle at 92% 92%, #dff4ee 0, transparent 32%),
-        var(--bg);
-      padding: 36px 18px 48px;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
+    /* ---------- Topbar ---------- */
+    .topbar {
+      position: relative;
+      z-index: 40;
       background: var(--surface);
-      border: 1px solid #e6ebf5;
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      padding: 34px 36px 28px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
-    .header-top {
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 64px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      height: 64px;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .tab-btn.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    .topbar-right {
+      display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .badge {
-      display: inline-flex;
+    .badge-provisorio {
+      display: none;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 12.5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
-    .badge-warn {
+    /* ---------- Main container ---------- */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+    }
+
+    .tab-panel {
       display: none;
-      background: var(--warn-soft);
-      color: var(--warn);
-      border: 1px solid #f4d58d;
     }
 
-    h1 {
-      margin: 14px 0 8px;
-      font-size: clamp(25px, 3.6vw, 34px);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
+    .tab-panel.active {
+      display: block;
     }
 
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.55;
-      max-width: 720px;
+    /* ---------- Hero / Resumo do Panorama ---------- */
+    .panorama-hero {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 62%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
     }
 
-    .card-form {
-      margin-top: 26px;
-      padding: 22px;
-      border-radius: 16px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .grid-selects {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: 16px;
     }
 
-    label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13.5px;
-      font-weight: 650;
-      color: var(--ink);
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fca5a5;
+      margin-bottom: 6px;
     }
 
+    .panorama-hero h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #d1d5db;
+      max-width: 640px;
+    }
+
+    .hero-month-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 210px;
+    }
+
+    .hero-month-wrap label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d1d5db;
+    }
+
+    .hero-month-wrap select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .hero-month-wrap select option {
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .hero-stats {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+      gap: 14px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .hero-stat-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #d1d5db;
+      font-weight: 650;
+    }
+
+    .hero-stat-value {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-note {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #fca5a5;
+    }
+
+    .hero-stat-note-muted {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #d1d5db;
+    }
+
+    /* ---------- Panorama Layout (Filtros + Grade) ---------- */
+    .panorama-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .mobile-filter-bar {
+      display: none;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-mobile-filtros {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 80px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .btn-link-clear {
+      border: 0;
+      background: transparent;
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .btn-link-clear:hover {
+      text-decoration: underline;
+    }
+
+    .filter-group {
+      margin-bottom: 16px;
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .input-icon-wrap {
+      position: relative;
+    }
+
+    .input-icon-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
     select {
       width: 100%;
-      padding: 12px 13px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
       background: #ffffff;
       color: var(--ink);
-      font-size: 14.5px;
-      transition: border-color 0.16s, box-shadow 0.16s;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
+    .input-icon-wrap input {
+      padding-left: 36px;
+    }
+
+    input:focus,
     select:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.14);
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
     }
 
     select:disabled {
-      background: #eef2f8;
-      color: #8c98ae;
+      background: #f3f4f6;
+      color: #9ca3af;
       cursor: not-allowed;
     }
 
-    .acoes {
-      margin-top: 18px;
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 7px 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--red);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- Toolbar & Chips ---------- */
+    .catalog-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .hint {
-      font-size: 12.5px;
+    .catalog-count {
+      font-size: 14px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    button {
-      padding: 13px 26px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(36, 87, 214, 0.22);
-      transition: background 0.16s, transform 0.16s;
+    .sort-wrap select {
+      width: auto;
+      min-width: 190px;
+      padding: 8px 11px;
+      font-size: 13.5px;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    .error-box {
-      display: none;
-      margin-top: 20px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--err-soft);
-      border: 1px solid #f5c2c0;
-      color: var(--err);
-      font-size: 14.5px;
-      font-weight: 500;
-    }
-
-    .resultado-section {
-      display: none;
-      margin-top: 26px;
-    }
-
-    .resultado-header {
+    .chips-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .resultado-header h2 {
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: -0.015em;
+    .chips-bar:empty {
+      display: none;
     }
 
-    .tag-periodo {
-      padding: 5px 11px;
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-dark);
+      font-size: 12.5px;
       font-weight: 700;
-      background: #edf1f9;
-      color: #394b6b;
     }
 
-    .kpi-grid {
+    .chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 14px;
+    }
+
+    /* ---------- Cards de veículos ---------- */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
-    .kpi {
-      padding: 16px 18px;
-      border-radius: 14px;
+    .car-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
     }
 
-    .kpi-previsto {
-      background: var(--pred-soft);
-      border-color: #ffd3b3;
+    .car-card:hover,
+    .car-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--red);
+      box-shadow: var(--shadow-md);
+      outline: none;
     }
 
-    .kpi-real {
-      background: var(--ok-soft);
-      border-color: #b7e6d1;
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .kpi-label {
+    .card-brand {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .card-model {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .var-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 999px;
       font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .var-up {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .var-down {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1px solid var(--red-border);
+    }
+
+    .var-flat {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-price-block {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .card-price-label {
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
 
-    .kpi-previsto .kpi-label {
-      color: #b54708;
+    .card-price {
+      margin-top: 2px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--red);
+      line-height: 1.15;
     }
 
-    .kpi-real .kpi-label {
-      color: var(--ok);
+    .card-price span {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
     }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .card-meta-row strong {
+      color: var(--ink);
+    }
+
+    .card-erro {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .card-erro strong {
+      color: var(--ink-2);
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--red-soft);
+      color: var(--red-dark);
+      font-size: 13px;
+      font-weight: 750;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .car-card:hover .card-cta {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* ---------- Painéis brancos (Prever e Métricas) ---------- */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .alert-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .alert-err {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-dark);
+    }
+
+    .alert-warn {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .alert-info {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+    }
+
+    .kpi-card {
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .kpi-card.kpi-red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .kpi-card.kpi-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-red .kpi-label { color: var(--red-dark); }
+    .kpi-green .kpi-label { color: var(--green); }
 
     .kpi-value {
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 24px;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
+
+    .kpi-red .kpi-value { color: var(--red); }
 
     .kpi-sub {
       margin-top: 4px;
       font-size: 12px;
       color: var(--muted);
-    }
-
-    .chart-card {
-      margin-top: 20px;
-      padding: 20px 22px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .chart-title {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .chart-sub {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: var(--muted);
+      line-height: 1.35;
     }
 
     .chart-wrap {
@@ -299,220 +847,654 @@
       width: 100%;
     }
 
-    details.atributos-box {
-      margin-top: 18px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface-soft);
-      padding: 14px 18px;
+    .chart-wrap-tall {
+      position: relative;
+      height: 360px;
+      width: 100%;
     }
 
-    details.atributos-box summary {
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .attr-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .attr-card label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .attr-card .attr-read {
+      font-size: 15px;
+      font-weight: 800;
       color: var(--ink);
     }
 
-    .atributos-grid {
+    details.avancado {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+    }
+
+    details.avancado summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .avancado-actions {
       margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .attr-item {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid #e7ecf5;
+    /* ---------- Tabelas (Métricas) ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
-    .attr-name {
-      font-size: 11.5px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.row-destaque {
+      background: var(--red-soft);
+      font-weight: 750;
+    }
+
+    tr.row-destaque td:first-child {
+      color: var(--red-dark);
+    }
+
+    .tag-origem {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: var(--ink-2);
+    }
+
+    .tag-ref {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-pycaret {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .veredito-box {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--red);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    .attr-val {
-      margin-top: 2px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    footer {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px 20px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.5;
+      gap: 8px 20px;
     }
 
-    footer strong {
-      color: var(--ink);
-    }
-
-    @media (max-width: 820px) {
-      .grid-selects {
-        grid-template-columns: 1fr;
-      }
-      .kpi-grid {
+    /* ---------- Responsividade ---------- */
+    @media (max-width: 1040px) {
+      .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .atributos-grid {
+      .hero-stats,
+      .grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .container {
-        padding: 24px 20px;
       }
     }
 
-    @media (max-width: 520px) {
-      .kpi-grid,
-      .atributos-grid {
+    @media (max-width: 860px) {
+      .panorama-layout {
         grid-template-columns: 1fr;
+      }
+      .mobile-filter-bar {
+        display: flex;
+      }
+      .sidebar {
+        display: none;
+        position: static;
+      }
+      .sidebar.open {
+        display: block;
+      }
+      .grid-2,
+      .grid-3,
+      .attr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .tab-btn {
+        height: 44px;
+        padding: 8px 10px;
+        font-size: 13.5px;
+      }
+      .main {
+        padding: 14px 12px 32px;
+      }
+      .panorama-hero {
+        padding: 18px 16px;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 14px;
+      }
+      .hero-stat {
+        padding: 10px 11px;
+      }
+      .hero-stat-value {
+        font-size: 17px;
+      }
+      .grid-4,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .sort-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sort-wrap select {
+        min-width: 0;
+        flex: 1;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="header-top">
-      <span class="badge">Mineração de Dados • Grupo 2</span>
-      <span class="badge badge-warn" id="badge-provisorio">Modelo provisório em uso</span>
-    </div>
-
-    <h1>Previsão de Emplacamentos de Veículos</h1>
-    <p class="lead">
-      Selecione uma marca, um modelo e um mês de referência para consultar os atributos históricos
-      e macroeconômicos disponíveis no corte e comparar a previsão do modelo com os emplacamentos reais.
-    </p>
-
-    <form id="formulario" class="card-form">
-      <div class="grid-selects">
-        <div>
-          <label for="marca">Marca</label>
-          <select id="marca" name="marca" required>
-            <option value="">Carregando marcas...</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="modelo">Modelo</label>
-          <select id="modelo" name="modelo" required disabled>
-            <option value="">Selecione uma marca primeiro</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="mes">Mês-alvo</label>
-          <select id="mes" name="mes" required disabled>
-            <option value="">Selecione um modelo primeiro</option>
-          </select>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <span class="brand-icon"><i data-lucide="car-front" width="20" height="20"></i></span>
+        <span class="brand-name">Emplaca<span>motors</span></span>
       </div>
 
-      <div class="acoes">
-        <span class="hint">
-          Os atributos são recuperados automaticamente do painel sem vazamento temporal (corte no mês anterior).
+      <nav class="tabs" role="tablist" aria-label="Seções do Emplacamotors">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="panorama">
+          <i data-lucide="layout-grid" width="16" height="16"></i>
+          Panorama
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="prever">
+          <i data-lucide="sliders-horizontal" width="16" height="16"></i>
+          Prever
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="metricas">
+          <i data-lucide="bar-chart-3" width="16" height="16"></i>
+          Métricas
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="badge-provisorio" id="badge-provisorio">
+          <i data-lucide="flask-conical" width="14" height="14"></i>
+          Modelo provisório
         </span>
-        <button id="botao-prever" type="submit" disabled>Prever emplacamentos</button>
       </div>
-    </form>
+    </div>
+  </header>
 
-    <div class="error-box" id="error-box" role="alert"></div>
+  <main class="main">
+    <!-- ==================== ABA 1: PANORAMA ==================== -->
+    <section id="tab-panorama" class="tab-panel active" role="tabpanel">
+      <div class="panorama-hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">
+              <i data-lucide="trending-up" width="14" height="14"></i>
+              Mercado nacional de veículos leves
+            </div>
+            <h1>Encontre a previsão do seu carro</h1>
+            <p class="hero-sub">
+              Panorama neutro dos emplacamentos previstos no Brasil inteiro, modelo a modelo. Clique em qualquer carro para ver os atributos do corte e simular cenários.
+            </p>
+          </div>
 
-    <section class="resultado-section" id="resultado-section" aria-live="polite">
-      <div class="resultado-header">
-        <h2 id="resultado-titulo">—</h2>
-        <span class="tag-periodo" id="tag-periodo">—</span>
+          <div class="hero-month-wrap">
+            <label for="panorama-mes">Mês do período de teste</label>
+            <select id="panorama-mes">
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-label">Total previsto (selecionados)</div>
+            <div class="hero-stat-value" id="pan-total-previsto">—</div>
+            <div class="hero-stat-note">soma dos modelos selecionados; não cobre 100% do mercado</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">Total real no mês</div>
+            <div class="hero-stat-value" id="pan-total-real">—</div>
+            <div class="hero-stat-note-muted">emplacamentos observados no mês</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">Última venda conhecida</div>
+            <div class="hero-stat-value" id="pan-total-ultima">—</div>
+            <div class="hero-stat-note-muted">soma do último volume no corte</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-label">Modelos exibidos</div>
+            <div class="hero-stat-value" id="pan-n-modelos">—</div>
+            <div class="hero-stat-note-muted">elegíveis no corte</div>
+          </div>
+        </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi kpi-previsto">
-          <div class="kpi-label">Previsto pelo modelo</div>
-          <div class="kpi-value" id="kpi-previsto">—</div>
-          <div class="kpi-sub">unidades no mês</div>
-        </div>
-
-        <div class="kpi kpi-real">
-          <div class="kpi-label">Emplacamentos reais</div>
-          <div class="kpi-value" id="kpi-real">—</div>
-          <div class="kpi-sub" id="kpi-real-sub">valor observado</div>
-        </div>
-
-        <div class="kpi">
-          <div class="kpi-label">Erro absoluto</div>
-          <div class="kpi-value" id="kpi-erro-abs">—</div>
-          <div class="kpi-sub">|previsto − real|</div>
-        </div>
-
-        <div class="kpi">
-          <div class="kpi-label">Erro percentual</div>
-          <div class="kpi-value" id="kpi-erro-pct">—</div>
-          <div class="kpi-sub">em relação ao real</div>
-        </div>
+      <div class="mobile-filter-bar">
+        <button type="button" class="btn-mobile-filtros" id="btn-mobile-filtros">
+          <i data-lucide="sliders-horizontal" width="16" height="16"></i>
+          Filtros <span id="mobile-filtros-badge"></span>
+        </button>
+        <span class="catalog-count" id="mobile-count"></span>
       </div>
 
-      <div class="chart-card">
-        <h3 class="chart-title">Histórico de emplacamentos e ponto previsto</h3>
-        <p class="chart-sub" id="chart-sub">
-          Série mensal de emplacamentos reais até o mês selecionado comparada à estimativa do modelo.
-        </p>
-        <div class="chart-wrap">
-          <canvas id="grafico-historico"></canvas>
+      <div class="panorama-layout">
+        <aside class="sidebar" id="panorama-sidebar" aria-label="Filtros do Panorama">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">
+              <i data-lucide="filter" width="15" height="15"></i>
+              Filtros
+            </h2>
+            <button type="button" class="btn-link-clear" id="btn-limpar-filtros">Limpar</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filtro-busca">Buscar por nome ou marca</label>
+            <div class="input-icon-wrap">
+              <i data-lucide="search" width="15" height="15"></i>
+              <input id="filtro-busca" type="search" placeholder="Ex.: Polo, Strada, BYD..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Movimento previsto</span>
+            <div class="segmented" role="group" aria-label="Filtrar por altas ou quedas">
+              <button type="button" class="seg-btn active" data-tendencia="todos">Todos</button>
+              <button type="button" class="seg-btn" data-tendencia="altas">Altas ↑</button>
+              <button type="button" class="seg-btn" data-tendencia="quedas">Quedas ↓</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filtro-marca">Marca</label>
+            <select id="filtro-marca">
+              <option value="">Todas as marcas</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filtro-porte">Faixa de porte</label>
+            <select id="filtro-porte">
+              <option value="">Todos os portes</option>
+            </select>
+          </div>
+        </aside>
+
+        <div>
+          <div class="catalog-toolbar">
+            <div class="catalog-count" id="catalog-count">Carregando modelos...</div>
+            <div class="sort-wrap">
+              <label for="filtro-ordem">Ordenar:</label>
+              <select id="filtro-ordem">
+                <option value="previsto_desc">Maior previsão</option>
+                <option value="previsto_asc">Menor previsão</option>
+                <option value="alta_desc">Maiores altas (%)</option>
+                <option value="queda_asc">Maiores quedas (%)</option>
+                <option value="nome_asc">Nome (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chips-bar" id="chips-bar"></div>
+          <div class="cards-grid" id="cards-grid"></div>
         </div>
       </div>
-
-      <details class="atributos-box">
-        <summary>Ver atributos usados pelo modelo nesta previsão</summary>
-        <div class="atributos-grid" id="atributos-grid"></div>
-      </details>
     </section>
 
-    <footer>
-      <div id="rodape-modelo">Carregando informações do modelo...</div>
-      <div id="rodape-metricas"></div>
-    </footer>
+    <!-- ==================== ABA 2: PREVER ==================== -->
+    <section id="tab-prever" class="tab-panel" role="tabpanel">
+      <div class="panel">
+        <h2 class="panel-title">Consultar ou simular uma previsão</h2>
+        <p class="panel-sub">
+          Escolha marca, modelo e mês-alvo para recuperar os atributos reais do corte ou ajustar valores no bloco avançado.
+        </p>
+
+        <form id="form-prever">
+          <div class="grid-3">
+            <div>
+              <label class="filter-label" for="prev-marca">Marca</label>
+              <select id="prev-marca" required>
+                <option value="">Carregando marcas...</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label" for="prev-modelo">Modelo</label>
+              <select id="prev-modelo" required disabled>
+                <option value="">Selecione uma marca primeiro</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label" for="prev-mes">Mês-alvo</label>
+              <select id="prev-mes" required disabled>
+                <option value="">Selecione um modelo primeiro</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+            <span style="font-size: 12.5px; color: var(--muted);">
+              Atributos calculados sem vazamento temporal até o fechamento do mês anterior ao alvo.
+            </span>
+            <button type="submit" class="btn-primary" id="btn-prever" disabled>
+              <i data-lucide="sparkles" width="16" height="16"></i>
+              Ver previsão
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="alert-box alert-err" id="prev-erro" role="alert"></div>
+      <div class="alert-box alert-warn" id="prev-aviso-elegivel" role="status"></div>
+      <div class="alert-box alert-info" id="prev-aviso-override" role="status"></div>
+
+      <div id="prev-resultado" style="display: none;">
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px;">
+            <h2 class="panel-title" id="prev-titulo" style="margin: 0;">—</h2>
+            <span class="tag-origem" id="prev-tag-periodo">—</span>
+          </div>
+
+          <div class="grid-4">
+            <div class="kpi-card kpi-red">
+              <div class="kpi-label">Previsão do modelo</div>
+              <div class="kpi-value" id="prev-kpi-previsto">—</div>
+              <div class="kpi-sub">unidades estimadas no mês</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Referência "Último valor"</div>
+              <div class="kpi-value" id="prev-kpi-ref">—</div>
+              <div class="kpi-sub" id="prev-kpi-ref-sub">último volume disponível</div>
+            </div>
+
+            <div class="kpi-card kpi-green">
+              <div class="kpi-label">Emplacamentos reais</div>
+              <div class="kpi-value" id="prev-kpi-real">—</div>
+              <div class="kpi-sub" id="prev-kpi-real-sub">valor observado</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Erro típico</div>
+              <div class="kpi-value" id="prev-kpi-erro-tipico">—</div>
+              <div class="kpi-sub" id="prev-kpi-erro-origem">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 22px;">
+            <h3 style="margin: 0 0 4px; font-size: 15.5px; font-weight: 800;">Histórico de emplacamentos e ponto previsto</h3>
+            <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
+              Série real até o mês-alvo comparada à estimativa do modelo.
+            </p>
+            <div class="chart-wrap">
+              <canvas id="grafico-historico"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: 16.5px;">Atributos principais do corte</h3>
+          <p class="panel-sub" style="margin-bottom: 14px;">
+            Principais variáveis usadas pelo modelo para esta previsão.
+          </p>
+          <div class="attr-grid" id="prev-atributos-principais"></div>
+
+          <details class="avancado" id="bloco-avancado">
+            <summary>Avançado — editar atributos e recalcular previsão</summary>
+            <p style="margin: 10px 0 14px; font-size: 13px; color: var(--muted);">
+              Altere qualquer atributo numérico abaixo para simular como a previsão responde. O valor real e o histórico continuam sendo os do mês selecionado.
+            </p>
+            <div class="attr-grid" id="prev-atributos-editaveis"></div>
+            <div class="avancado-actions">
+              <button type="button" class="btn-primary" id="btn-recalcular-override">
+                <i data-lucide="refresh-cw" width="15" height="15"></i>
+                Recalcular com atributos editados
+              </button>
+              <button type="button" class="btn-secondary" id="btn-restaurar-atributos">
+                Restaurar valores do corte
+              </button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: MÉTRICAS ==================== -->
+    <section id="tab-metricas" class="tab-panel" role="tabpanel">
+      <div class="panel">
+        <h2 class="panel-title">Avaliação no período de teste</h2>
+        <p class="panel-sub" id="met-subtitulo">Carregando métricas de avaliação...</p>
+
+        <div class="grid-4" id="met-kpis-topo"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <h3 class="panel-title" style="font-size: 17px; margin: 0;">Comparação de modelos no teste</h3>
+            <p class="panel-sub" style="margin: 2px 0 0;" id="met-nota-tabela"></p>
+          </div>
+          <div class="segmented" style="width: auto; min-width: 220px;" role="group" aria-label="Filtro da tabela de modelos">
+            <button type="button" class="seg-btn active" data-filtro-met="principais">Principais</button>
+            <button type="button" class="seg-btn" data-filtro-met="todos">Todos</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Cenário</th>
+                <th>Origem</th>
+                <th class="num">MAE (un.)</th>
+                <th class="num">RMSE (un.)</th>
+                <th class="num">WMAPE</th>
+                <th class="num">MAPE</th>
+                <th class="num">R²</th>
+                <th class="num">WMAPE val.</th>
+              </tr>
+            </thead>
+            <tbody id="met-tabela-modelos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: 17px;">Com × sem indicadores socioeconômicos</h3>
+          <p class="panel-sub">Cenário A (sem juros, renda e desocupação) contra Cenário B (com os 3 indicadores).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Família</th>
+                  <th class="num">WMAPE A</th>
+                  <th class="num">WMAPE B</th>
+                  <th class="num">Ganho (p.p.)</th>
+                  <th>Bootstrap (IC 95%)</th>
+                </tr>
+              </thead>
+              <tbody id="met-tabela-ab"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: 17px;">Erro por faixa de porte</h3>
+          <p class="panel-sub" id="met-nota-faixas"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faixa de porte</th>
+                  <th class="num">Modelos</th>
+                  <th class="num">Obs.</th>
+                  <th class="num">MAE (un.)</th>
+                  <th class="num">WMAPE</th>
+                </tr>
+              </thead>
+              <tbody id="met-tabela-faixas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" style="font-size: 17px;">Previsto × Real no teste</h3>
+        <p class="panel-sub" id="met-nota-scatter"></p>
+        <div class="chart-wrap-tall">
+          <canvas id="grafico-scatter"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: 17px;">Menores erros no teste (WMAPE)</h3>
+          <p class="panel-sub" id="met-rank-sub-1"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modelo</th>
+                  <th class="num">Meses</th>
+                  <th class="num">Média real</th>
+                  <th class="num">MAE</th>
+                  <th class="num">WMAPE</th>
+                </tr>
+              </thead>
+              <tbody id="met-rank-menores"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: 17px;">Maiores erros no teste (WMAPE)</h3>
+          <p class="panel-sub" id="met-rank-sub-2"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modelo</th>
+                  <th class="num">Meses</th>
+                  <th class="num">Média real</th>
+                  <th class="num">MAE</th>
+                  <th class="num">WMAPE</th>
+                </tr>
+              </thead>
+              <tbody id="met-rank-maiores"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" style="font-size: 17px;">Veredito do grupo</h3>
+        <div class="veredito-box" id="met-veredito">Carregando...</div>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="footer-inner">
+      <div>Demo acadêmica — Mineração de Dados 2026/2 — sem vínculo com portais de veículos</div>
+      <div id="rodape-sobre">Carregando metadados do modelo...</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script>
-    const marcaSelect = document.getElementById("marca");
-    const modeloSelect = document.getElementById("modelo");
-    const mesSelect = document.getElementById("mes");
-    const botaoPrever = document.getElementById("botao-prever");
-    const formulario = document.getElementById("formulario");
-    const errorBox = document.getElementById("error-box");
-    const resultadoSection = document.getElementById("resultado-section");
-    const resultadoTitulo = document.getElementById("resultado-titulo");
-    const tagPeriodo = document.getElementById("tag-periodo");
-    const kpiPrevisto = document.getElementById("kpi-previsto");
-    const kpiReal = document.getElementById("kpi-real");
-    const kpiRealSub = document.getElementById("kpi-real-sub");
-    const kpiErroAbs = document.getElementById("kpi-erro-abs");
-    const kpiErroPct = document.getElementById("kpi-erro-pct");
-    const atributosGrid = document.getElementById("atributos-grid");
-    const rodapeModelo = document.getElementById("rodape-modelo");
-    const rodapeMetricas = document.getElementById("rodape-metricas");
-    const badgeProvisorio = document.getElementById("badge-provisorio");
-
-    let grafico = null;
-
-    const NOMES_MESES = [
-      "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
-      "Jul", "Ago", "Set", "Out", "Nov", "Dez"
-    ];
+    const NOMES_MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
     const ROTULOS_ATRIBUTOS = {
       marca: "Marca",
       modelo_base: "Modelo base",
-      mes_do_ano: "Mês do ano",
+      mes_do_ano: "Mês do ano (1–12)",
       unidades_ultimo_disponivel: "Último volume disponível",
       defasagem_ultimo_disponivel: "Defasagem último volume (meses)",
       unidades_t2: "Emplacamentos em t−2",
@@ -531,15 +1513,25 @@
       desocupacao: "Taxa de desocupação (%)"
     };
 
+    const ATRIBUTOS_PRINCIPAIS = [
+      "unidades_t2",
+      "unidades_media_3m",
+      "unidades_ultimo_disponivel",
+      "mercado_total_ultimo_disponivel",
+      "participacao_recente",
+      "juros"
+    ];
+
     const fmtInt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
     const fmtDec1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const fmtDec2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtDec3 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
     function formatarMes(mesStr) {
+      if (!mesStr || !mesStr.includes("-")) return mesStr || "—";
       const [ano, mes] = mesStr.split("-");
       const idx = Number(mes) - 1;
-      if (!ano || idx < 0 || idx > 11) return mesStr;
-      return `${NOMES_MESES[idx]}/${ano}`;
+      return idx >= 0 && idx <= 11 ? `${NOMES_MESES[idx]}/${ano}` : mesStr;
     }
 
     function classificarPeriodo(mesStr) {
@@ -549,174 +1541,606 @@
       return "Período histórico";
     }
 
-    function mostrarErro(mensagem) {
-      errorBox.textContent = mensagem;
-      errorBox.style.display = "block";
-    }
-
-    function limparErro() {
-      errorBox.style.display = "none";
-      errorBox.textContent = "";
-    }
-
-    function popularSelect(selectEl, itens, placeholder, formatador = (v) => v) {
-      selectEl.replaceChildren();
-      const optPadrao = document.createElement("option");
-      optPadrao.value = "";
-      optPadrao.textContent = placeholder;
-      selectEl.appendChild(optPadrao);
-
-      for (const item of itens) {
-        const opt = document.createElement("option");
-        opt.value = item;
-        opt.textContent = formatador(item);
-        selectEl.appendChild(opt);
-      }
-      selectEl.disabled = false;
-    }
-
     function formatarAtributo(chave, valor) {
       if (valor === null || valor === undefined) return "Indisponível";
       if (typeof valor === "string") return valor;
       if (chave === "participacao_recente") return `${fmtDec2.format(valor * 100)}%`;
-      if (chave === "juros" || chave === "renda" || chave === "desocupacao") {
-        return `${fmtDec2.format(valor)}%`;
-      }
+      if (chave === "juros" || chave === "renda" || chave === "desocupacao") return `${fmtDec2.format(valor)}%`;
       if (chave === "mes_do_ano" || chave === "n_meses_hist_6m" || chave === "defasagem_ultimo_disponivel") {
         return fmtInt.format(valor);
       }
       return fmtInt.format(Math.round(valor));
     }
 
+    // ---------- Estado global ----------
+    const estado = {
+      aba: "panorama",
+      catalogo: null,
+      filtros: { busca: "", marca: "", porte: "", tendencia: "todos", ordem: "previsto_desc" },
+      metricas: null,
+      filtroMet: "principais",
+      ultimaPrevisao: null,
+      graficoHist: null,
+      graficoScatter: null,
+      marcasCarregadas: false
+    };
+
+    // ---------- Navegação por abas ----------
+    function ativarAba(nome) {
+      estado.aba = nome;
+      window.scrollTo(0, 0);
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const ativo = btn.dataset.tab === nome;
+        btn.classList.toggle("active", ativo);
+        btn.setAttribute("aria-selected", ativo ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `tab-${nome}`);
+      });
+
+      if (nome === "metricas" && !estado.metricas) {
+        carregarMetricas();
+      } else if (nome === "metricas" && estado.metricas && !estado.graficoScatter) {
+        renderizarScatter(estado.metricas);
+      }
+      if (nome === "prever" && !estado.marcasCarregadas) {
+        carregarMarcasPrever();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => ativarAba(btn.dataset.tab));
+    });
+
+    const brandHome = document.getElementById("brand-home");
+    brandHome.addEventListener("click", () => ativarAba("panorama"));
+    brandHome.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") ativarAba("panorama");
+    });
+
+    // ---------- Metadados (/sobre) ----------
     async function carregarSobre() {
       try {
         const resp = await fetch("/sobre");
-        if (!resp.ok) throw new Error("Falha ao consultar /sobre.");
+        if (!resp.ok) throw new Error();
         const meta = await resp.json();
-
-        const nomeModelo = meta.modelo || meta.nome || "Modelo carregado";
+        const nome = meta.modelo || meta.nome || "Modelo carregado";
         const cenario = meta.cenario ? ` • Cenário ${meta.cenario}` : "";
         const periodo = meta.periodo_treino ? ` • Treino: ${meta.periodo_treino}` : "";
-        rodapeModelo.innerHTML = `<strong>Modelo:</strong> ${nomeModelo}${cenario}${periodo}`;
-
-        const mTeste = meta.metricas && meta.metricas.teste;
-        const mVal = meta.metricas && meta.metricas.validacao;
-        const partes = [];
-        if (mTeste && mTeste.wmape !== undefined) {
-          partes.push(`<strong>WMAPE teste:</strong> ${fmtDec2.format(mTeste.wmape)}%`);
-        }
-        if (mTeste && mTeste.r2 !== undefined) {
-          partes.push(`<strong>R² teste:</strong> ${fmtDec2.format(mTeste.r2)}`);
-        }
-        if (mVal && mVal.wmape !== undefined) {
-          partes.push(`<strong>WMAPE validação:</strong> ${fmtDec2.format(mVal.wmape)}%`);
-        }
-        rodapeMetricas.innerHTML = partes.join(" • ");
+        const wmape = meta.metricas?.teste?.wmape;
+        const wmTxt = wmape !== undefined ? ` • WMAPE teste: ${fmtDec2.format(wmape)}%` : "";
+        document.getElementById("rodape-sobre").textContent = `${nome}${cenario}${periodo}${wmTxt}`;
 
         if (meta.provisorio) {
-          badgeProvisorio.style.display = "inline-flex";
+          document.getElementById("badge-provisorio").style.display = "inline-flex";
         }
-      } catch (erro) {
-        rodapeModelo.textContent = "Não foi possível carregar os metadados do modelo.";
+      } catch {
+        document.getElementById("rodape-sobre").textContent = "Metadados indisponíveis";
       }
     }
 
-    async function carregarMarcas() {
+    // ---------- ABA 1: PANORAMA ----------
+    const panMesSelect = document.getElementById("panorama-mes");
+    const filtroBusca = document.getElementById("filtro-busca");
+    const filtroMarca = document.getElementById("filtro-marca");
+    const filtroPorte = document.getElementById("filtro-porte");
+    const filtroOrdem = document.getElementById("filtro-ordem");
+    const chipsBar = document.getElementById("chips-bar");
+    const cardsGrid = document.getElementById("cards-grid");
+    const sidebar = document.getElementById("panorama-sidebar");
+
+    document.getElementById("btn-mobile-filtros").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    async function carregarCatalogo(mes = "") {
+      cardsGrid.innerHTML = '<div class="empty-state">Carregando previsões do panorama...</div>';
+      try {
+        const url = mes ? `/catalogo?mes=${encodeURIComponent(mes)}` : "/catalogo";
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("Falha ao carregar catálogo.");
+        const dados = await resp.json();
+        estado.catalogo = dados;
+
+        // Popula seletor de meses uma vez (ou sincroniza valor)
+        if (panMesSelect.options.length <= 1) {
+          panMesSelect.replaceChildren();
+          for (const m of dados.meses_disponiveis) {
+            const opt = document.createElement("option");
+            opt.value = m;
+            opt.textContent = `${formatarMes(m)} (${m})`;
+            panMesSelect.appendChild(opt);
+          }
+        }
+        panMesSelect.value = dados.mes;
+
+        // Popula marcas e portes do mês
+        const marcaAtual = estado.filtros.marca;
+        filtroMarca.replaceChildren();
+        const optM0 = document.createElement("option");
+        optM0.value = "";
+        optM0.textContent = `Todas as marcas (${dados.marcas.length})`;
+        filtroMarca.appendChild(optM0);
+        for (const marca of dados.marcas) {
+          const opt = document.createElement("option");
+          opt.value = marca;
+          opt.textContent = marca;
+          filtroMarca.appendChild(opt);
+        }
+        filtroMarca.value = dados.marcas.includes(marcaAtual) ? marcaAtual : "";
+        estado.filtros.marca = filtroMarca.value;
+
+        const porteAtual = estado.filtros.porte;
+        filtroPorte.replaceChildren();
+        const optP0 = document.createElement("option");
+        optP0.value = "";
+        optP0.textContent = "Todos os portes";
+        filtroPorte.appendChild(optP0);
+        for (const faixa of dados.faixas_porte || []) {
+          const opt = document.createElement("option");
+          opt.value = faixa;
+          opt.textContent = faixa;
+          filtroPorte.appendChild(opt);
+        }
+        filtroPorte.value = (dados.faixas_porte || []).includes(porteAtual) ? porteAtual : "";
+        estado.filtros.porte = filtroPorte.value;
+
+        renderizarPanorama();
+      } catch (err) {
+        cardsGrid.innerHTML = `<div class="empty-state">${err.message}</div>`;
+      }
+    }
+
+    function filtrarEOrdenarItens() {
+      if (!estado.catalogo) return [];
+      const f = estado.filtros;
+      const termo = f.busca.trim().toLowerCase();
+
+      let lista = estado.catalogo.itens.filter((it) => {
+        if (f.marca && it.marca !== f.marca) return false;
+        if (f.porte && it.faixa_porte !== f.porte) return false;
+        if (f.tendencia === "altas" && !(it.variacao_pct !== null && it.variacao_pct > 0)) return false;
+        if (f.tendencia === "quedas" && !(it.variacao_pct !== null && it.variacao_pct < 0)) return false;
+        if (termo) {
+          const texto = `${it.marca} ${it.modelo_base}`.toLowerCase();
+          if (!texto.includes(termo)) return false;
+        }
+        return true;
+      });
+
+      lista = [...lista];
+      switch (f.ordem) {
+        case "previsto_asc":
+          lista.sort((a, b) => a.previsto - b.previsto);
+          break;
+        case "alta_desc":
+          lista.sort((a, b) => (b.variacao_pct ?? -9999) - (a.variacao_pct ?? -9999));
+          break;
+        case "queda_asc":
+          lista.sort((a, b) => (a.variacao_pct ?? 9999) - (b.variacao_pct ?? 9999));
+          break;
+        case "nome_asc":
+          lista.sort((a, b) => `${a.marca} ${a.modelo_base}`.localeCompare(`${b.marca} ${b.modelo_base}`, "pt-BR"));
+          break;
+        default:
+          lista.sort((a, b) => b.previsto - a.previsto);
+      }
+      return lista;
+    }
+
+    function renderizarChips() {
+      const f = estado.filtros;
+      const chips = [];
+      if (f.busca.trim()) chips.push({ chave: "busca", texto: `Busca: "${f.busca.trim()}"` });
+      if (f.tendencia === "altas") chips.push({ chave: "tendencia", texto: "Maiores altas ↑" });
+      if (f.tendencia === "quedas") chips.push({ chave: "tendencia", texto: "Maiores quedas ↓" });
+      if (f.marca) chips.push({ chave: "marca", texto: `Marca: ${f.marca}` });
+      if (f.porte) chips.push({ chave: "porte", texto: `Porte: ${f.porte}` });
+
+      chipsBar.replaceChildren();
+      for (const c of chips) {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = c.texto;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `Remover filtro ${c.texto}`);
+        btn.textContent = "×";
+        btn.addEventListener("click", () => {
+          if (c.chave === "busca") { f.busca = ""; filtroBusca.value = ""; }
+          if (c.chave === "marca") { f.marca = ""; filtroMarca.value = ""; }
+          if (c.chave === "porte") { f.porte = ""; filtroPorte.value = ""; }
+          if (c.chave === "tendencia") {
+            f.tendencia = "todos";
+            atualizarBotoesTendencia();
+          }
+          renderizarPanorama();
+        });
+        span.appendChild(btn);
+        chipsBar.appendChild(span);
+      }
+
+      const badge = document.getElementById("mobile-filtros-badge");
+      badge.textContent = chips.length ? `(${chips.length})` : "";
+    }
+
+    function atualizarBotoesTendencia() {
+      document.querySelectorAll("[data-tendencia]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tendencia === estado.filtros.tendencia);
+      });
+    }
+
+    function renderizarPanorama() {
+      const itens = filtrarEOrdenarItens();
+      const totalCatalogo = estado.catalogo ? estado.catalogo.n_modelos : 0;
+
+      const somaPrev = itens.reduce((acc, it) => acc + it.previsto, 0);
+      const somaReal = itens.reduce((acc, it) => acc + (it.real || 0), 0);
+      const temReal = itens.some((it) => it.real !== null);
+      const somaUlt = itens.reduce((acc, it) => acc + (it.ultima_venda || 0), 0);
+
+      document.getElementById("pan-total-previsto").textContent = `${fmtInt.format(Math.round(somaPrev))} un.`;
+      document.getElementById("pan-total-real").textContent = temReal ? `${fmtInt.format(Math.round(somaReal))} un.` : "—";
+      document.getElementById("pan-total-ultima").textContent = `${fmtInt.format(Math.round(somaUlt))} un.`;
+      document.getElementById("pan-n-modelos").textContent = fmtInt.format(itens.length);
+
+      const textoCount = `Exibindo ${itens.length} de ${totalCatalogo} modelos em ${formatarMes(estado.catalogo.mes)}`;
+      document.getElementById("catalog-count").textContent = textoCount;
+      document.getElementById("mobile-count").textContent = `${itens.length} modelos`;
+
+      renderizarChips();
+
+      cardsGrid.replaceChildren();
+      if (!itens.length) {
+        cardsGrid.innerHTML = '<div class="empty-state">Nenhum modelo encontrado com os filtros atuais.</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const it of itens) {
+        const card = document.createElement("article");
+        card.className = "car-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `Ver previsão de ${it.marca} ${it.modelo_base}`);
+
+        let varClass = "var-flat";
+        let varTexto = "—";
+        if (it.variacao_pct !== null && it.variacao_pct !== undefined) {
+          if (it.variacao_pct > 0) {
+            varClass = "var-up";
+            varTexto = `↑ +${fmtDec1.format(it.variacao_pct)}%`;
+          } else if (it.variacao_pct < 0) {
+            varClass = "var-down";
+            varTexto = `↓ ${fmtDec1.format(it.variacao_pct)}%`;
+          } else {
+            varTexto = "0,0%";
+          }
+        }
+
+        const realTxt = it.real !== null ? `${fmtInt.format(Math.round(it.real))} un.` : "Indisponível";
+        const ultTxt = it.ultima_venda !== null ? `${fmtInt.format(Math.round(it.ultima_venda))} un.` : "—";
+        const erroVal = it.erro_tipico && it.erro_tipico.valor !== null
+          ? `± ${fmtInt.format(Math.round(it.erro_tipico.valor))} un.`
+          : "Indisponível";
+        const erroOrig = it.erro_tipico ? it.erro_tipico.origem : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="card-brand">${it.marca}</div>
+                <h3 class="card-model">${it.modelo_base}</h3>
+              </div>
+              <span class="var-pill ${varClass}" title="Variação da previsão frente à última venda conhecida">${varTexto}</span>
+            </div>
+
+            <div class="card-price-block" style="margin-top: 12px;">
+              <div class="card-price-label">Previsão para ${formatarMes(it.mes)}</div>
+              <div class="card-price">${fmtInt.format(Math.round(it.previsto))} <span>un./mês</span></div>
+            </div>
+
+            <div class="card-meta-row" style="margin-top: 10px;">
+              <span>Real: <strong>${realTxt}</strong></span>
+              <span>Última: <strong>${ultTxt}</strong></span>
+            </div>
+
+            <div class="card-erro" style="margin-top: 8px;">
+              <strong>Erro típico: ${erroVal}</strong><br />
+              <span>${erroOrig}</span>
+            </div>
+          </div>
+
+          <div class="card-cta">Ver previsão →</div>
+        `;
+
+        const abrirNoPrever = () => abrirPreverPreenchido(it.marca, it.modelo_base, it.mes);
+        card.addEventListener("click", abrirNoPrever);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            abrirNoPrever();
+          }
+        });
+
+        frag.appendChild(card);
+      }
+      cardsGrid.appendChild(frag);
+    }
+
+    panMesSelect.addEventListener("change", () => carregarCatalogo(panMesSelect.value));
+    filtroBusca.addEventListener("input", () => {
+      estado.filtros.busca = filtroBusca.value;
+      renderizarPanorama();
+    });
+    filtroMarca.addEventListener("change", () => {
+      estado.filtros.marca = filtroMarca.value;
+      renderizarPanorama();
+    });
+    filtroPorte.addEventListener("change", () => {
+      estado.filtros.porte = filtroPorte.value;
+      renderizarPanorama();
+    });
+    filtroOrdem.addEventListener("change", () => {
+      estado.filtros.ordem = filtroOrdem.value;
+      renderizarPanorama();
+    });
+
+    document.querySelectorAll("[data-tendencia]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.filtros.tendencia = btn.dataset.tendencia;
+        if (btn.dataset.tendencia === "altas") {
+          estado.filtros.ordem = "alta_desc";
+          filtroOrdem.value = "alta_desc";
+        } else if (btn.dataset.tendencia === "quedas") {
+          estado.filtros.ordem = "queda_asc";
+          filtroOrdem.value = "queda_asc";
+        } else {
+          estado.filtros.ordem = "previsto_desc";
+          filtroOrdem.value = "previsto_desc";
+        }
+        atualizarBotoesTendencia();
+        renderizarPanorama();
+      });
+    });
+
+    document.getElementById("btn-limpar-filtros").addEventListener("click", () => {
+      estado.filtros = { busca: "", marca: "", porte: "", tendencia: "todos", ordem: "previsto_desc" };
+      filtroBusca.value = "";
+      filtroMarca.value = "";
+      filtroPorte.value = "";
+      filtroOrdem.value = "previsto_desc";
+      atualizarBotoesTendencia();
+      renderizarPanorama();
+    });
+
+    // ---------- ABA 2: PREVER ----------
+    const prevMarca = document.getElementById("prev-marca");
+    const prevModelo = document.getElementById("prev-modelo");
+    const prevMes = document.getElementById("prev-mes");
+    const btnPrever = document.getElementById("btn-prever");
+    const prevErro = document.getElementById("prev-erro");
+    const prevAvisoEleg = document.getElementById("prev-aviso-elegivel");
+    const prevAvisoOver = document.getElementById("prev-aviso-override");
+    const prevResultado = document.getElementById("prev-resultado");
+
+    function popularSelect(el, itens, placeholder, fmt = (v) => v) {
+      el.replaceChildren();
+      const opt0 = document.createElement("option");
+      opt0.value = "";
+      opt0.textContent = placeholder;
+      el.appendChild(opt0);
+      for (const item of itens) {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = fmt(item);
+        el.appendChild(opt);
+      }
+      el.disabled = false;
+    }
+
+    async function carregarMarcasPrever() {
       try {
         const resp = await fetch("/marcas");
-        if (!resp.ok) throw new Error("Erro ao carregar marcas.");
+        if (!resp.ok) throw new Error("Falha ao carregar marcas.");
         const marcas = await resp.json();
-        popularSelect(marcaSelect, marcas, "Selecione a marca");
-      } catch (erro) {
-        mostrarErro("Não foi possível carregar a lista de marcas. Atualize a página.");
+        popularSelect(prevMarca, marcas, "Selecione a marca");
+        estado.marcasCarregadas = true;
+      } catch (e) {
+        prevErro.textContent = e.message;
+        prevErro.style.display = "block";
       }
     }
 
-    marcaSelect.addEventListener("change", async () => {
-      limparErro();
-      const marca = marcaSelect.value;
-
-      modeloSelect.replaceChildren();
-      mesSelect.replaceChildren();
-      modeloSelect.disabled = true;
-      mesSelect.disabled = true;
-      botaoPrever.disabled = true;
-
+    async function carregarModelosPrever(marca) {
+      prevModelo.disabled = true;
+      prevMes.disabled = true;
+      btnPrever.disabled = true;
       if (!marca) {
-        popularSelect(modeloSelect, [], "Selecione uma marca primeiro");
-        modeloSelect.disabled = true;
-        popularSelect(mesSelect, [], "Selecione um modelo primeiro");
-        mesSelect.disabled = true;
+        popularSelect(prevModelo, [], "Selecione uma marca primeiro");
+        prevModelo.disabled = true;
+        popularSelect(prevMes, [], "Selecione um modelo primeiro");
+        prevMes.disabled = true;
         return;
       }
+      const resp = await fetch(`/modelos?marca=${encodeURIComponent(marca)}`);
+      if (!resp.ok) throw new Error("Falha ao carregar modelos.");
+      const modelos = await resp.json();
+      popularSelect(prevModelo, modelos, "Selecione o modelo");
+    }
 
-      popularSelect(modeloSelect, [], "Carregando modelos...");
-      modeloSelect.disabled = true;
-      popularSelect(mesSelect, [], "Selecione um modelo primeiro");
-      mesSelect.disabled = true;
-
-      try {
-        const resp = await fetch(`/modelos?marca=${encodeURIComponent(marca)}`);
-        if (!resp.ok) throw new Error("Não foi possível carregar os modelos desta marca.");
-        const modelos = await resp.json();
-        popularSelect(modeloSelect, modelos, "Selecione o modelo");
-      } catch (erro) {
-        mostrarErro(erro.message);
-      }
-    });
-
-    modeloSelect.addEventListener("change", async () => {
-      limparErro();
-      const marca = marcaSelect.value;
-      const modelo = modeloSelect.value;
-
-      mesSelect.disabled = true;
-      botaoPrever.disabled = true;
-
+    async function carregarMesesPrever(marca, modelo) {
+      prevMes.disabled = true;
+      btnPrever.disabled = true;
       if (!marca || !modelo) {
-        popularSelect(mesSelect, [], "Selecione um modelo primeiro");
-        mesSelect.disabled = true;
+        popularSelect(prevMes, [], "Selecione um modelo primeiro");
+        prevMes.disabled = true;
         return;
       }
+      const resp = await fetch(`/meses?marca=${encodeURIComponent(marca)}&modelo=${encodeURIComponent(modelo)}`);
+      if (!resp.ok) throw new Error("Falha ao carregar meses.");
+      const meses = await resp.json();
+      popularSelect(prevMes, [...meses].reverse(), "Selecione o mês", (m) => `${formatarMes(m)} (${m})`);
+    }
 
-      popularSelect(mesSelect, [], "Carregando meses...");
-      mesSelect.disabled = true;
+    prevMarca.addEventListener("change", () => carregarModelosPrever(prevMarca.value).catch((e) => {
+      prevErro.textContent = e.message;
+      prevErro.style.display = "block";
+    }));
 
+    prevModelo.addEventListener("change", () => carregarMesesPrever(prevMarca.value, prevModelo.value).catch((e) => {
+      prevErro.textContent = e.message;
+      prevErro.style.display = "block";
+    }));
+
+    prevMes.addEventListener("change", () => {
+      btnPrever.disabled = !(prevMarca.value && prevModelo.value && prevMes.value);
+    });
+
+    async function abrirPreverPreenchido(marca, modelo, mes) {
+      ativarAba("prever");
+      if (!estado.marcasCarregadas) {
+        await carregarMarcasPrever();
+      }
+      prevMarca.value = marca;
+      await carregarModelosPrever(marca);
+      prevModelo.value = modelo;
+      await carregarMesesPrever(marca, modelo);
+      prevMes.value = mes;
+      btnPrever.disabled = false;
+      await executarPrevisao(null);
+    }
+
+    async function executarPrevisao(atributosOverride = null) {
+      prevErro.style.display = "none";
+      prevAvisoEleg.style.display = "none";
+      prevAvisoOver.style.display = "none";
+
+      const payload = {
+        marca: prevMarca.value,
+        modelo_base: prevModelo.value,
+        mes: prevMes.value
+      };
+      if (atributosOverride) {
+        payload.atributos_override = atributosOverride;
+      }
+
+      btnPrever.disabled = true;
       try {
-        const url = `/meses?marca=${encodeURIComponent(marca)}&modelo=${encodeURIComponent(modelo)}`;
-        const resp = await fetch(url);
-        if (!resp.ok) throw new Error("Não foi possível carregar os meses disponíveis.");
-        const meses = await resp.json();
-        // Exibe os meses mais recentes primeiro (período de teste no topo)
-        const ordenados = [...meses].reverse();
-        popularSelect(mesSelect, ordenados, "Selecione o mês", (m) => `${formatarMes(m)} (${m})`);
-      } catch (erro) {
-        mostrarErro(erro.message);
+        const resp = await fetch("/prever", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const dados = await resp.json();
+        if (!resp.ok) throw new Error(dados.detail || "Não foi possível calcular a previsão.");
+        estado.ultimaPrevisao = dados;
+        renderizarResultadoPrever(dados);
+      } catch (e) {
+        prevErro.textContent = e.message;
+        prevErro.style.display = "block";
+      } finally {
+        btnPrever.disabled = false;
       }
-    });
+    }
 
-    mesSelect.addEventListener("change", () => {
-      limparErro();
-      botaoPrever.disabled = !(marcaSelect.value && modeloSelect.value && mesSelect.value);
-    });
+    function renderizarResultadoPrever(dados) {
+      document.getElementById("prev-titulo").textContent =
+        `${dados.marca} ${dados.modelo_base} — ${formatarMes(dados.mes)}`;
+      document.getElementById("prev-tag-periodo").textContent = classificarPeriodo(dados.mes);
 
-    function renderizarGrafico(dados) {
-      const mapaHistorico = new Map(dados.historico.map((p) => [p.mes, p.unidades]));
+      document.getElementById("prev-kpi-previsto").textContent = `${fmtInt.format(Math.round(dados.previsto))} un.`;
+
+      const refVal = dados.referencia_ultimo_valor;
+      if (refVal !== null && refVal !== undefined) {
+        document.getElementById("prev-kpi-ref").textContent = `${fmtInt.format(Math.round(refVal))} un.`;
+        const diff = dados.previsto - refVal;
+        const pct = refVal > 0 ? (100 * diff / refVal) : null;
+        const sinal = diff >= 0 ? "+" : "";
+        document.getElementById("prev-kpi-ref-sub").textContent = pct !== null
+          ? `previsão ${sinal}${fmtDec1.format(pct)}% vs. último valor`
+          : "último volume disponível no corte";
+      } else {
+        document.getElementById("prev-kpi-ref").textContent = "—";
+        document.getElementById("prev-kpi-ref-sub").textContent = "indisponível";
+      }
+
+      if (dados.real !== null && dados.real !== undefined) {
+        document.getElementById("prev-kpi-real").textContent = `${fmtInt.format(Math.round(dados.real))} un.`;
+        const pctTxt = dados.erro_pct !== null ? ` (${fmtDec1.format(dados.erro_pct)}%)` : "";
+        document.getElementById("prev-kpi-real-sub").textContent =
+          `erro: ${fmtInt.format(Math.round(dados.erro_abs))} un.${pctTxt}`;
+      } else {
+        document.getElementById("prev-kpi-real").textContent = "Indisponível";
+        document.getElementById("prev-kpi-real-sub").textContent = "alvo não publicado neste mês";
+      }
+
+      const et = dados.erro_tipico || {};
+      document.getElementById("prev-kpi-erro-tipico").textContent =
+        et.valor !== null && et.valor !== undefined ? `± ${fmtInt.format(Math.round(et.valor))} un.` : "—";
+      document.getElementById("prev-kpi-erro-origem").textContent = et.origem || "—";
+
+      if (!dados.elegivel) {
+        prevAvisoEleg.textContent =
+          `Atenção: fora do critério de seleção do modelo (${dados.motivo_inelegibilidade}). A estimativa é menos confiável.`;
+        prevAvisoEleg.style.display = "block";
+      }
+      if (dados.override_aplicado) {
+        prevAvisoOver.textContent =
+          "Simulação ativa: a previsão acima usa atributos editados manualmente no bloco avançado.";
+        prevAvisoOver.style.display = "block";
+      }
+
+      // Atributos principais
+      const princWrap = document.getElementById("prev-atributos-principais");
+      princWrap.replaceChildren();
+      for (const chave of ATRIBUTOS_PRINCIPAIS) {
+        if (!(chave in dados.atributos_usados)) continue;
+        const div = document.createElement("div");
+        div.className = "attr-card";
+        div.innerHTML = `<label>${ROTULOS_ATRIBUTOS[chave] || chave}</label><div class="attr-read">${formatarAtributo(chave, dados.atributos_usados[chave])}</div>`;
+        princWrap.appendChild(div);
+      }
+
+      // Bloco avançado editável (todos os atributos numéricos)
+      const editWrap = document.getElementById("prev-atributos-editaveis");
+      editWrap.replaceChildren();
+      for (const [chave, valor] of Object.entries(dados.atributos_usados)) {
+        if (chave === "marca" || chave === "modelo_base") continue;
+        const div = document.createElement("div");
+        div.className = "attr-card";
+        const lbl = document.createElement("label");
+        lbl.setAttribute("for", `edit-${chave}`);
+        lbl.textContent = ROTULOS_ATRIBUTOS[chave] || chave;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.step = "any";
+        inp.id = `edit-${chave}`;
+        inp.dataset.attr = chave;
+        inp.value = valor !== null && valor !== undefined ? valor : "";
+        div.append(lbl, inp);
+        editWrap.appendChild(div);
+      }
+
+      prevResultado.style.display = "block";
+      if (typeof Chart !== "undefined") {
+        renderizarGraficoHistorico(dados);
+      }
+    }
+
+    function renderizarGraficoHistorico(dados) {
+      const mapa = new Map(dados.historico.map((p) => [p.mes, p.unidades]));
       const mesesEixo = dados.historico.map((p) => p.mes);
-      if (!mapaHistorico.has(dados.mes)) {
-        mesesEixo.push(dados.mes);
-      }
+      if (!mapa.has(dados.mes)) mesesEixo.push(dados.mes);
 
       const labels = mesesEixo.map(formatarMes);
-      const serieReal = mesesEixo.map((m) => (mapaHistorico.has(m) ? mapaHistorico.get(m) : null));
-      const seriePrevisto = mesesEixo.map((m) => (m === dados.mes ? dados.previsto : null));
+      const serieReal = mesesEixo.map((m) => (mapa.has(m) ? mapa.get(m) : null));
+      const seriePrev = mesesEixo.map((m) => (m === dados.mes ? dados.previsto : null));
 
       const ctx = document.getElementById("grafico-historico").getContext("2d");
-      if (grafico) {
-        grafico.destroy();
-      }
+      if (estado.graficoHist) estado.graficoHist.destroy();
 
-      grafico = new Chart(ctx, {
+      estado.graficoHist = new Chart(ctx, {
         type: "line",
         data: {
           labels,
@@ -724,21 +2148,19 @@
             {
               label: "Emplacamentos reais",
               data: serieReal,
-              borderColor: "#2457d6",
-              backgroundColor: "rgba(36, 87, 214, 0.10)",
+              borderColor: "#1f2937",
+              backgroundColor: "rgba(31, 41, 55, 0.08)",
               borderWidth: 2.5,
               tension: 0.22,
               fill: true,
               pointRadius: 3.5,
-              pointHoverRadius: 6,
-              pointBackgroundColor: "#2457d6",
-              spanGaps: false
+              pointBackgroundColor: "#1f2937"
             },
             {
               label: `Previsto (${formatarMes(dados.mes)})`,
-              data: seriePrevisto,
-              borderColor: "#e85d04",
-              backgroundColor: "#e85d04",
+              data: seriePrev,
+              borderColor: "#dc2626",
+              backgroundColor: "#dc2626",
               pointRadius: 8,
               pointHoverRadius: 10,
               pointBorderColor: "#ffffff",
@@ -751,23 +2173,14 @@
           responsive: true,
           maintainAspectRatio: false,
           animation: false,
-          interaction: {
-            mode: "index",
-            intersect: false
-          },
+          interaction: { mode: "index", intersect: false },
           plugins: {
-            legend: {
-              position: "top",
-              labels: {
-                usePointStyle: true,
-                padding: 16
-              }
-            },
+            legend: { position: "top", labels: { usePointStyle: true, padding: 14 } },
             tooltip: {
               callbacks: {
-                label(context) {
-                  if (context.parsed.y === null || context.parsed.y === undefined) return null;
-                  return `${context.dataset.label}: ${fmtDec1.format(context.parsed.y)} unid.`;
+                label(c) {
+                  if (c.parsed.y === null || c.parsed.y === undefined) return null;
+                  return `${c.dataset.label}: ${fmtDec1.format(c.parsed.y)} un.`;
                 }
               }
             }
@@ -775,101 +2188,290 @@
           scales: {
             y: {
               beginAtZero: true,
-              ticks: {
-                callback(val) {
-                  return fmtInt.format(val);
-                }
-              },
-              grid: {
-                color: "rgba(22, 33, 62, 0.06)"
-              }
+              ticks: { callback: (v) => fmtInt.format(v) },
+              grid: { color: "rgba(17, 24, 39, 0.06)" }
             },
-            x: {
-              grid: {
-                display: false
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    document.getElementById("form-prever").addEventListener("submit", (e) => {
+      e.preventDefault();
+      executarPrevisao(null);
+    });
+
+    document.getElementById("btn-recalcular-override").addEventListener("click", () => {
+      const overrides = {};
+      document.querySelectorAll("#prev-atributos-editaveis input[data-attr]").forEach((inp) => {
+        overrides[inp.dataset.attr] = inp.value === "" ? null : Number(inp.value);
+      });
+      executarPrevisao(overrides);
+    });
+
+    document.getElementById("btn-restaurar-atributos").addEventListener("click", () => {
+      executarPrevisao(null);
+    });
+
+    // ---------- ABA 3: MÉTRICAS ----------
+    const ROTULO_ORIGEM = {
+      optuna: "Optuna",
+      pipeline_manual: "Pipeline manual",
+      comparacao_ampla: "Comparação (16)",
+      referencia: "Referência",
+      pycaret: "PyCaret"
+    };
+
+    async function carregarMetricas() {
+      try {
+        const resp = await fetch("/metricas");
+        if (!resp.ok) throw new Error("Não foi possível carregar /metricas.");
+        const dados = await resp.json();
+        estado.metricas = dados;
+        renderizarMetricas(dados);
+      } catch (e) {
+        document.getElementById("met-subtitulo").textContent = e.message;
+      }
+    }
+
+    function renderizarTabelaModelos(dados) {
+      const tbody = document.getElementById("met-tabela-modelos");
+      tbody.replaceChildren();
+
+      const lista = estado.filtroMet === "principais"
+        ? dados.modelos.filter((m) =>
+            m.destaque ||
+            m.origem === "referencia" ||
+            m.origem === "pipeline_manual" ||
+            m.origem === "pycaret"
+          )
+        : dados.modelos;
+
+      for (const m of lista) {
+        const tr = document.createElement("tr");
+        if (m.destaque) tr.className = "row-destaque";
+
+        const origClass = m.origem === "referencia"
+          ? "tag-origem tag-ref"
+          : (m.origem === "pycaret" ? "tag-origem tag-pycaret" : "tag-origem");
+
+        tr.innerHTML = `
+          <td>${m.destaque ? "⭐ " : ""}${m.modelo}</td>
+          <td>${m.cenario}</td>
+          <td><span class="${origClass}">${ROTULO_ORIGEM[m.origem] || m.origem}</span></td>
+          <td class="num">${fmtDec1.format(m.mae)}</td>
+          <td class="num">${fmtDec1.format(m.rmse)}</td>
+          <td class="num">${fmtDec2.format(m.wmape)}%</td>
+          <td class="num">${m.mape !== null && m.mape !== undefined ? `${fmtDec2.format(m.mape)}%` : "—"}</td>
+          <td class="num">${fmtDec3.format(m.r2)}</td>
+          <td class="num">${m.wmape_validacao !== null && m.wmape_validacao !== undefined ? `${fmtDec2.format(m.wmape_validacao)}%` : "—"}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderizarScatter(dados) {
+      const ctx = document.getElementById("grafico-scatter").getContext("2d");
+      if (estado.graficoScatter) estado.graficoScatter.destroy();
+
+      const pontos = dados.pares_teste.map((p) => ({
+        x: p.real,
+        y: p.previsto,
+        label: `${p.marca} ${p.modelo_base} (${formatarMes(p.mes)})`
+      }));
+      const maxVal = Math.max(...pontos.map((p) => Math.max(p.x, p.y)), 1000);
+      const teto = Math.ceil(maxVal / 1000) * 1000;
+
+      estado.graficoScatter = new Chart(ctx, {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: `Previsões no teste (${fmtInt.format(pontos.length)} pares)`,
+              data: pontos,
+              backgroundColor: "rgba(220, 38, 38, 0.42)",
+              borderColor: "rgba(220, 38, 38, 0.72)",
+              pointRadius: 3.2,
+              pointHoverRadius: 6
+            },
+            {
+              type: "line",
+              label: "Linha perfeita (previsto = real)",
+              data: [{ x: 0, y: 0 }, { x: teto, y: teto }],
+              borderColor: "#111827",
+              borderDash: [6, 6],
+              borderWidth: 1.8,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: {
+            legend: { position: "top", labels: { usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                label(c) {
+                  const raw = c.raw;
+                  if (raw && raw.label) {
+                    return `${raw.label}: real ${fmtInt.format(Math.round(raw.x))} | previsto ${fmtInt.format(Math.round(raw.y))}`;
+                  }
+                  return `${c.dataset.label}`;
+                }
               }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: "Emplacamentos reais (un.)" },
+              min: 0,
+              max: teto,
+              ticks: { callback: (v) => fmtInt.format(v) }
+            },
+            y: {
+              title: { display: true, text: "Emplacamentos previstos (un.)" },
+              min: 0,
+              max: teto,
+              ticks: { callback: (v) => fmtInt.format(v) }
             }
           }
         }
       });
     }
 
-    function renderizarAtributos(atributos) {
-      atributosGrid.replaceChildren();
-      for (const [chave, valor] of Object.entries(atributos)) {
-        const card = document.createElement("div");
-        card.className = "attr-item";
+    function renderizarMetricas(dados) {
+      document.getElementById("met-subtitulo").textContent =
+        `Janela externa ${dados.periodo_teste} (${fmtInt.format(dados.n_teste)} previsões em janela expansível mês a mês). Todos os números abaixo vêm de /metricas.`;
 
-        const nome = document.createElement("div");
-        nome.className = "attr-name";
-        nome.textContent = ROTULOS_ATRIBUTOS[chave] || chave;
+      const g = dados.ganho_sobre_referencia || {};
+      const melhor = dados.modelos.find((m) => m.destaque) || dados.modelos[0];
+      const abCat = (dados.cenario_a_vs_b || []).find((x) => x.familia === "CatBoost");
 
-        const val = document.createElement("div");
-        val.className = "attr-val";
-        val.textContent = formatarAtributo(chave, valor);
+      const bootTxt = g.bootstrap
+        ? `IC 95%: ${fmtDec2.format(g.bootstrap.ic95_inf_pp)} a ${fmtDec2.format(g.bootstrap.ic95_sup_pp)} p.p. (${g.bootstrap.conclusao})`
+        : "";
+      const abTxt = abCat && abCat.bootstrap
+        ? `IC 95%: ${fmtDec2.format(abCat.bootstrap.ic95_inf_pp)} a ${fmtDec2.format(abCat.bootstrap.ic95_sup_pp)} p.p. (${abCat.bootstrap.conclusao})`
+        : "";
 
-        card.append(nome, val);
-        atributosGrid.appendChild(card);
+      const kpisWrap = document.getElementById("met-kpis-topo");
+      kpisWrap.innerHTML = `
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">Melhor na validação</div>
+          <div class="kpi-value">${fmtDec2.format(melhor.wmape)}%</div>
+          <div class="kpi-sub">${melhor.modelo} · R² ${fmtDec3.format(melhor.r2)} (val.: ${melhor.wmape_validacao !== null ? fmtDec2.format(melhor.wmape_validacao) + "%" : "—"})</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">Ganho sobre "${g.referencia_modelo || "Último valor"}"</div>
+          <div class="kpi-value">−${fmtDec2.format(g.reducao_pp)} p.p.</div>
+          <div class="kpi-sub">${fmtDec1.format(g.reducao_relativa_pct)}% menos erro relativo · ${bootTxt}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Efeito socioeconômicos (B × A)</div>
+          <div class="kpi-value">${abCat ? `−${fmtDec2.format(abCat.diferenca_wmape_pp)} p.p.` : "—"}</div>
+          <div class="kpi-sub">CatBoost B vs. A · ${abTxt}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Modelos avaliados</div>
+          <div class="kpi-value">${fmtInt.format(dados.modelos.length)}</div>
+          <div class="kpi-sub">${dados.pycaret_incluido ? "Inclui modelos do PyCaret" : "Pipeline manual (PyCaret pendente)"}</div>
+        </div>
+      `;
+
+      document.getElementById("met-nota-tabela").textContent =
+        "Modelo destacado com ⭐ escolhido pela menor WMAPE na validação (nunca pelo teste).";
+      renderizarTabelaModelos(dados);
+
+      // Tabela A x B
+      const tbodyAB = document.getElementById("met-tabela-ab");
+      tbodyAB.replaceChildren();
+      for (const item of dados.cenario_a_vs_b || []) {
+        const b = item.bootstrap;
+        const bStr = b
+          ? `${fmtDec2.format(b.ic95_inf_pp)} a ${fmtDec2.format(b.ic95_sup_pp)} p.p. (${b.conclusao})`
+          : "—";
+        const sinal = item.diferenca_wmape_pp > 0 ? "+" : "";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.familia}</strong></td>
+          <td class="num">${fmtDec2.format(item.sem_socio_a.wmape)}%</td>
+          <td class="num">${fmtDec2.format(item.com_socio_b.wmape)}%</td>
+          <td class="num">${sinal}${fmtDec2.format(item.diferenca_wmape_pp)}</td>
+          <td>${bStr}</td>
+        `;
+        tbodyAB.appendChild(tr);
       }
+
+      // Tabela faixas de porte
+      document.getElementById("met-nota-faixas").textContent =
+        `Modelos com pelo menos ${dados.min_meses_erro_proprio} meses no teste usam MAE próprio; os demais usam o MAE da faixa de porte abaixo.`;
+      const tbodyFaixas = document.getElementById("met-tabela-faixas");
+      tbodyFaixas.replaceChildren();
+      for (const f of dados.faixas_porte || []) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${f.faixa}</strong></td>
+          <td class="num">${fmtInt.format(f.n_modelos)}</td>
+          <td class="num">${fmtInt.format(f.n_obs)}</td>
+          <td class="num">${fmtDec1.format(f.mae)}</td>
+          <td class="num">${fmtDec2.format(f.wmape)}%</td>
+        `;
+        tbodyFaixas.appendChild(tr);
+      }
+
+      document.getElementById("met-nota-scatter").textContent = dados.nota_detalhes || "";
+      if (typeof Chart !== "undefined") {
+        renderizarScatter(dados);
+      }
+
+      // Rankings
+      const rk = dados.ranking_modelos || {};
+      const subRank = `${rk.criterio || ""} (${fmtInt.format(rk.n_modelos_elegiveis || 0)} modelos elegíveis).`;
+      document.getElementById("met-rank-sub-1").textContent = subRank;
+      document.getElementById("met-rank-sub-2").textContent = subRank;
+
+      function preencherRanking(idEl, itens) {
+        const tb = document.getElementById(idEl);
+        tb.replaceChildren();
+        for (const r of itens || []) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${r.marca}</strong> ${r.modelo_base}</td>
+            <td class="num">${r.meses_teste}</td>
+            <td class="num">${fmtInt.format(Math.round(r.media_real))}</td>
+            <td class="num">${fmtDec1.format(r.mae)}</td>
+            <td class="num">${fmtDec2.format(r.wmape)}%</td>
+          `;
+          tb.appendChild(tr);
+        }
+      }
+      preencherRanking("met-rank-menores", rk.menores_erros);
+      preencherRanking("met-rank-maiores", rk.maiores_erros);
+
+      const veredito = (dados.veredito_grupo || "").trim();
+      document.getElementById("met-veredito").textContent = veredito || "Veredito em elaboração pelo grupo.";
     }
 
-    formulario.addEventListener("submit", async (evento) => {
-      evento.preventDefault();
-      limparErro();
-
-      const payload = {
-        marca: marcaSelect.value,
-        modelo_base: modeloSelect.value,
-        mes: mesSelect.value
-      };
-
-      botaoPrever.disabled = true;
-      botaoPrever.textContent = "Calculando previsão...";
-
-      try {
-        const resp = await fetch("/prever", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+    document.querySelectorAll("[data-filtro-met]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.filtroMet = btn.dataset.filtroMet;
+        document.querySelectorAll("[data-filtro-met]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
         });
-        const dados = await resp.json();
-        if (!resp.ok) {
-          throw new Error(dados.detail || "Não foi possível calcular a previsão.");
-        }
-
-        resultadoTitulo.textContent = `${dados.marca} ${dados.modelo_base} — ${formatarMes(dados.mes)}`;
-        tagPeriodo.textContent = classificarPeriodo(dados.mes);
-
-        kpiPrevisto.textContent = fmtInt.format(Math.round(dados.previsto));
-
-        if (dados.real !== null && dados.real !== undefined) {
-          kpiReal.textContent = fmtInt.format(Math.round(dados.real));
-          kpiRealSub.textContent = "valor observado no mês";
-          kpiErroAbs.textContent = `${fmtInt.format(Math.round(dados.erro_abs))} unid.`;
-          kpiErroPct.textContent = dados.erro_pct !== null ? `${fmtDec2.format(dados.erro_pct)}%` : "—";
-        } else {
-          kpiReal.textContent = "Indisponível";
-          kpiRealSub.textContent = "alvo não publicado neste mês";
-          kpiErroAbs.textContent = "—";
-          kpiErroPct.textContent = "—";
-        }
-
-        renderizarAtributos(dados.atributos_usados || {});
-        resultadoSection.style.display = "block";
-
-        if (typeof Chart !== "undefined") {
-          renderizarGrafico(dados);
-        }
-      } catch (erro) {
-        mostrarErro(erro.message);
-      } finally {
-        botaoPrever.disabled = false;
-        botaoPrever.textContent = "Prever emplacamentos";
-      }
+        if (estado.metricas) renderizarTabelaModelos(estado.metricas);
+      });
     });
 
+    // ---------- Inicialização ----------
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
     carregarSobre();
-    carregarMarcas();
+    carregarCatalogo();
   </script>
 </body>
 </html>
