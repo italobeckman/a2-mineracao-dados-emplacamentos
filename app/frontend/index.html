@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Previsão de Emplacamentos de Veículos — Brasil</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232457d6'/%3E%3Cpath d='M14 40l4-12c1-3 4-5 7-5h14c3 0 6 2 7 5l4 12v7h-6v-3H20v3h-6v-7zm9-12l-2 6h22l-2-6H23z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --ink: #16213e;
+      --muted: #5a6882;
+      --border: #dce3f0;
+      --accent: #2457d6;
+      --accent-dark: #1a41a8;
+      --accent-soft: #eaf0ff;
+      --pred: #e85d04;
+      --pred-soft: #fff2e8;
+      --ok: #137a52;
+      --ok-soft: #e6f7ef;
+      --warn: #9a5b00;
+      --warn-soft: #fff6e0;
+      --err: #b42318;
+      --err-soft: #fef3f2;
+      --shadow: 0 18px 48px rgba(22, 33, 62, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, #e3ecff 0, transparent 34%),
+        radial-gradient(circle at 92% 92%, #dff4ee 0, transparent 32%),
+        var(--bg);
+      padding: 36px 18px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid #e6ebf5;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 34px 36px 28px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-warn {
+      display: none;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #f4d58d;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(25px, 3.6vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    .card-form {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .grid-selects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14.5px;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.14);
+    }
+
+    select:disabled {
+      background: #eef2f8;
+      color: #8c98ae;
+      cursor: not-allowed;
+    }
+
+    .acoes {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    button {
+      padding: 13px 26px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(36, 87, 214, 0.22);
+      transition: background 0.16s, transform 0.16s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--err-soft);
+      border: 1px solid #f5c2c0;
+      color: var(--err);
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .resultado-section {
+      display: none;
+      margin-top: 26px;
+    }
+
+    .resultado-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .resultado-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .tag-periodo {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #edf1f9;
+      color: #394b6b;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .kpi-previsto {
+      background: var(--pred-soft);
+      border-color: #ffd3b3;
+    }
+
+    .kpi-real {
+      background: var(--ok-soft);
+      border-color: #b7e6d1;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-previsto .kpi-label {
+      color: #b54708;
+    }
+
+    .kpi-real .kpi-label {
+      color: var(--ok);
+    }
+
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chart-card {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .chart-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .chart-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    details.atributos-box {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      padding: 14px 18px;
+    }
+
+    details.atributos-box summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .atributos-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    .attr-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e7ecf5;
+    }
+
+    .attr-name {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .attr-val {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    footer strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 820px) {
+      .grid-selects {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .atributos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .container {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid,
+      .atributos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header-top">
+      <span class="badge">Mineração de Dados • Grupo 2</span>
+      <span class="badge badge-warn" id="badge-provisorio">Modelo provisório em uso</span>
+    </div>
+
+    <h1>Previsão de Emplacamentos de Veículos</h1>
+    <p class="lead">
+      Selecione uma marca, um modelo e um mês de referência para consultar os atributos históricos
+      e macroeconômicos disponíveis no corte e comparar a previsão do modelo com os emplacamentos reais.
+    </p>
+
+    <form id="formulario" class="card-form">
+      <div class="grid-selects">
+        <div>
+          <label for="marca">Marca</label>
+          <select id="marca" name="marca" required>
+            <option value="">Carregando marcas...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modelo">Modelo</label>
+          <select id="modelo" name="modelo" required disabled>
+            <option value="">Selecione uma marca primeiro</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mes">Mês-alvo</label>
+          <select id="mes" name="mes" required disabled>
+            <option value="">Selecione um modelo primeiro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <span class="hint">
+          Os atributos são recuperados automaticamente do painel sem vazamento temporal (corte no mês anterior).
+        </span>
+        <button id="botao-prever" type="submit" disabled>Prever emplacamentos</button>
+      </div>
+    </form>
+
+    <div class="error-box" id="error-box" role="alert"></div>
+
+    <section class="resultado-section" id="resultado-section" aria-live="polite">
+      <div class="resultado-header">
+        <h2 id="resultado-titulo">—</h2>
+        <span class="tag-periodo" id="tag-periodo">—</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi kpi-previsto">
+          <div class="kpi-label">Previsto pelo modelo</div>
+          <div class="kpi-value" id="kpi-previsto">—</div>
+          <div class="kpi-sub">unidades no mês</div>
+        </div>
+
+        <div class="kpi kpi-real">
+          <div class="kpi-label">Emplacamentos reais</div>
+          <div class="kpi-value" id="kpi-real">—</div>
+          <div class="kpi-sub" id="kpi-real-sub">valor observado</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Erro absoluto</div>
+          <div class="kpi-value" id="kpi-erro-abs">—</div>
+          <div class="kpi-sub">|previsto − real|</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Erro percentual</div>
+          <div class="kpi-value" id="kpi-erro-pct">—</div>
+          <div class="kpi-sub">em relação ao real</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">Histórico de emplacamentos e ponto previsto</h3>
+        <p class="chart-sub" id="chart-sub">
+          Série mensal de emplacamentos reais até o mês selecionado comparada à estimativa do modelo.
+        </p>
+        <div class="chart-wrap">
+          <canvas id="grafico-historico"></canvas>
+        </div>
+      </div>
+
+      <details class="atributos-box">
+        <summary>Ver atributos usados pelo modelo nesta previsão</summary>
+        <div class="atributos-grid" id="atributos-grid"></div>
+      </details>
+    </section>
+
+    <footer>
+      <div id="rodape-modelo">Carregando informações do modelo...</div>
+      <div id="rodape-metricas"></div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>
+    const marcaSelect = document.getElementById("marca");
+    const modeloSelect = document.getElementById("modelo");
+    const mesSelect = document.getElementById("mes");
+    const botaoPrever = document.getElementById("botao-prever");
+    const formulario = document.getElementById("formulario");
+    const errorBox = document.getElementById("error-box");
+    const resultadoSection = document.getElementById("resultado-section");
+    const resultadoTitulo = document.getElementById("resultado-titulo");
+    const tagPeriodo = document.getElementById("tag-periodo");
+    const kpiPrevisto = document.getElementById("kpi-previsto");
+    const kpiReal = document.getElementById("kpi-real");
+    const kpiRealSub = document.getElementById("kpi-real-sub");
+    const kpiErroAbs = document.getElementById("kpi-erro-abs");
+    const kpiErroPct = document.getElementById("kpi-erro-pct");
+    const atributosGrid = document.getElementById("atributos-grid");
+    const rodapeModelo = document.getElementById("rodape-modelo");
+    const rodapeMetricas = document.getElementById("rodape-metricas");
+    const badgeProvisorio = document.getElementById("badge-provisorio");
+
+    let grafico = null;
+
+    const NOMES_MESES = [
+      "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+      "Jul", "Ago", "Set", "Out", "Nov", "Dez"
+    ];
+
+    const ROTULOS_ATRIBUTOS = {
+      marca: "Marca",
+      modelo_base: "Modelo base",
+      mes_do_ano: "Mês do ano",
+      unidades_ultimo_disponivel: "Último volume disponível",
+      defasagem_ultimo_disponivel: "Defasagem último volume (meses)",
+      unidades_t2: "Emplacamentos em t−2",
+      unidades_t3: "Emplacamentos em t−3",
+      unidades_sazonal_t12: "Mesmo mês no ano anterior (t−12)",
+      unidades_media_3m: "Média móvel 3 meses",
+      unidades_media_6m: "Média móvel 6 meses",
+      unidades_soma_6m: "Soma acumulada 6 meses",
+      n_meses_hist_6m: "Meses com histórico (6m)",
+      mercado_total_ultimo_disponivel: "Mercado total (último disponível)",
+      mercado_total_sazonal_t12: "Mercado total em t−12",
+      mercado_total_media_3m: "Mercado total (média 3m)",
+      participacao_recente: "Participação recente no mercado",
+      juros: "Juros financiamento (% a.m.)",
+      renda: "Variação da renda real 12m (%)",
+      desocupacao: "Taxa de desocupação (%)"
+    };
+
+    const fmtInt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+    const fmtDec1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const fmtDec2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function formatarMes(mesStr) {
+      const [ano, mes] = mesStr.split("-");
+      const idx = Number(mes) - 1;
+      if (!ano || idx < 0 || idx > 11) return mesStr;
+      return `${NOMES_MESES[idx]}/${ano}`;
+    }
+
+    function classificarPeriodo(mesStr) {
+      if (mesStr >= "2025-10" && mesStr <= "2026-09") return "Período de teste (out/2025–set/2026)";
+      if (mesStr >= "2024-09" && mesStr <= "2025-08") return "Período de validação (set/2024–ago/2025)";
+      if (mesStr === "2025-09") return "Mês intermediário (set/2025)";
+      return "Período histórico";
+    }
+
+    function mostrarErro(mensagem) {
+      errorBox.textContent = mensagem;
+      errorBox.style.display = "block";
+    }
+
+    function limparErro() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    function popularSelect(selectEl, itens, placeholder, formatador = (v) => v) {
+      selectEl.replaceChildren();
+      const optPadrao = document.createElement("option");
+      optPadrao.value = "";
+      optPadrao.textContent = placeholder;
+      selectEl.appendChild(optPadrao);
+
+      for (const item of itens) {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = formatador(item);
+        selectEl.appendChild(opt);
+      }
+      selectEl.disabled = false;
+    }
+
+    function formatarAtributo(chave, valor) {
+      if (valor === null || valor === undefined) return "Indisponível";
+      if (typeof valor === "string") return valor;
+      if (chave === "participacao_recente") return `${fmtDec2.format(valor * 100)}%`;
+      if (chave === "juros" || chave === "renda" || chave === "desocupacao") {
+        return `${fmtDec2.format(valor)}%`;
+      }
+      if (chave === "mes_do_ano" || chave === "n_meses_hist_6m" || chave === "defasagem_ultimo_disponivel") {
+        return fmtInt.format(valor);
+      }
+      return fmtInt.format(Math.round(valor));
+    }
+
+    async function carregarSobre() {
+      try {
+        const resp = await fetch("/sobre");
+        if (!resp.ok) throw new Error("Falha ao consultar /sobre.");
+        const meta = await resp.json();
+
+        const nomeModelo = meta.modelo || meta.nome || "Modelo carregado";
+        const cenario = meta.cenario ? ` • Cenário ${meta.cenario}` : "";
+        const periodo = meta.periodo_treino ? ` • Treino: ${meta.periodo_treino}` : "";
+        rodapeModelo.innerHTML = `<strong>Modelo:</strong> ${nomeModelo}${cenario}${periodo}`;
+
+        const mTeste = meta.metricas && meta.metricas.teste;
+        const mVal = meta.metricas && meta.metricas.validacao;
+        const partes = [];
+        if (mTeste && mTeste.wmape !== undefined) {
+          partes.push(`<strong>WMAPE teste:</strong> ${fmtDec2.format(mTeste.wmape)}%`);
+        }
+        if (mTeste && mTeste.r2 !== undefined) {
+          partes.push(`<strong>R² teste:</strong> ${fmtDec2.format(mTeste.r2)}`);
+        }
+        if (mVal && mVal.wmape !== undefined) {
+          partes.push(`<strong>WMAPE validação:</strong> ${fmtDec2.format(mVal.wmape)}%`);
+        }
+        rodapeMetricas.innerHTML = partes.join(" • ");
+
+        if (meta.provisorio) {
+          badgeProvisorio.style.display = "inline-flex";
+        }
+      } catch (erro) {
+        rodapeModelo.textContent = "Não foi possível carregar os metadados do modelo.";
+      }
+    }
+
+    async function carregarMarcas() {
+      try {
+        const resp = await fetch("/marcas");
+        if (!resp.ok) throw new Error("Erro ao carregar marcas.");
+        const marcas = await resp.json();
+        popularSelect(marcaSelect, marcas, "Selecione a marca");
+      } catch (erro) {
+        mostrarErro("Não foi possível carregar a lista de marcas. Atualize a página.");
+      }
+    }
+
+    marcaSelect.addEventListener("change", async () => {
+      limparErro();
+      const marca = marcaSelect.value;
+
+      modeloSelect.replaceChildren();
+      mesSelect.replaceChildren();
+      modeloSelect.disabled = true;
+      mesSelect.disabled = true;
+      botaoPrever.disabled = true;
+
+      if (!marca) {
+        popularSelect(modeloSelect, [], "Selecione uma marca primeiro");
+        modeloSelect.disabled = true;
+        popularSelect(mesSelect, [], "Selecione um modelo primeiro");
+        mesSelect.disabled = true;
+        return;
+      }
+
+      popularSelect(modeloSelect, [], "Carregando modelos...");
+      modeloSelect.disabled = true;
+      popularSelect(mesSelect, [], "Selecione um modelo primeiro");
+      mesSelect.disabled = true;
+
+      try {
+        const resp = await fetch(`/modelos?marca=${encodeURIComponent(marca)}`);
+        if (!resp.ok) throw new Error("Não foi possível carregar os modelos desta marca.");
+        const modelos = await resp.json();
+        popularSelect(modeloSelect, modelos, "Selecione o modelo");
+      } catch (erro) {
+        mostrarErro(erro.message);
+      }
+    });
+
+    modeloSelect.addEventListener("change", async () => {
+      limparErro();
+      const marca = marcaSelect.value;
+      const modelo = modeloSelect.value;
+
+      mesSelect.disabled = true;
+      botaoPrever.disabled = true;
+
+      if (!marca || !modelo) {
+        popularSelect(mesSelect, [], "Selecione um modelo primeiro");
+        mesSelect.disabled = true;
+        return;
+      }
+
+      popularSelect(mesSelect, [], "Carregando meses...");
+      mesSelect.disabled = true;
+
+      try {
+        const url = `/meses?marca=${encodeURIComponent(marca)}&modelo=${encodeURIComponent(modelo)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("Não foi possível carregar os meses disponíveis.");
+        const meses = await resp.json();
+        // Exibe os meses mais recentes primeiro (período de teste no topo)
+        const ordenados = [...meses].reverse();
+        popularSelect(mesSelect, ordenados, "Selecione o mês", (m) => `${formatarMes(m)} (${m})`);
+      } catch (erro) {
+        mostrarErro(erro.message);
+      }
+    });
+
+    mesSelect.addEventListener("change", () => {
+      limparErro();
+      botaoPrever.disabled = !(marcaSelect.value && modeloSelect.value && mesSelect.value);
+    });
+
+    function renderizarGrafico(dados) {
+      const mapaHistorico = new Map(dados.historico.map((p) => [p.mes, p.unidades]));
+      const mesesEixo = dados.historico.map((p) => p.mes);
+      if (!mapaHistorico.has(dados.mes)) {
+        mesesEixo.push(dados.mes);
+      }
+
+      const labels = mesesEixo.map(formatarMes);
+      const serieReal = mesesEixo.map((m) => (mapaHistorico.has(m) ? mapaHistorico.get(m) : null));
+      const seriePrevisto = mesesEixo.map((m) => (m === dados.mes ? dados.previsto : null));
+
+      const ctx = document.getElementById("grafico-historico").getContext("2d");
+      if (grafico) {
+        grafico.destroy();
+      }
+
+      grafico = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Emplacamentos reais",
+              data: serieReal,
+              borderColor: "#2457d6",
+              backgroundColor: "rgba(36, 87, 214, 0.10)",
+              borderWidth: 2.5,
+              tension: 0.22,
+              fill: true,
+              pointRadius: 3.5,
+              pointHoverRadius: 6,
+              pointBackgroundColor: "#2457d6",
+              spanGaps: false
+            },
+            {
+              label: `Previsto (${formatarMes(dados.mes)})`,
+              data: seriePrevisto,
+              borderColor: "#e85d04",
+              backgroundColor: "#e85d04",
+              pointRadius: 8,
+              pointHoverRadius: 10,
+              pointBorderColor: "#ffffff",
+              pointBorderWidth: 2.5,
+              showLine: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: {
+                usePointStyle: true,
+                padding: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label(context) {
+                  if (context.parsed.y === null || context.parsed.y === undefined) return null;
+                  return `${context.dataset.label}: ${fmtDec1.format(context.parsed.y)} unid.`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback(val) {
+                  return fmtInt.format(val);
+                }
+              },
+              grid: {
+                color: "rgba(22, 33, 62, 0.06)"
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderizarAtributos(atributos) {
+      atributosGrid.replaceChildren();
+      for (const [chave, valor] of Object.entries(atributos)) {
+        const card = document.createElement("div");
+        card.className = "attr-item";
+
+        const nome = document.createElement("div");
+        nome.className = "attr-name";
+        nome.textContent = ROTULOS_ATRIBUTOS[chave] || chave;
+
+        const val = document.createElement("div");
+        val.className = "attr-val";
+        val.textContent = formatarAtributo(chave, valor);
+
+        card.append(nome, val);
+        atributosGrid.appendChild(card);
+      }
+    }
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      limparErro();
+
+      const payload = {
+        marca: marcaSelect.value,
+        modelo_base: modeloSelect.value,
+        mes: mesSelect.value
+      };
+
+      botaoPrever.disabled = true;
+      botaoPrever.textContent = "Calculando previsão...";
+
+      try {
+        const resp = await fetch("/prever", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const dados = await resp.json();
+        if (!resp.ok) {
+          throw new Error(dados.detail || "Não foi possível calcular a previsão.");
+        }
+
+        resultadoTitulo.textContent = `${dados.marca} ${dados.modelo_base} — ${formatarMes(dados.mes)}`;
+        tagPeriodo.textContent = classificarPeriodo(dados.mes);
+
+        kpiPrevisto.textContent = fmtInt.format(Math.round(dados.previsto));
+
+        if (dados.real !== null && dados.real !== undefined) {
+          kpiReal.textContent = fmtInt.format(Math.round(dados.real));
+          kpiRealSub.textContent = "valor observado no mês";
+          kpiErroAbs.textContent = `${fmtInt.format(Math.round(dados.erro_abs))} unid.`;
+          kpiErroPct.textContent = dados.erro_pct !== null ? `${fmtDec2.format(dados.erro_pct)}%` : "—";
+        } else {
+          kpiReal.textContent = "Indisponível";
+          kpiRealSub.textContent = "alvo não publicado neste mês";
+          kpiErroAbs.textContent = "—";
+          kpiErroPct.textContent = "—";
+        }
+
+        renderizarAtributos(dados.atributos_usados || {});
+        resultadoSection.style.display = "block";
+
+        if (typeof Chart !== "undefined") {
+          renderizarGrafico(dados);
+        }
+      } catch (erro) {
+        mostrarErro(erro.message);
+      } finally {
+        botaoPrever.disabled = false;
+        botaoPrever.textContent = "Prever emplacamentos";
+      }
+    });
+
+    carregarSobre();
+    carregarMarcas();
+  </script>
+</body>
+</html>
