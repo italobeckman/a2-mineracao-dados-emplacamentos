@@ -13,3 +13,4 @@ gerar_metricas_app.py
 models/modelo_emplacamentos_completo.pkl
 gerar_previsao_futura.py
 gerar_importancia_app.py
+models/metadados_completo.json
