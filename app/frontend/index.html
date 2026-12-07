@@ -626,48 +626,44 @@
       color: var(--muted);
     }
 
-    .card-meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
-
-    .card-meta-row strong {
-      color: var(--ink);
-    }
-
-    .card-erro {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .card-erro strong {
-      color: var(--ink-2);
-    }
-
-    .card-cta {
+    .card-erro-linha {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 9px;
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-size: 13px;
-      font-weight: 750;
-      transition: background 0.14s, color 0.14s;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: help;
+      width: fit-content;
+      border-bottom: 1px dotted var(--border-strong);
+      padding-bottom: 1px;
     }
 
-    .car-card:hover .card-cta {
-      background: var(--red);
-      color: #ffffff;
+    .kpi-card.kpi-blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .kpi-blue .kpi-label {
+      color: var(--blue);
+    }
+
+    .nota-discreta {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: #d1d5db;
+      line-height: 1.45;
+    }
+
+    .nota-prever {
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.45;
     }
 
     .empty-state {
@@ -1119,7 +1115,10 @@
             </div>
             <h1>Encontre a previsão do seu carro</h1>
             <p class="hero-sub">
-              Panorama neutro dos emplacamentos previstos no Brasil inteiro, modelo a modelo. Clique em qualquer carro para ver os atributos do corte e simular cenários.
+              Panorama neutro dos emplacamentos previstos no Brasil inteiro, modelo a modelo. Clique em qualquer carro para ver o valor real, a última venda no corte e simular cenários.
+            </p>
+            <p class="nota-discreta">
+              Previsões da avaliação mês a mês: para cada mês, o modelo foi treinado só com o que estava publicado até o corte.
             </p>
           </div>
 
@@ -1231,7 +1230,10 @@
       <div class="panel">
         <h2 class="panel-title">Consultar ou simular uma previsão</h2>
         <p class="panel-sub">
-          Escolha marca, modelo e mês-alvo para recuperar os atributos reais do corte ou ajustar valores no bloco avançado.
+          Escolha marca, modelo e mês do período de teste (out/2025–set/2026) para consultar os atributos do corte ou ajustar valores no bloco avançado.
+        </p>
+        <p class="nota-prever">
+          Modelo único treinado até ago/2025; o Panorama usa a avaliação mês a mês, por isso os valores podem diferir um pouco.
         </p>
 
         <form id="form-prever">
@@ -1279,23 +1281,31 @@
             <span class="tag-origem" id="prev-tag-periodo">—</span>
           </div>
 
-          <div class="grid-4">
+          <div class="grid-3">
             <div class="kpi-card kpi-red">
-              <div class="kpi-label">Previsão do modelo</div>
+              <div class="kpi-label">Previsão (modelo único .pkl)</div>
               <div class="kpi-value" id="prev-kpi-previsto">—</div>
               <div class="kpi-sub">unidades estimadas no mês</div>
             </div>
 
-            <div class="kpi-card">
-              <div class="kpi-label">Referência "Último valor"</div>
-              <div class="kpi-value" id="prev-kpi-ref">—</div>
-              <div class="kpi-sub" id="prev-kpi-ref-sub">último volume disponível</div>
+            <div class="kpi-card kpi-blue" id="prev-card-mensal">
+              <div class="kpi-label">Avaliação mês a mês (Panorama)</div>
+              <div class="kpi-value" id="prev-kpi-mensal">—</div>
+              <div class="kpi-sub" id="prev-kpi-mensal-sub">janela expansível no corte</div>
             </div>
 
             <div class="kpi-card kpi-green">
               <div class="kpi-label">Emplacamentos reais</div>
               <div class="kpi-value" id="prev-kpi-real">—</div>
               <div class="kpi-sub" id="prev-kpi-real-sub">valor observado</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 14px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Última venda conhecida no corte (T-2)</div>
+              <div class="kpi-value" id="prev-kpi-ref">—</div>
+              <div class="kpi-sub" id="prev-kpi-ref-sub">referência "Último valor"</div>
             </div>
 
             <div class="kpi-card">
@@ -1818,12 +1828,12 @@
           }
         }
 
-        const realTxt = it.real !== null ? `${fmtInt.format(Math.round(it.real))} un.` : "Indisponível";
-        const ultTxt = it.ultima_venda !== null ? `${fmtInt.format(Math.round(it.ultima_venda))} un.` : "—";
         const erroVal = it.erro_tipico && it.erro_tipico.valor !== null
           ? `± ${fmtInt.format(Math.round(it.erro_tipico.valor))} un.`
-          : "Indisponível";
-        const erroOrig = it.erro_tipico ? it.erro_tipico.origem : "";
+          : "± —";
+        const erroTooltip = it.erro_tipico && it.erro_tipico.origem
+          ? `Erro típico: ${it.erro_tipico.origem}`
+          : "Erro típico indisponível";
 
         card.innerHTML = `
           <div>
@@ -1832,26 +1842,16 @@
                 <div class="card-brand">${it.marca}</div>
                 <h3 class="card-model">${it.modelo_base}</h3>
               </div>
-              <span class="var-pill ${varClass}" title="Variação da previsão frente à última venda conhecida">${varTexto}</span>
+              <span class="var-pill ${varClass}" title="Variação da previsão frente à última venda conhecida no corte (T-2)">${varTexto}</span>
             </div>
 
             <div class="card-price-block" style="margin-top: 12px;">
               <div class="card-price-label">Previsão para ${formatarMes(it.mes)}</div>
               <div class="card-price">${fmtInt.format(Math.round(it.previsto))} <span>un./mês</span></div>
             </div>
-
-            <div class="card-meta-row" style="margin-top: 10px;">
-              <span>Real: <strong>${realTxt}</strong></span>
-              <span>Última: <strong>${ultTxt}</strong></span>
-            </div>
-
-            <div class="card-erro" style="margin-top: 8px;">
-              <strong>Erro típico: ${erroVal}</strong><br />
-              <span>${erroOrig}</span>
-            </div>
           </div>
 
-          <div class="card-cta">Ver previsão →</div>
+          <div class="card-erro-linha" title="${erroTooltip}">${erroVal}</div>
         `;
 
         const abrirNoPrever = () => abrirPreverPreenchido(it.marca, it.modelo_base, it.mes);
@@ -2050,6 +2050,17 @@
       document.getElementById("prev-tag-periodo").textContent = classificarPeriodo(dados.mes);
 
       document.getElementById("prev-kpi-previsto").textContent = `${fmtInt.format(Math.round(dados.previsto))} un.`;
+
+      const cardMensal = document.getElementById("prev-card-mensal");
+      if (dados.previsao_avaliacao_mensal !== null && dados.previsao_avaliacao_mensal !== undefined) {
+        cardMensal.style.display = "block";
+        document.getElementById("prev-kpi-mensal").textContent =
+          `${fmtInt.format(Math.round(dados.previsao_avaliacao_mensal))} un.`;
+        document.getElementById("prev-kpi-mensal-sub").textContent =
+          dados.modelo_avaliacao_mensal || "avaliação mês a mês no teste";
+      } else {
+        cardMensal.style.display = "none";
+      }
 
       const refVal = dados.referencia_ultimo_valor;
       if (refVal !== null && refVal !== undefined) {

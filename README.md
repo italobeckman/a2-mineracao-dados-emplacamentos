@@ -76,7 +76,7 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 <a id="demo"></a>
 ## 🖥️ A demo
 
-O **Emplacamotors** organiza a aplicação em três abas sem etapa de build no frontend: **Panorama** (grade de cards no estilo portal de classificados com filtros, busca, ordenação e erro típico — exibida no topo), **Prever** (formulário preenchido ao clicar num card, histórico em Chart.js e bloco avançado editável) e **Métricas** (tabelas, gráfico previsto × real e rankings alimentados por `/metricas`).
+O **Emplacamotors** organiza a aplicação em três abas restritas ao período de teste (`out/2025–set/2026`), sem etapa de build no frontend: **Panorama** (grade de cards no estilo portal com previsões da avaliação mês a mês, filtros, busca, ordenação e erro típico — exibida no topo), **Prever** (formulário preenchido ao clicar num card, comparando o modelo único `.pkl` com a avaliação mês a mês, última venda no corte T-2, valor real, histórico em Chart.js e bloco avançado editável) e **Métricas** (tabelas, gráfico previsto × real e rankings alimentados por `/metricas`).
 
 <table>
   <tr>

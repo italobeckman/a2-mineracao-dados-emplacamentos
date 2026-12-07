@@ -2,9 +2,13 @@
 
 Aplicação FastAPI + frontend HTML/JS puro + container Docker para consultar previsões mensais de emplacamentos de veículos leves no Brasil (Grupo 2 — Mineração de Dados).
 
-O frontend (**Emplacamotors**) oferece três abas sem etapa de build: **Panorama** (grade pré-calculada dos modelos elegíveis no período de teste, com filtros, busca, ordenação, variação e erro típico), **Prever** (consulta por marca/modelo/mês, referência "último valor", gráfico histórico e simulação no bloco avançado) e **Métricas** (comparação completa de modelos, cenários A × B, dispersão previsto × real, faixas de porte e rankings vindos de `/metricas`).
+O frontend (**Emplacamotors**) oferece três abas sem etapa de build, restritas aos meses do **período de teste (`out/2025–set/2026`)** para evitar avaliação dentro da amostra:
 
-> **Nota sobre meses futuros (ex.: out/2026):** o painel termina em `2026-09` e o backend **não** calcula atributos de meses futuros em tempo de serviço (o que geraria divergência entre treino e inferência). Para prever `out/2026`, é necessário regerar o painel completo com os scripts de coleta e integração em `scripts/` e depois executar `app/gerar_dados_app.py`.
+- **Panorama:** grade de cards usando as previsões da **avaliação mês a mês** (`app/dados/previsoes_teste_app.csv`, 1.706 linhas — janela expansível onde cada mês foi previsto por um modelo treinado apenas com o que já estava publicado no corte), garantindo paridade exata de WMAPE e totais com a aba Métricas.
+- **Prever:** consulta e simulação por marca/modelo/mês usando o modelo único serializado (`.pkl`, treinado até `ago/2025` com corte em `2025-09-30`), exibindo ao lado a previsão da avaliação mês a mês, a última venda conhecida no corte (T-2), o valor real, o erro típico, o histórico real (desde jan/2024) e o bloco avançado editável.
+- **Métricas:** comparação completa de modelos, cenários A × B, dispersão previsto × real, faixas de porte e rankings vindos de `/metricas`.
+
+> **Nota sobre meses fora do teste:** `/catalogo` e `/prever` recusam com **HTTP 422** qualquer mês fora de `2025-10..2026-09` (meses anteriores ficam em `painel_app.csv` apenas para desenhar a série histórica real). Para prever `out/2026`, é necessário regerar o painel completo com os scripts em `scripts/` e depois executar `app/gerar_dados_app.py`.
 
 ## Estrutura
 
@@ -15,7 +19,8 @@ app/
 ├── frontend/
 │   └── index.html                 # Interface web (selects encadeados + gráfico Chart.js)
 ├── dados/
-│   └── painel_app.csv             # Recorte enxuto do painel (2024-01 a 2026-09, ~690 KB)
+│   ├── painel_app.csv             # Recorte enxuto do painel (2024-01 a 2026-09, ~690 KB)
+│   └── previsoes_teste_app.csv    # Previsões da avaliação mês a mês no teste (1.706 linhas, ~146 KB)
 ├── models/
 │   ├── modelo_emplacamentos.pkl   # Modelo serializado (atualmente provisório)
 │   ├── metadados.json             # Contrato de atributos, nome do modelo e métricas
@@ -115,12 +120,12 @@ docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos
 | `/` | `GET` | Página web Emplacamotors (3 abas: Panorama, Prever e Métricas) |
 | `/health` | `GET` | Status do serviço, nome do modelo, flag `provisorio` e resumo do catálogo |
 | `/sobre` | `GET` | Conteúdo completo de `app/models/metadados.json` |
-| `/catalogo?mes=AAAA-MM` | `GET` | Previsões pré-calculadas do Panorama (padrão: último mês do teste, `2026-09`) |
+| `/catalogo?mes=AAAA-MM` | `GET` | Previsões da avaliação mês a mês do Panorama (`2025-10..2026-09`, padrão `2026-09`; `422` fora do teste) |
 | `/metricas` | `GET` | Conteúdo completo de `app/models/metricas.json` (tabelas, scatter, faixas de porte) |
-| `/marcas` | `GET` | Lista ordenada de marcas disponíveis no painel |
-| `/modelos?marca=...` | `GET` | Lista ordenada de modelos base da marca (`404` se inexistente) |
-| `/meses?marca=...&modelo=...` | `GET` | Lista ordenada de meses `AAAA-MM` disponíveis (`404` se inexistente) |
-| `/prever` | `POST` | Recebe `{marca, modelo_base, mes, atributos_override?}` e retorna previsão, referência, erro típico, histórico e atributos |
+| `/marcas` | `GET` | Lista ordenada de marcas com registros no período de teste |
+| `/modelos?marca=...` | `GET` | Lista ordenada de modelos base da marca no teste (`404` se inexistente) |
+| `/meses?marca=...&modelo=...` | `GET` | Lista ordenada de meses do teste (`2025-10..2026-09`) disponíveis (`404` se inexistente) |
+| `/prever` | `POST` | Recebe `{marca, modelo_base, mes, atributos_override?}` (`422` fora do teste) e retorna previsão do `.pkl`, previsão mês a mês, real, última venda (T-2), erro típico e histórico |
 
 Exemplo de chamada em `/prever`:
 
@@ -135,8 +140,8 @@ curl -X POST http://localhost:8000/prever \
 | Item | Valor medido | Observação |
 |---|---|---|
 | `app/dados/painel_app.csv` | **689,6 KB** (4.416 linhas) | Recorte elegível de `2024-01` a `2026-09` (original completo: 70 MB) |
+| `app/dados/previsoes_teste_app.csv` | **146,2 KB** (1.706 linhas) | Avaliação mês a mês no teste (`WMAPE = 21,57%`, paridade exata com `metricas.json`) |
 | `app/models/metricas.json` | **189,9 KB** | 23 modelos na tabela, 4 faixas de porte, 176 modelos com MAE, 1.706 pares previsto × real |
-| `app/models/modelo_emplacamentos.pkl` | **877,9 KB** | `HistGradientBoostingRegressor` + `OneHotEncoder` + `log1p` |
+| `app/models/modelo_emplacamentos.pkl` | **873,6 KB** | `HistGradientBoostingRegressor` + `OneHotEncoder` + `log1p` (treino até `2025-08`, corte `2025-09-30`) |
 | Imagem `matheusnardi/emplacamentos-veiculos:dev` | **3,21 GB** em disco (**955 MB** comprimido) | Inclui `pycaret==3.3.2`, `catboost==1.2.10`, `xgboost==3.2.0` e `lightgbm==4.7.0` |
-| RAM em repouso (`docker stats`) | **179,5 MiB** | Com os 12 meses do Panorama pré-calculados; limite gratuito do Render: 512 MiB |
-| RAM após previsão (`docker stats`) | **181,1 MiB** | Reavaliar ao substituir pelo modelo final caso carregue PyCaret em runtime |
+| RAM no container (`docker stats`) | **113,0 MiB** | Catálogo lido de `previsoes_teste_app.csv` + inferência `/prever`; limite gratuito do Render: 512 MiB |
