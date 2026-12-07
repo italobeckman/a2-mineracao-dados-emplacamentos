@@ -37,6 +37,7 @@ RESULTADOS_DIR = RAIZ / "pipeline" / "resultados"
 APP_DIR = Path(__file__).resolve().parent
 MODELS_DIR = APP_DIR / "models"
 METADADOS_PATH = MODELS_DIR / "metadados.json"
+VEREDITO_PATH = APP_DIR / "dados" / "veredito_grupo.txt"
 SAIDA_PATH = MODELS_DIR / "metricas.json"
 
 MIN_MESES_ERRO_PROPRIO = 6
@@ -542,6 +543,12 @@ def montar_metricas() -> dict[str, Any]:
                 }
             )
 
+    veredito_grupo = (
+        VEREDITO_PATH.read_text(encoding="utf-8").strip()
+        if VEREDITO_PATH.exists()
+        else ""
+    )
+
     return {
         "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "periodo_teste": f"{df_detalhe['mes'].min()} a {df_detalhe['mes'].max()}",
@@ -570,7 +577,7 @@ def montar_metricas() -> dict[str, Any]:
         },
         "mae_por_modelo": mae_por_modelo,
         "pares_teste": pares_teste,
-        "veredito_grupo": "",
+        "veredito_grupo": veredito_grupo,
     }
 
 

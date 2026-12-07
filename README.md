@@ -88,7 +88,7 @@ O **pipeline manual (Ensemble Optuna)** venceu por obter o menor WMAPE na valida
 
 ### Veredito do grupo
 
-<!-- TODO veredito do grupo -->
+> O modelo é útil: o Ensemble erra cerca de 354 unidades por carro e por mês (WMAPE de 21,6%), 20% menos que repetir o último valor conhecido (27,0%), com diferença confirmada pelo bootstrap. Ele acerta bem as tendências dos carros médios e grandes, mas é conservador nos campeões de venda, cujos picos ele subestima. O PyCaret chegou perto (22,3%), mas o pipeline feito à mão venceu, o que mostra que o ganho veio principalmente do dataset e do pré-processamento, não da escolha do algoritmo.
 
 ---
 
