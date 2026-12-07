@@ -20,6 +20,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from .dados import ALVO, CENARIOS, RESULTADOS, TESTE, VALIDACAO, carregar_painel, dataset_modelagem, separar
+from .dispositivo import DISPOSITIVO
 from .experimento import faixa_volume
 from .metricas import resumo, wmape
 from .modelos import CatBoost
@@ -41,7 +42,7 @@ def lightgbm(p):
 
 def xgboost(p):
     from xgboost import XGBRegressor
-    return com_log(_arvores(XGBRegressor(tree_method="hist", device="cuda", random_state=42, **p)))
+    return com_log(_arvores(XGBRegressor(tree_method="hist", device=DISPOSITIVO, random_state=42, **p)))
 
 
 def random_forest(p):
@@ -136,6 +137,7 @@ def main(familias):
     enquanto CatBoost, LightGBM e Random Forest usam a CPU); cada uma grava seu arquivo.
     """
     optuna.logging.set_verbosity(optuna.logging.WARNING)
+    print(f"Dispositivo detectado: {DISPOSITIVO}", flush=True)
     dados = dataset_modelagem(carregar_painel())
     final = "--final" in familias
     for familia in [f for f in familias if f != "--final"]:

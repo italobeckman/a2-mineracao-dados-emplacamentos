@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+.DS_Store
+*.log
+README.md
+treinar_modelo_app.py
+treinar_modelo_provisorio.py
+gerar_dados_app.py
+gerar_metricas_app.py
+models/modelo_emplacamentos_completo.pkl

@@ -3,6 +3,8 @@
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
+catboost_info/
+logs.log
 
 # backups e rascunhos locais (11 GB)
 historico/
