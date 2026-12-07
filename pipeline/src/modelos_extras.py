@@ -23,6 +23,7 @@ from sklearn.svm import SVR
 from sklearn.tree import DecisionTreeRegressor
 
 from .dados import CATEGORICOS
+from .dispositivo import DISPOSITIVO
 from .modelos import CONTAGENS_PREFIXOS
 
 
@@ -93,7 +94,7 @@ class RedeNeural(BaseEstimator, RegressorMixin):
         import torch
         from torch import nn
         torch.manual_seed(self.semente)
-        self.dispositivo_ = "cuda" if torch.cuda.is_available() else "cpu"
+        self.dispositivo_ = DISPOSITIVO
         num, cat = self._matrizes(X, ajustar=True)
         tamanhos = [len(self.codigos_[c]) + 1 for c in self.codigos_]
         dims = [min(16, (t + 1) // 2) for t in tamanhos]
@@ -176,7 +177,7 @@ def criar(familia, atributos, **p):
         from xgboost import XGBRegressor
         return com_log(make_pipeline(preparo_arvores(atributos), XGBRegressor(
             n_estimators=600, learning_rate=p["taxa"], max_depth=p["profundidade"], subsample=0.85,
-            colsample_bytree=0.85, tree_method="hist", device="cuda", random_state=42)))
+            colsample_bytree=0.85, tree_method="hist", device=DISPOSITIVO, random_state=42)))
     if familia == "LightGBM":
         from lightgbm import LGBMRegressor
         return com_log(make_pipeline(preparo_arvores(atributos), LGBMRegressor(
