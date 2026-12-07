@@ -61,11 +61,30 @@ Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em jan
 
 ### PyCaret × pipeline manual
 
-<!-- TODO etapa 3: tabela comparativa no teste (Último valor, Ridge A/B, CatBoost A/B, ensemble Optuna e modelos do PyCaret, com WMAPE de validação e teste) -->
+Comparação sobre exatamente as mesmas **1.706 previsões do teste** (`out/2025–set/2026`, janela expansível mês a mês), ordenada pela **validação (`set/2024–ago/2025`, n = 1.565)** — detalhes em [`notebook_pycaret/04_pycaret_regressao.ipynb`](notebook_pycaret/04_pycaret_regressao.ipynb) e [`notebook_pycaret/05_comparacao_pycaret_manual.ipynb`](notebook_pycaret/05_comparacao_pycaret_manual.ipynb).
+
+| Modelo | Origem | Cenário | MAE (un.) | RMSE (un.) | WMAPE teste | R² teste | WMAPE val. |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **⭐ Ensemble Optuna (CatBoost + LightGBM + XGBoost)** | **Pipeline manual (Optuna)** | **B** | **353,88** | **740,57** | **21,57%** | **0,9082** | **19,89%** |
+| CatBoost B | Pipeline manual | B | 358,94 | 750,42 | 21,88% | 0,9057 | 20,29% |
+| PyCaret Blend (top 3) B | PyCaret | B | 366,05 | 759,21 | 22,31% | 0,9035 | 20,80% |
+| PyCaret RandomForestRegressor B | PyCaret | B | 364,76 | 760,41 | 22,23% | 0,9032 | 20,90% |
+| Ridge B | Pipeline manual | B | 393,80 | 803,92 | 24,00% | 0,8918 | 21,20% |
+| CatBoost A | Pipeline manual | A | 368,71 | 775,39 | 22,47% | 0,8993 | 21,20% |
+| PyCaret RandomForestRegressor A | PyCaret | A | 373,79 | 783,97 | 22,78% | 0,8971 | 21,42% |
+| Ridge A | Pipeline manual | A | 385,21 | 797,40 | 23,48% | 0,8935 | 21,79% |
+| Último valor | Referência | A | 442,41 | 940,72 | 26,97% | 0,8518 | 24,64% |
+
+![Comparação de WMAPE entre PyCaret e pipeline manual](pipeline/resultados/figuras/pycaret_comparacao_wmape.png)
+
+O **pipeline manual (Ensemble Optuna)** venceu por obter o menor WMAPE na validação (**19,89%** contra **20,80%** do melhor modelo do PyCaret, `PyCaret Blend (top 3) B`) e manter vantagem estatisticamente consistente no teste independente (**21,57%** contra **22,31%**, diferença de −0,74 p.p. para o PyCaret no bootstrap pareado em blocos por mês, **IC 95% de −1,31 a −0,24 p.p.**).
 
 ### Modelo da aplicação
 
-<!-- TODO etapa 3: registrar o modelo escolhido pela validação e suas métricas finais -->
+- **Escolhido (pela validação):** **Ensemble Optuna (CatBoost + LightGBM + XGBoost)**, Cenário B (`depende_pycaret: false`).
+- **Métricas (avaliação mês a mês no Panorama):** WMAPE validação **19,89%**, WMAPE teste **21,57%**, MAE **353,88**, RMSE **740,57**, R² **0,9082** (1.706 previsões).
+- **Artefato `.pkl` da aba Prever:** mesmo Ensemble retreinado até `ago/2025` (`data_corte = 2025-09-30`, 28.450 registros, excluindo `set/2025` para evitar vazamento), obtendo WMAPE **22,23%** e R² **0,9008** no teste como modelo único fixo.
+- **Imagem Docker enxuta:** como o vencedor não usa PyCaret em inferência (apenas nos notebooks) e usa `xgboost-cpu==3.2.0`, a imagem final caiu de **3,21 GB** (955 MB comprimido) para **1,36 GB** (**325 MB** comprimido), consumindo **165–182 MiB** de RAM.
 
 ### Veredito do grupo
 

@@ -22,14 +22,15 @@ app/
 │   ├── painel_app.csv             # Recorte enxuto do painel (2024-01 a 2026-09, ~690 KB)
 │   └── previsoes_teste_app.csv    # Previsões da avaliação mês a mês no teste (1.706 linhas, ~146 KB)
 ├── models/
-│   ├── modelo_emplacamentos.pkl   # Modelo serializado (atualmente provisório)
-│   ├── metadados.json             # Contrato de atributos, nome do modelo e métricas
-│   └── metricas.json              # Métricas do teste, faixas de porte e pares previsto × real (~190 KB)
-├── gerar_dados_app.py             # Script que gera app/dados/painel_app.csv a partir do painel completo
-├── gerar_metricas_app.py          # Script que monta app/models/metricas.json a partir de pipeline/resultados/
-├── treinar_modelo_provisorio.py   # Treina o modelo provisório (scikit-learn) para desenvolvimento
-├── requirements.txt               # Dependências fixadas de inferência (compatíveis com PyCaret 3.3.2)
-├── Dockerfile                     # Imagem Python 3.11-slim preparada para execução local e Render
+│   ├── modelo_emplacamentos.pkl           # Ensemble definitivo treinado até ago/2025 (5,60 MB; vai na imagem)
+│   ├── modelo_emplacamentos_completo.pkl  # Mesmo Ensemble treinado até set/2026 (5,65 MB; fora da imagem)
+│   ├── metadados.json                     # Contrato de atributos, hiperparâmetros, métricas e decisão final
+│   └── metricas.json                      # Métricas do teste (inclui PyCaret), faixas de porte e scatter (~194 KB)
+├── gerar_dados_app.py                     # Gera app/dados/painel_app.csv e app/dados/previsoes_teste_app.csv
+├── gerar_metricas_app.py                  # Monta app/models/metricas.json a partir de pipeline/resultados/
+├── treinar_modelo_app.py                  # Treina o Ensemble definitivo até ago/2025 (corte 2025-09-30)
+├── requirements.txt                       # Dependências enxutas de inferência (sem PyCaret, com xgboost-cpu)
+├── Dockerfile                             # Imagem Python 3.11-slim preparada para execução local e Render
 └── .dockerignore
 ```
 
@@ -58,15 +59,19 @@ Se você já criou o ambiente PyCaret do repositório (`.venv-pycaret311` com `r
 
 Acesse `http://localhost:8000` (interface web) ou `http://localhost:8000/docs` (Swagger).
 
-### Regenerar dados, métricas e modelo provisório
+### Regenerar dados, métricas e modelo do app
 
 A partir da raiz do repositório (requer `dados_autoo/painel/painel_reconstrucao.csv` e `pipeline/resultados/`):
 
 ```bash
-python app/gerar_dados_app.py
-python app/treinar_modelo_provisorio.py
+python app/treinar_modelo_app.py
 python app/gerar_metricas_app.py
+python app/gerar_dados_app.py
 ```
+
+### Modelo completo para meses futuros (`modelo_emplacamentos_completo.pkl`)
+
+O arquivo `app/models/modelo_emplacamentos_completo.pkl` (treinado sobre os **30.286** registros até `set/2026` no notebook 05) fica versionado fora da imagem Docker (listado em `app/.dockerignore`). Ele **não** é usado na avaliação do teste `out/2025–set/2026` para evitar vazamento dentro da amostra; destina-se a prever meses futuros (`out/2026` em diante) quando o painel completo for regerado pelos scripts em `scripts/`.
 
 ## Como rodar em Docker
 
@@ -135,13 +140,15 @@ curl -X POST http://localhost:8000/prever \
   -d '{"marca":"Volkswagen","modelo_base":"Polo","mes":"2026-06"}'
 ```
 
-## Medições (modelo provisório)
+## Medições (modelo definitivo — imagem enxuta)
 
 | Item | Valor medido | Observação |
 |---|---|---|
 | `app/dados/painel_app.csv` | **689,6 KB** (4.416 linhas) | Recorte elegível de `2024-01` a `2026-09` (original completo: 70 MB) |
 | `app/dados/previsoes_teste_app.csv` | **146,2 KB** (1.706 linhas) | Avaliação mês a mês no teste (`WMAPE = 21,57%`, paridade exata com `metricas.json`) |
-| `app/models/metricas.json` | **189,9 KB** | 23 modelos na tabela, 4 faixas de porte, 176 modelos com MAE, 1.706 pares previsto × real |
-| `app/models/modelo_emplacamentos.pkl` | **873,6 KB** | `HistGradientBoostingRegressor` + `OneHotEncoder` + `log1p` (treino até `2025-08`, corte `2025-09-30`) |
-| Imagem `matheusnardi/emplacamentos-veiculos:dev` | **3,21 GB** em disco (**955 MB** comprimido) | Inclui `pycaret==3.3.2`, `catboost==1.2.10`, `xgboost==3.2.0` e `lightgbm==4.7.0` |
-| RAM no container (`docker stats`) | **113,0 MiB** | Catálogo lido de `previsoes_teste_app.csv` + inferência `/prever`; limite gratuito do Render: 512 MiB |
+| `app/models/metricas.json` | **193,6 KB** | 26 modelos (inclui PyCaret), 4 faixas de porte com P80 e viés, 176 modelos com MAE, 1.706 pares |
+| `app/models/modelo_emplacamentos.pkl` | **5,60 MB** | `Ensemble Optuna (CatBoost + LightGBM + XGBoost)` treinado até `2025-08` (corte `2025-09-30`) |
+| `app/models/modelo_emplacamentos_completo.pkl` | **5,65 MB** | Mesmo Ensemble treinado até `2026-09` (**fora da imagem Docker**, para meses futuros) |
+| Imagem `matheusnardi/emplacamentos-veiculos:dev` | **1,36 GB** em disco (**325 MB** comprimido) | Antes com PyCaret + XGBoost/NVIDIA: 3,21 GB / 955 MB comprimido (**−58% disco, −66% comprimido**) |
+| RAM em repouso (`docker stats`) | **165,1 MiB** | Limite do plano gratuito do Render: 512 MiB |
+| RAM após previsões (`docker stats`) | **182,3 MiB** | Inferência validada com diferença `0,0` frente ao ambiente local |
