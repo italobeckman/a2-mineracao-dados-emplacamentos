@@ -41,6 +41,7 @@ app/
 ├── gerar_metricas_app.py                  # Monta app/models/metricas.json a partir de pipeline/resultados/
 ├── gerar_importancia_app.py               # Gera app/models/importancia.json (SHAP no teste)
 ├── gerar_previsao_futura.py               # Atributos e modelos de out/nov 2026
+├── validar_app.py                         # Validação ponta a ponta contra o app no ar
 ├── treinar_modelo_app.py                  # Treina o Ensemble definitivo até ago/2025 (corte 2025-09-30)
 ├── requirements.txt                       # Dependências enxutas de inferência (sem PyCaret, com xgboost-cpu)
 ├── Dockerfile                             # Imagem Python 3.11-slim preparada para execução local e Render
@@ -136,6 +137,16 @@ O backend é agnóstico à biblioteca usada no treino e depende **apenas** de do
 docker build -t matheusnardi/emplacamentos-veiculos:latest app/
 docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos-veiculos:latest
 ```
+
+## Validar o app
+
+Com o app no ar (local ou Docker), na raiz do repositório:
+
+```bash
+python app/validar_app.py http://localhost:8000 .
+```
+
+São 29 checagens: rotas, Panorama igual a `app/dados/previsoes_teste_app.csv` (1.706 linhas, WMAPE 21,57%), previsões conhecidas, meses futuros, recusas 422/404 e 54 consultas simultâneas. Em 07/12/2026, na imagem montada de um clone limpo da branch `dev`, passaram as 29, com pico de 328 MiB num container limitado a 512 MiB.
 
 ## Rotas da API
 
