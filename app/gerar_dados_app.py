@@ -1,8 +1,8 @@
 """Gera os recortes de dados usados pela aplicação web Emplacamotors:
 
-1. `app/dados/painel_app.csv`: recorte enxuto do painel completo (`elegivel == 1` a
-   partir de 2024-01), usado na aba Prever para os atributos do corte e para o gráfico
-   da série histórica real.
+1. `app/dados/painel_app.csv`: recorte enxuto do painel completo a partir de 2024-01:
+   linhas elegíveis (atributos do corte para a aba Prever) e linhas não elegíveis com
+   venda publicada (só para o gráfico da série histórica). A coluna `elegivel` separa as duas.
 2. `app/dados/previsoes_teste_app.csv`: previsões da avaliação mês a mês (janela
    expansível em `out/2025–set/2026`) do modelo de referência da aplicação, usado no
    Panorama para garantir paridade exata com a aba Métricas (mesmo modelo, mesmas
@@ -38,9 +38,11 @@ MODELO_MANUAL_PADRAO = "Ensemble (CatBoost + LightGBM + XGBoost)"
 def gerar_painel_app(mes_inicio: str = "2024-01", saida: Path = SAIDA_PAINEL_PADRAO) -> Path:
     """Recorta o painel completo e salva o CSV enxuto da aplicação."""
     painel = carregar_painel()
-    colunas = ["mes"] + list(CENARIOS["B"]) + [ALVO]
+    colunas = ["mes"] + list(CENARIOS["B"]) + [ALVO, "elegivel"]
 
-    filtro = (painel["elegivel"] == 1) & (painel["mes"] >= mes_inicio)
+    # Elegíveis (para previsão) e também meses não elegíveis com venda publicada, só para
+    # desenhar a série histórica de carros que acabaram de entrar na seleção.
+    filtro = (painel["mes"] >= mes_inicio) & ((painel["elegivel"] == 1) | painel[ALVO].notna())
     recorte = painel.loc[filtro, colunas].copy()
 
     for col in CATEGORICOS:

@@ -1,0 +1,5 @@
+Highcharts 13.1.1 (npm: highcharts@13.1.1, integridade sha512 conferida em 07/12/2026).
+Arquivos sem alterações: highcharts.js e, de modules/, accessibility.js, exporting.js,
+offline-exporting.js, export-data.js e treemap.js.
+Licença: proprietária da Highsoft AS; uso gratuito para trabalho acadêmico/educacional
+(https://www.highcharts.com/education/). Uso comercial exige licença paga.

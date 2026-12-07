@@ -21,7 +21,7 @@ from joblib import Parallel, delayed
 
 from .dados import ALVO, CENARIOS, RESULTADOS, TESTE, VALIDACAO, carregar_painel, dataset_modelagem, separar
 from .dispositivo import DISPOSITIVO
-from .experimento import faixa_volume
+from .experimento import faixa_volume, volume_no_corte
 from .metricas import resumo, wmape
 from .modelos import CatBoost
 from .modelos_extras import com_log, preparo_arvores
@@ -168,7 +168,7 @@ def main(familias):
         val = pd.concat([val, ensemble(val, membros)], ignore_index=True)
         tes = pd.concat([tes, ensemble(tes, membros)], ignore_index=True)
 
-    tes["faixa_volume"] = faixa_volume(tes[ALVO])
+    tes["faixa_volume"] = faixa_volume(volume_no_corte(tes, dados))
     val.to_csv(RESULTADOS / "ajuste_previsoes_validacao.csv", index=False)
     tes.to_csv(RESULTADOS / "ajuste_previsoes_teste.csv", index=False)
     tabela = resumo(tes, "familia").merge(

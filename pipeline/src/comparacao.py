@@ -15,7 +15,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from .dados import ALVO, CENARIOS, RESULTADOS, TESTE, VALIDACAO, carregar_painel, dataset_modelagem, separar
-from .experimento import faixa_volume
+from .experimento import faixa_volume, volume_no_corte
 from .metricas import resumo
 from .modelos_extras import GPU, GRADES, criar
 
@@ -75,7 +75,7 @@ def main():
     val_principal = val_principal.groupby("familia", sort=False).head(1)
 
     todos = pd.concat([teste, principal[teste.columns.intersection(principal.columns)]], ignore_index=True)
-    todos["faixa_volume"] = faixa_volume(todos[ALVO])
+    todos["faixa_volume"] = faixa_volume(volume_no_corte(todos, dados))
     todos.to_csv(RESULTADOS / "comparacao_previsoes_teste.csv", index=False)
 
     metricas = resumo(todos, "familia")

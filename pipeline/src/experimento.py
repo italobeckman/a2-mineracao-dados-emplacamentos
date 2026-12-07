@@ -56,8 +56,24 @@ def rodar(dados, meses, tarefas, n_jobs=8):
 
 
 def faixa_volume(unidades):
+    """Faixa de porte a partir de um volume mensal (use `volume_no_corte`, nunca o alvo)."""
     return pd.cut(unidades, [0, 300, 1000, 3000, 10000, float("inf")],
                   labels=["até 300", "301–1.000", "1.001–3.000", "3.001–10.000", "acima de 10.000"])
+
+
+def volume_no_corte(previsoes, dados):
+    """Média mensal de t-7 a t-2 conhecida no corte de cada linha (`unidades_media_6m`).
+
+    Agrupar o erro pelo próprio valor real do mês cria um viés artificial: as linhas de venda
+    alta caem nas faixas de cima e parecem subestimadas, as de venda baixa parecem
+    superestimadas. A faixa usa só o que se sabia no corte.
+    """
+    chave = ["mes", "marca", "modelo_base"]
+    ref = dados[chave + ["unidades_media_6m"]].astype({"marca": str, "modelo_base": str})
+    junto = previsoes[chave].astype({"marca": str, "modelo_base": str}).merge(ref, on=chave, how="left")
+    if junto["unidades_media_6m"].isna().any():
+        raise ValueError("Linhas de previsão sem unidades_media_6m no dataset.")
+    return junto["unidades_media_6m"].to_numpy()
 
 
 def main():
@@ -85,7 +101,7 @@ def main():
 
     # 3. Teste: os 12 meses finais, usados uma única vez com os modelos escolhidos.
     teste = rodar(dados, TESTE, finais)
-    teste["faixa_volume"] = faixa_volume(teste[ALVO])
+    teste["faixa_volume"] = faixa_volume(volume_no_corte(teste, dados))
     teste.to_csv(RESULTADOS / "previsoes_teste.csv", index=False)
     resumo(teste, ["familia", "cenario"]).to_csv(RESULTADOS / "metricas_teste.csv", index=False)
     resumo(teste, ["familia", "cenario", "mes"]).to_csv(RESULTADOS / "metricas_teste_por_mes.csv", index=False)

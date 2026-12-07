@@ -3,12 +3,15 @@
 O frontend (aba Métricas) e o backend (cálculo do erro típico nos cards do Panorama
 e na aba Prever) consomem exclusivamente este JSON — nenhum número fica fixo no HTML.
 
-Faixas de porte adotadas (definidas pela distribuição real dos 176 modelos no teste
-out/2025–set/2026):
-- Pequeno:     até 300 un./mês        (83 modelos, 724 obs.)
-- Médio-baixo: 301 a 1.000 un./mês    (31 modelos, 323 obs.)
-- Médio-alto:  1.001 a 3.000 un./mês  (30 modelos, 314 obs.)
-- Grande:      acima de 3.000 un./mês (32 modelos, 345 obs.)
+Faixas de porte adotadas. A faixa de cada linha usa o volume conhecido no corte
+(`unidades_media_6m`, média de t-7 a t-2), e não o valor real do mês: agrupar pelo
+próprio alvo cria viés artificial (as linhas de real alto ficam, por construção,
+"subestimadas" e as de real baixo "superestimadas"). É o mesmo critério que o backend
+usa para escolher a faixa do erro típico. Contagens no teste out/2025–set/2026:
+- Pequeno:     até 300 un./mês        (92 modelos, 748 obs.)
+- Médio-baixo: 301 a 1.000 un./mês    (27 modelos, 308 obs.)
+- Médio-alto:  1.001 a 3.000 un./mês  (28 modelos, 325 obs.)
+- Grande:      acima de 3.000 un./mês (29 modelos, 325 obs.)
 
 Justificativa: mantém os três primeiros cortes do `pipeline/src/experimento.py` e
 unifica `3.001–10.000` com `acima de 10.000`, pois apenas 1 modelo tem média mensal
@@ -38,6 +41,7 @@ APP_DIR = Path(__file__).resolve().parent
 MODELS_DIR = APP_DIR / "models"
 METADADOS_PATH = MODELS_DIR / "metadados.json"
 VEREDITO_PATH = APP_DIR / "dados" / "veredito_grupo.txt"
+PAINEL_APP_PATH = APP_DIR / "dados" / "painel_app.csv"
 SAIDA_PATH = MODELS_DIR / "metricas.json"
 
 MIN_MESES_ERRO_PROPRIO = 6
@@ -433,6 +437,14 @@ def montar_metricas() -> dict[str, Any]:
     df_detalhe["previsto"] = np.clip(df_detalhe["previsto"].astype(float), 0.0, None)
     df_detalhe["erro_abs"] = (df_detalhe["unidades"] - df_detalhe["previsto"]).abs()
 
+    # Volume conhecido no corte (as-of) para classificar a faixa de porte sem usar o alvo
+    painel_app = pd.read_csv(PAINEL_APP_PATH, usecols=["mes", "marca", "modelo_base", "unidades_media_6m"])
+    for col in ("mes", "marca", "modelo_base"):
+        painel_app[col] = painel_app[col].astype(str).str.strip()
+    df_detalhe = df_detalhe.merge(painel_app, on=["mes", "marca", "modelo_base"], how="left", validate="one_to_one")
+    if df_detalhe["unidades_media_6m"].isna().any():
+        raise RuntimeError("Linhas do teste sem `unidades_media_6m` em painel_app.csv.")
+
     # Pares previsto × real para o gráfico scatter
     pares_teste = [
         {
@@ -452,6 +464,7 @@ def montar_metricas() -> dict[str, Any]:
             meses_teste=("mes", "count"),
             media_real=("unidades", "mean"),
             mae=("erro_abs", "mean"),
+            media_6m_corte=("unidades_media_6m", "mean"),
             soma_erro=("erro_abs", "sum"),
             soma_real=("unidades", "sum"),
         )
@@ -461,7 +474,7 @@ def montar_metricas() -> dict[str, Any]:
 
     mae_por_modelo: dict[str, dict[str, Any]] = {}
     for r in por_modelo_df.itertuples(index=False):
-        cod_faixa, nome_faixa = classificar_faixa_porte(float(r.media_real))
+        cod_faixa, nome_faixa = classificar_faixa_porte(float(r.media_6m_corte))
         chave = f"{r.marca}|{r.modelo_base}"
         mae_por_modelo[chave] = {
             "marca": str(r.marca),
@@ -476,8 +489,8 @@ def montar_metricas() -> dict[str, Any]:
 
     # Faixas de porte (4 faixas equilibradas, documentadas no cabeçalho)
     faixas_porte: list[dict[str, Any]] = []
-    faixa_linha = df_detalhe["unidades"].apply(lambda v: classificar_faixa_porte(float(v))[0])
-    faixa_modelo = por_modelo_df["media_real"].apply(lambda v: classificar_faixa_porte(float(v))[0])
+    faixa_linha = df_detalhe["unidades_media_6m"].apply(lambda v: classificar_faixa_porte(float(v))[0])
+    faixa_modelo = por_modelo_df["media_6m_corte"].apply(lambda v: classificar_faixa_porte(float(v))[0])
 
     for codigo, nome, minimo, maximo in FAIXAS_PORTE_DEF:
         sub_l = df_detalhe[faixa_linha == codigo]

@@ -1,0 +1,164 @@
+{
+  "gerado_em": "2026-12-07T18:01:15+00:00",
+  "modelo": "Ensemble Optuna (CatBoost + LightGBM + XGBoost)",
+  "metodo": "Média do |SHAP| (TreeSHAP nativo do CatBoost, LightGBM e XGBoost, média dos três) na escala log1p, sobre as previsões do modelo do app no teste.",
+  "periodo": "2025-10 a 2026-09",
+  "n": 1706,
+  "atributos": [
+    {
+      "atributo": "unidades_t2",
+      "media_abs_shap_log": 0.62183,
+      "efeito_tipico_pct": 86.23,
+      "participacao_pct": 36.62,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "unidades_ultimo_disponivel",
+      "media_abs_shap_log": 0.4602,
+      "efeito_tipico_pct": 58.44,
+      "participacao_pct": 27.1,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "unidades_media_3m",
+      "media_abs_shap_log": 0.13287,
+      "efeito_tipico_pct": 14.21,
+      "participacao_pct": 7.82,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "unidades_media_6m",
+      "media_abs_shap_log": 0.07357,
+      "efeito_tipico_pct": 7.63,
+      "participacao_pct": 4.33,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "participacao_recente",
+      "media_abs_shap_log": 0.06885,
+      "efeito_tipico_pct": 7.13,
+      "participacao_pct": 4.05,
+      "grupo": "Mercado"
+    },
+    {
+      "atributo": "mes_do_ano",
+      "media_abs_shap_log": 0.0498,
+      "efeito_tipico_pct": 5.11,
+      "participacao_pct": 2.93,
+      "grupo": "Calendário"
+    },
+    {
+      "atributo": "unidades_sazonal_t12",
+      "media_abs_shap_log": 0.0483,
+      "efeito_tipico_pct": 4.95,
+      "participacao_pct": 2.84,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "modelo_base",
+      "media_abs_shap_log": 0.04659,
+      "efeito_tipico_pct": 4.77,
+      "participacao_pct": 2.74,
+      "grupo": "Identificação"
+    },
+    {
+      "atributo": "unidades_soma_6m",
+      "media_abs_shap_log": 0.04229,
+      "efeito_tipico_pct": 4.32,
+      "participacao_pct": 2.49,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "desocupacao",
+      "media_abs_shap_log": 0.03258,
+      "efeito_tipico_pct": 3.31,
+      "participacao_pct": 1.92,
+      "grupo": "Socioeconômicos"
+    },
+    {
+      "atributo": "renda",
+      "media_abs_shap_log": 0.0256,
+      "efeito_tipico_pct": 2.59,
+      "participacao_pct": 1.51,
+      "grupo": "Socioeconômicos"
+    },
+    {
+      "atributo": "marca",
+      "media_abs_shap_log": 0.02034,
+      "efeito_tipico_pct": 2.05,
+      "participacao_pct": 1.2,
+      "grupo": "Identificação"
+    },
+    {
+      "atributo": "unidades_t3",
+      "media_abs_shap_log": 0.01876,
+      "efeito_tipico_pct": 1.89,
+      "participacao_pct": 1.1,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "mercado_total_ultimo_disponivel",
+      "media_abs_shap_log": 0.01724,
+      "efeito_tipico_pct": 1.74,
+      "participacao_pct": 1.02,
+      "grupo": "Mercado"
+    },
+    {
+      "atributo": "mercado_total_media_3m",
+      "media_abs_shap_log": 0.01266,
+      "efeito_tipico_pct": 1.27,
+      "participacao_pct": 0.75,
+      "grupo": "Mercado"
+    },
+    {
+      "atributo": "mercado_total_sazonal_t12",
+      "media_abs_shap_log": 0.0116,
+      "efeito_tipico_pct": 1.17,
+      "participacao_pct": 0.68,
+      "grupo": "Mercado"
+    },
+    {
+      "atributo": "n_meses_hist_6m",
+      "media_abs_shap_log": 0.008,
+      "efeito_tipico_pct": 0.8,
+      "participacao_pct": 0.47,
+      "grupo": "Histórico do modelo"
+    },
+    {
+      "atributo": "juros",
+      "media_abs_shap_log": 0.00714,
+      "efeito_tipico_pct": 0.72,
+      "participacao_pct": 0.42,
+      "grupo": "Socioeconômicos"
+    },
+    {
+      "atributo": "defasagem_ultimo_disponivel",
+      "media_abs_shap_log": 0.0,
+      "efeito_tipico_pct": 0.0,
+      "participacao_pct": 0.0,
+      "grupo": "Histórico do modelo"
+    }
+  ],
+  "grupos": [
+    {
+      "grupo": "Histórico do modelo",
+      "participacao_pct": 82.77
+    },
+    {
+      "grupo": "Mercado",
+      "participacao_pct": 6.5
+    },
+    {
+      "grupo": "Identificação",
+      "participacao_pct": 3.94
+    },
+    {
+      "grupo": "Socioeconômicos",
+      "participacao_pct": 3.85
+    },
+    {
+      "grupo": "Calendário",
+      "participacao_pct": 2.93
+    }
+  ]
+}
