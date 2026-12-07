@@ -1,0 +1,244 @@
+{
+  "cenario_principal": "B",
+  "melhor_pycaret_B": {
+    "familia": "PyCaret Blend (top 3)",
+    "classe": "VotingRegressor",
+    "params": {
+      "estimators": "list",
+      "n_jobs": 4,
+      "verbose": false,
+      "weights": null
+    },
+    "membros_blend": [
+      {
+        "classe": "ExtraTreesRegressor",
+        "params": {
+          "bootstrap": false,
+          "ccp_alpha": 0.0,
+          "criterion": "squared_error",
+          "max_depth": 24,
+          "max_features": 0.5,
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 4,
+          "min_samples_split": 5,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 250,
+          "n_jobs": 4,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      {
+        "classe": "LGBMRegressor",
+        "params": {
+          "boosting_type": "gbdt",
+          "class_weight": null,
+          "colsample_bytree": 1.0,
+          "importance_type": "split",
+          "learning_rate": 0.2,
+          "max_depth": -1,
+          "min_child_samples": "int64",
+          "min_child_weight": 0.001,
+          "min_split_gain": 0.6,
+          "n_estimators": "int64",
+          "n_jobs": 4,
+          "num_leaves": 30,
+          "objective": null,
+          "random_state": 42,
+          "reg_alpha": 0.001,
+          "reg_lambda": 5,
+          "subsample": 1.0,
+          "subsample_for_bin": 200000,
+          "subsample_freq": 0,
+          "feature_fraction": 0.8,
+          "bagging_freq": 3,
+          "bagging_fraction": 0.8
+        }
+      },
+      {
+        "classe": "RandomForestRegressor",
+        "params": {
+          "bootstrap": true,
+          "ccp_alpha": 0.0,
+          "criterion": "squared_error",
+          "max_depth": 20,
+          "max_features": "sqrt",
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 4,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 300,
+          "n_jobs": 4,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    ],
+    "validacao_expansivel": {
+      "familia": "PyCaret Blend (top 3)",
+      "cenario": "B",
+      "n": 1565.0,
+      "MAE": 329.90915085153136,
+      "RMSE": 648.2409148471971,
+      "WMAPE_%": 20.795661497137935,
+      "R2": 0.9266019118492791
+    },
+    "teste_expansivel": {
+      "familia": "PyCaret Blend (top 3)",
+      "cenario": "B",
+      "n": 1706.0,
+      "MAE": 366.04712004255947,
+      "RMSE": 759.2076422028179,
+      "WMAPE_%": 22.311812194700927,
+      "R2": 0.903474666131275
+    }
+  },
+  "melhor_individual_B": {
+    "familia": "PyCaret RandomForestRegressor",
+    "classe": "RandomForestRegressor",
+    "params": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": 20,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 4,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "validacao_expansivel": {
+      "familia": "PyCaret RandomForestRegressor",
+      "cenario": "B",
+      "n": 1565.0,
+      "MAE": 331.6031637598513,
+      "RMSE": 654.2170972143064,
+      "WMAPE_%": 20.902442769867946,
+      "R2": 0.9252423485155316
+    },
+    "teste_expansivel": {
+      "familia": "PyCaret RandomForestRegressor",
+      "cenario": "B",
+      "n": 1706.0,
+      "MAE": 364.76211340618516,
+      "RMSE": 760.4072760009612,
+      "WMAPE_%": 22.233486686399175,
+      "R2": 0.9031693832782761
+    }
+  },
+  "melhor_pycaret_A": {
+    "familia": "PyCaret RandomForestRegressor",
+    "classe": "RandomForestRegressor",
+    "validacao_expansivel": {
+      "familia": "PyCaret RandomForestRegressor",
+      "cenario": "A",
+      "n": 1565.0,
+      "MAE": 339.85921254972556,
+      "RMSE": 674.9742052831571,
+      "WMAPE_%": 21.42285875558683,
+      "R2": 0.9204232455306185
+    },
+    "teste_expansivel": {
+      "familia": "PyCaret RandomForestRegressor",
+      "cenario": "A",
+      "n": 1706.0,
+      "MAE": 373.7885497038308,
+      "RMSE": 783.9682096863289,
+      "WMAPE_%": 22.783678561797853,
+      "R2": 0.8970759008010717
+    }
+  },
+  "validacao_holdout_B": [
+    {
+      "candidato": "PyCaret RandomForestRegressor (base)",
+      "WMAPE_holdout_%": 20.993130351563032,
+      "MAE_holdout": 333.04186110900383,
+      "RMSE_holdout": 647.666829429554,
+      "R2_holdout": 0.9267318577161838
+    },
+    {
+      "candidato": "PyCaret RandomForestRegressor (ajustado)",
+      "WMAPE_holdout_%": 21.092507617382466,
+      "MAE_holdout": 334.618414438887,
+      "RMSE_holdout": 661.0536343196577,
+      "R2_holdout": 0.923671757165315
+    },
+    {
+      "candidato": "PyCaret Blend (top 3 ajustados)",
+      "WMAPE_holdout_%": 21.104654600999158,
+      "MAE_holdout": 334.81111814542413,
+      "RMSE_holdout": 662.5096878590958,
+      "R2_holdout": 0.9233351417983819
+    },
+    {
+      "candidato": "PyCaret ExtraTreesRegressor (ajustado)",
+      "WMAPE_holdout_%": 21.177300367507154,
+      "MAE_holdout": 335.96359425900727,
+      "RMSE_holdout": 665.0907229058663,
+      "R2_holdout": 0.9227366294020838
+    },
+    {
+      "candidato": "PyCaret ExtraTreesRegressor (base)",
+      "WMAPE_holdout_%": 21.195827666802842,
+      "MAE_holdout": 336.25751737268433,
+      "RMSE_holdout": 661.36328808184,
+      "R2_holdout": 0.9236002323691073
+    },
+    {
+      "candidato": "PyCaret LGBMRegressor (base)",
+      "WMAPE_holdout_%": 21.42436689695125,
+      "MAE_holdout": 339.8831381958017,
+      "RMSE_holdout": 674.5581563291008,
+      "R2_holdout": 0.9205213163057666
+    },
+    {
+      "candidato": "PyCaret LGBMRegressor (ajustado)",
+      "WMAPE_holdout_%": 21.54954697039161,
+      "MAE_holdout": 341.8690356743659,
+      "RMSE_holdout": 682.2951305345752,
+      "R2_holdout": 0.918687668555035
+    }
+  ],
+  "top3_compare_B": [
+    "ExtraTreesRegressor",
+    "LGBMRegressor",
+    "RandomForestRegressor"
+  ],
+  "tempos_s": {
+    "compare_models_B": 128.4,
+    "tune_e_blend_B": 582.4,
+    "validacao_expansivel_B": 427.7,
+    "teste_expansivel_B": 383.9,
+    "cenario_A_total": 811.3,
+    "notebook_total": 2352.7
+  },
+  "versoes": {
+    "python": "3.11.16",
+    "pycaret": "3.3.2",
+    "pandas": "2.1.4",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "catboost": "1.2.10",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  }
+}
