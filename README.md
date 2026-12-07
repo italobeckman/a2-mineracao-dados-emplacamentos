@@ -1,208 +1,189 @@
-# Previsão de Emplacamentos de Veículos — A2 (Grupo 2)
+<div align="center">
 
-Previsão dos emplacamentos mensais de veículos leves novos no Brasil, por modelo-base, para o mês seguinte, combinando séries históricas do AUTOO com indicadores macroeconômicos do Banco Central (SGS 25471) e do IBGE (PNAD Contínua), com aplicação web em FastAPI e container Docker.
+# 🚗 Emplacamotors
 
-**Grupo 2:** Matheus, Ítalo, Alêcson e Gustavo · **Tarefa:** Regressão supervisionada
+**Previsão de emplacamentos de veículos leves no Brasil, modelo a modelo**
 
-- **Docker Hub:** https://hub.docker.com/r/matheusnardi/emplacamentos-veiculos (`matheusnardi/emplacamentos-veiculos`)
-- **Aplicação online (Render):** <!-- TODO: link do Render -->
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PyCaret](https://img.shields.io/badge/PyCaret-3.3.2-1F77B4?logo=python&logoColor=white)
+![CatBoost](https://img.shields.io/badge/CatBoost-1.2.10-FFCC00?logo=python&logoColor=black)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4.2-F7931E?logo=scikitlearn&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.165.2-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-container-2496ED?logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/Render-deploy-46E3B7?logo=render&logoColor=white)
+
+[Resultados](#resultados) · [Demo](#demo) · [Como funciona](#como-funciona) · [Como rodar](#como-rodar)
+
+**Docker Hub:** [matheusnardi/emplacamentos-veiculos](https://hub.docker.com/r/matheusnardi/emplacamentos-veiculos) · **App online (Render):** <!-- TODO etapa 7: link do Render -->
+
+<br />
+
+<img src="prints/2_resultado.png" alt="Tela principal do Emplacamotors mostrando previsão de emplacamentos, comparação com o valor real e gráfico histórico" width="900" />
+
+</div>
 
 ---
 
-## A aplicação
+## 💡 O projeto
 
-O usuário escolhe **Marca → Modelo → Mês-alvo**; o backend recupera no painel os atributos disponíveis no corte do mês anterior (sem vazamento temporal), calcula a previsão e exibe o comparativo com o valor real e o histórico mensal de emplacamentos.
+Montadoras, concessionárias e analistas do setor automotivo acompanham mês a mês o ritmo de emplacamentos de cada modelo no Brasil. O **Emplacamotors** modela essa série como um problema de regressão supervisionada, estimando as unidades emplacadas de cada modelo-base no mês seguinte a partir apenas do que já havia sido publicado até o fechamento do mês anterior.
 
-| Seleção (Marca → Modelo → Mês) | Resultado e histórico com Chart.js |
+| Pergunta | Resposta |
 |---|---|
-| ![Tela de seleção de marca, modelo e mês](prints/1_selecao.png) | ![Tela de resultado com previsão, erro e histórico](prints/2_resultado.png) |
-
-*Esquerda: selects encadeados carregados via API (`/marcas`, `/modelos`, `/meses`). Direita: cartão com previsto, real, erro absoluto/percentual e gráfico do histórico de emplacamentos com o ponto previsto.*
-
-### Evidências de container e deploy
-
-<!-- TODO: adicionar prints da etapa 7 — prints/docker_terminal.png, prints/docker_hub.png e prints/render.png -->
+| **O que prevê?** | Emplacamentos mensais (`unidades`) por par `(marca, modelo_base)` de veículos leves novos no Brasil |
+| **Com quais dados?** | Histórico de emplacamentos (AUTOO), taxa de juros de financiamento (BCB SGS 25471) e renda/desocupação (IBGE PNAD Contínua) |
+| **Para quê?** | Comparar abordagens de regressão temporal (pipeline manual e PyCaret) e disponibilizar a inferência numa aplicação web em container |
+| **Até quando?** | Painel de jan/2008 a set/2026; teste externo avaliado uma única vez em out/2025–set/2026 |
 
 ---
 
-## O problema e o dataset
+<a id="resultados"></a>
+## 📊 Resultados
 
-- **Alvo (`unidades`):** número de emplacamentos mensais por `(mes, marca, modelo_base)` de veículos leves novos no Brasil.
-- **Fontes:**
-  - **AUTOO:** emplacamentos mensais por modelo-base (jan/2008 a set/2026: 225 meses, 778 séries conciliadas, 766 com volume positivo; conferência com Fenabrave em 16 meses apresenta WMAPE de 0,136%).
-  - **Banco Central (SGS 25471):** taxa média de juros do financiamento de veículos (% a.m.).
-  - **IBGE (PNAD Contínua):** variação em 12 meses do rendimento médio real (%) e taxa de desocupação (%).
-- **Regra de corte *as-of* (sem vazamento temporal):** todos os atributos de um mês-alvo usam apenas dados publicados até o último dia do mês anterior (`data_corte`). Na avaliação em janela expansível mês a mês, o treino contém exclusivamente meses cujo alvo já havia sido publicado na `data_corte`.
-- **Elegibilidade:** entram na modelagem modelos que venderam recentemente e possuem histórico mínimo (pelo menos 3 meses com dado e 300 unidades somadas nos 6 meses anteriores), regra calculada apenas com informações disponíveis no corte.
-- **Números do dataset de modelagem** ([`dados_autoo/painel/painel_reconstrucao.csv`](dados_autoo/painel/painel_reconstrucao.csv), filtrado por `elegivel == 1` e `unidades` preenchido):
-  - **30.286 registros**, **427 modelos-base**, **53 marcas**, **221 meses-alvo** (mai/2008–set/2026).
-  - Com renda e desocupação preenchidas: **17.591 registros** (abr/2015–set/2026).
-  - **Validação (escolha de modelos e hiperparâmetros):** set/2024–ago/2025 (**1.565** registros).
-  - **Teste (avaliação final, usado uma única vez):** out/2025–set/2026 (**1.706** registros observados, cobrindo 95,2% a 98,3% do mercado). Set/2025 fica fora da validação para evitar vazamento sobre out/2025.
+Avaliação no **teste externo (out/2025–set/2026, 1.706 previsões)**, em janela expansível mês a mês, sem usar o teste na escolha de hiperparâmetros. Os detalhes estatísticos estão no [relatório técnico](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf) e nos notebooks em [`pipeline/notebooks/`](pipeline/notebooks/).
 
-### Os 19 atributos (por grupo)
-
-Definidos em [`pipeline/src/dados.py`](pipeline/src/dados.py). O **Cenário A** utiliza os 16 primeiros atributos (sem indicadores socioeconômicos) e o **Cenário B** utiliza todos os 19.
-
-| Grupo | Qtd. | Atributos | Descrição resumida |
-|---|---:|---|---|
-| **Identificação** | 2 | `marca`, `modelo_base` | Fabricante e modelo-base conciliado (categóricos) |
-| **Calendário** | 1 | `mes_do_ano` | Mês do calendário (1 a 12) |
-| **Histórico do modelo** | 9 | `unidades_ultimo_disponivel`, `defasagem_ultimo_disponivel`, `unidades_t2`, `unidades_t3`, `unidades_sazonal_t12`, `unidades_media_3m`, `unidades_media_6m`, `unidades_soma_6m`, `n_meses_hist_6m` | Último volume publicado e sua defasagem, defasagens fixas ($t-2$, $t-3$, $t-12$), médias/soma móveis e contagem de meses com dado |
-| **Mercado** | 4 | `mercado_total_ultimo_disponivel`, `mercado_total_sazonal_t12`, `mercado_total_media_3m`, `participacao_recente` | Total de veículos leves no Brasil (último disponível, sazonal $t-12$, média 3m) e fatia recente do modelo |
-| **Socioeconômicos** *(Cenário B)* | 3 | `juros`, `renda`, `desocupacao` | Juros do financiamento (% a.m., BCB), variação 12m da renda real (% PNAD) e taxa de desocupação (% PNAD) |
-
----
-
-## Pipeline
-
-![Diagrama do pipeline de dados e modelagem](diagrama_pipeline.png)
-
-1. **Coleta e conciliação ([`scripts/`](scripts/)):** raspagem e consolidação das séries do AUTOO, BCB e IBGE, validação contra a Fenabrave e geração do painel temporal *as-of* (`painel_reconstrucao.csv`).
-2. **Análise exploratória e modelagem manual ([`pipeline/`](pipeline/)):** avaliação em janela expansível mês a mês com métricas MAE, RMSE, WMAPE e R², comparação de 16 regressores, ajuste fino com Optuna e ensemble.
-3. **AutoML e comparação (`notebook_pycaret/`):** experimento no PyCaret 3.3.2 sob o mesmo protocolo temporal e comparação estatística (bootstrap pareado em blocos por mês) contra o pipeline manual.
-4. **Aplicação web e container ([`app/`](app/)):** API FastAPI servindo inferência sobre um recorte enxuto do painel (`689,6 KB`), frontend HTML/JS puro com Chart.js e empacotamento em Docker compatível com o Render.
-
----
-
-## Resultados
-
-### Pipeline manual (teste: out/2025–set/2026, 1.706 previsões)
+### Pipeline manual
 
 | Modelo | Cenário | MAE (un.) | RMSE (un.) | WMAPE | R² |
 |---|---|---:|---:|---:|---:|
-| Ensemble ajustado com Optuna (CatBoost + LightGBM + XGBoost) | B | 353,9 | 740,6 | **21,57%** | 0,908 |
-| CatBoost | B | 358,9 | 750,4 | **21,88%** | 0,906 |
+| **⭐ Ensemble ajustado com Optuna (CatBoost + LightGBM + XGBoost)** | **B** | **353,9** | **740,6** | **21,57%** | **0,908** |
+| CatBoost | B | 358,9 | 750,4 | 21,88% | 0,906 |
 | CatBoost | A | 368,7 | 775,4 | 22,47% | 0,899 |
 | Ridge | A | 385,2 | 797,4 | 23,48% | 0,894 |
 | Ridge | B | 393,8 | 803,9 | 24,00% | 0,892 |
 | Último valor (referência) | A | 442,4 | 940,7 | 26,97% | 0,852 |
 
-Dezesseis abordagens foram comparadas no cenário B ([`pipeline/README.md`](pipeline/README.md)). Modelos de árvore e SVR ficaram empatados estatisticamente entre 21,6% e 22,5% de WMAPE; modelos lineares, KNN e rede neural (MLP) ficaram 2 a 3,5 p.p. atrás. O ensemble com Optuna atingiu 19,89% na validação e 21,57% no teste (diferença de −0,31 p.p. frente ao CatBoost B, IC 95% de −0,03 a +0,68 — empate estatístico).
+*Cenário A = 16 atributos sem indicadores socioeconômicos · Cenário B = 19 atributos com juros, renda e desocupação.*
 
-> **Nota sobre o protótipo da Entrega 1:** o WMAPE de **21,76%** citado em [`LEIA-ME.md`](LEIA-ME.md) vem do protótipo inicial ([`scripts/08_prototipo.py`](scripts/08_prototipo.py)), que usava validação de 18 meses (mar/2024–ago/2025) e combinação pós-processada (75% CatBoost + 25% `total_previsto_x_participacao`). Os números oficiais da Entrega 2 são os do [`pipeline/`](pipeline/) acima (**21,88%** no CatBoost B e **21,57%** no ensemble Optuna).
+- **Ganho sobre a referência:** o ensemble reduz o WMAPE em **5,40 p.p.** frente ao "Último valor" (IC 95%: 1,10 a 11,65 p.p., consistente no bootstrap por mês); o CatBoost B reduz **5,09 p.p.** (IC 95%: 0,87 a 11,28 p.p.). Entre o ensemble e o CatBoost B há empate estatístico (−0,31 p.p., IC 95%: −0,03 a +0,68 p.p.).
+- **Com × sem socioeconômicos (B × A):** no CatBoost, incluir juros, renda e desocupação melhora o WMAPE em **0,60 p.p.** de forma consistente (IC 95%: 0,30 a 0,95 p.p.); no Ridge, a diferença é inconclusiva (−0,52 p.p.).
+- **Nota sobre a Entrega 1:** o WMAPE de 21,76% citado em [`LEIA-ME.md`](LEIA-ME.md) vem do protótipo inicial ([`scripts/08_prototipo.py`](scripts/08_prototipo.py), validação de 18 meses e pós-processamento). Os números finais do pipeline manual são os da tabela acima.
 
 ### PyCaret × pipeline manual
 
-<!-- TODO: tabela da etapa 3 (comparação no teste: Último valor, Ridge A/B, CatBoost A/B, ensemble Optuna e modelos do PyCaret, com WMAPE de validação e teste) -->
+<!-- TODO etapa 3: tabela comparativa no teste (Último valor, Ridge A/B, CatBoost A/B, ensemble Optuna e modelos do PyCaret, com WMAPE de validação e teste) -->
 
 ### Modelo da aplicação
 
-<!-- TODO: registrar o modelo escolhido pela validação na etapa 3, suas métricas finais de validação/teste e a atualização dos prints sem o selo provisório -->
+<!-- TODO etapa 3: registrar o modelo escolhido pela validação e suas métricas finais -->
 
-Atualmente [`app/models/`](app/models/) contém um modelo provisório (`HistGradientBoostingRegressor` com alvo em `log1p`, marcado com `"provisorio": true`) para validar a API, o frontend e o container Docker enquanto a escolha final da etapa 3 é integrada.
+### Veredito do grupo
 
----
-
-## Estrutura do repositório
-
-```text
-a2-mineracao-dados-emplacamentos/
-├── app/                                 # Aplicação web FastAPI + frontend + Docker
-│   ├── backend/main.py                  # API de inferência e seleção encadeada
-│   ├── frontend/index.html              # Interface web com Chart.js
-│   ├── dados/painel_app.csv             # Recorte enxuto do painel (2024-01–2026-09, 689,6 KB)
-│   ├── models/                          # Modelo serializado (.pkl) e metadados.json
-│   ├── Dockerfile                       # Imagem Python 3.11-slim (porta configurável via PORT)
-│   ├── requirements.txt                 # Dependências fixadas de inferência
-│   └── README.md                        # Instruções detalhadas do app e contrato do modelo
-├── prints/                              # Capturas de tela da aplicação e do deploy
-├── notebook_pycaret/                    # Notebooks de modelagem PyCaret e comparação (etapas 2–3)
-├── pipeline/                            # Pipeline manual de regressão (Entrega 2)
-│   ├── notebooks/                       # Notebooks 01 (EDA), 02 (modelagem) e 03 (comparação)
-│   ├── src/                             # Módulos Python (dados, modelos, métricas, ajuste, dispositivo)
-│   ├── resultados/                      # Métricas, previsões (CSV), logs e figuras
-│   ├── relatorio/                       # Relatório técnico em PDF e HTML
-│   ├── apresentacao/                    # Slides da apresentação em PDF
-│   └── README.md
-├── scripts/                             # Coleta, conciliação, validação as-of e protótipo (Entrega 1)
-├── dados_autoo/                         # Dataset construído pelo grupo (alvo, indicadores, painéis)
-├── dados_externos/                      # Séries econômicas e manifestos de coleta
-├── Proposta_Dataset_Grupo2_Regressao.*  # Proposta de dataset (Entrega 1, PDF e DOCX)
-├── requirements-pycaret.txt             # Dependências do ambiente PyCaret (Python 3.11)
-├── diagrama_pipeline.png                # Diagrama do fluxo de dados e modelagem
-└── LEIA-ME.md                           # Documentação detalhada da Entrega 1
-```
+<!-- TODO veredito do grupo -->
 
 ---
 
-## Como reproduzir
+<a id="demo"></a>
+## 🖥️ A demo
 
-### 1. Ambiente PyCaret (Python 3.11)
+Na versão atual, a aplicação reúne a seleção encadeada (**Marca → Modelo → Mês-alvo**) e a visualização do resultado em uma única página servida pelo FastAPI, sem etapa de build no frontend.
 
-O PyCaret 3.3.2 requer Python ≤ 3.11 e pandas < 2.2. A partir da raiz do repositório:
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="prints/1_selecao.png" alt="Formulário de seleção encadeada de marca, modelo e mês-alvo" width="440" />
+      <br />
+      <sub><strong>Seleção:</strong> marca, modelo e mês carregados via API (<code>/marcas</code>, <code>/modelos</code>, <code>/meses</code>).</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="prints/2_resultado.png" alt="Cartão de previsão, valor real, erros e gráfico histórico em Chart.js" width="440" />
+      <br />
+      <sub><strong>Resultado:</strong> previsto, real, erro absoluto/percentual, histórico em Chart.js e atributos do corte.</sub>
+    </td>
+  </tr>
+</table>
 
-```bash
-python3.11 -m venv .venv-pycaret311
-source .venv-pycaret311/bin/activate
-pip install -r requirements-pycaret.txt
-```
+<!-- TODO: abas Panorama/Métricas, se implementadas -->
+<!-- TODO etapa 7: capturas do deploy (prints/docker_terminal.png, prints/docker_hub.png e prints/render.png) -->
 
-Ou com `uv`:
+---
 
-```bash
-uv venv .venv-pycaret311 --python 3.11
-uv pip install --python .venv-pycaret311/bin/python -r requirements-pycaret.txt
-```
+<a id="como-funciona"></a>
+## 🧠 Como funciona
 
-### 2. Pipeline manual
+![Diagrama do pipeline de dados e modelagem](diagrama_pipeline.png)
 
-A partir da raiz do repositório:
+- **Os dados:** o alvo vem do **AUTOO** (jan/2008–set/2026: 225 meses, 778 séries conciliadas e 766 com volume positivo), conferido contra a **Fenabrave** em 16 meses (99,8% das unidades correspondidas, WMAPE de 0,136%). Os indicadores macroeconômicos vêm do **Banco Central (SGS 25471)** e do **IBGE (PNAD Contínua)**. O dataset de modelagem ([`dados_autoo/painel/painel_reconstrucao.csv`](dados_autoo/painel/painel_reconstrucao.csv)) soma **30.286 registros**, **427 modelos-base**, **53 marcas** e **221 meses-alvo** (validação: 1.565 registros em set/2024–ago/2025; teste: 1.706 registros observados em out/2025–set/2026, cobrindo 95,2% a 98,3% do mercado). Os 19 atributos estão definidos em [`pipeline/src/dados.py`](pipeline/src/dados.py).
+- **Regra de corte *as-of*:** todos os atributos de um mês-alvo usam apenas informações já publicadas até o último dia do mês anterior (`data_corte`), impedindo vazamento de dados futuros tanto nas variáveis quanto no conjunto de treino de cada mês.
+- **Seleção dos modelos (elegíveis):** entram na previsão apenas modelos que venderam recentemente e atingiram histórico mínimo (pelo menos 3 meses com dado e 300 unidades somadas nos 6 meses anteriores), critério calculado somente com o que estava disponível no corte.
+- **Limitações:** o modelo prevê apenas o mês seguinte e somente para modelos elegíveis; o erro médio agregado no teste fica em torno de 21,6%–21,9% de WMAPE (maior em modelos de baixo volume); renda e desocupação estão ausentes antes de abr/2015; preço por modelo (FIPE) e incentivos fiscais não entram nas variáveis.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r pipeline/requirements.txt
-cd pipeline
-python -m src.experimento      # experimento principal (validação e teste)
-python -m src.comparacao       # comparação de 16 modelos
-python -m src.ajuste           # ajuste com Optuna + ensemble
-```
+---
 
-**GPU opcional:** o pipeline detecta CUDA automaticamente em [`pipeline/src/dispositivo.py`](pipeline/src/dispositivo.py) e cai para CPU quando não há GPU disponível. Para forçar o dispositivo, defina `A2_DEVICE=cpu` ou `A2_DEVICE=cuda` (ex.: `A2_DEVICE=cpu python -m src.ajuste`). Os resultados versionados do Optuna foram gerados em GPU; em CPU o tempo de execução é maior e os números podem variar levemente.
+<a id="como-rodar"></a>
+## 🚀 Como rodar
 
-### 3. Aplicação web local
-
-Com o ambiente de inferência instalado (consulte [`app/README.md`](app/README.md) para detalhes):
-
-```bash
-pip install -r app/requirements.txt
-uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
-```
-
-Acesse `http://localhost:8000` (interface) ou `http://localhost:8000/docs` (Swagger).
-
-### 4. Docker (build e execução local)
-
-A partir da raiz do repositório:
-
-```bash
-docker build -t matheusnardi/emplacamentos-veiculos:latest app/
-docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos-veiculos:latest
-```
-
-Para testar a porta dinâmica injetada pelo Render (`PORT`):
-
-```bash
-docker run --rm -e PORT=9090 -p 9090:9090 matheusnardi/emplacamentos-veiculos:latest
-```
-
-### 5. Executar diretamente do Docker Hub
-
-Sem precisar clonar ou construir a imagem localmente:
+### Docker Hub (mais rápido)
 
 ```bash
 docker pull matheusnardi/emplacamentos-veiculos:latest
 docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos-veiculos:latest
 ```
 
+Ou construindo a imagem localmente a partir da raiz do repositório:
+
+```bash
+docker build -t matheusnardi/emplacamentos-veiculos:dev app/
+docker run --rm -p 8000:8000 --name emplacamentos-app matheusnardi/emplacamentos-veiculos:dev
+```
+
+Acesse `http://localhost:8000` (interface) ou `http://localhost:8000/docs` (Swagger). Mais detalhes da API e da troca do modelo em [`app/README.md`](app/README.md).
+
+### Ambiente local
+
+**Aplicação web (Python 3.11):**
+
+```bash
+python3.11 -m venv .venv-app
+source .venv-app/bin/activate
+pip install -r app/requirements.txt
+uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
+```
+
+**Ambiente PyCaret (notebooks das etapas 2–3, Python 3.11):**
+
+```bash
+uv venv .venv-pycaret311 --python 3.11
+uv pip install --python .venv-pycaret311/bin/python -r requirements-pycaret.txt
+```
+
+**Pipeline manual (Entrega 2):**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r pipeline/requirements.txt
+cd pipeline
+python -m src.experimento      # experimento principal
+python -m src.comparacao       # comparação de 16 modelos
+python -m src.ajuste           # ajuste com Optuna + ensemble
+```
+
+A GPU é opcional: [`pipeline/src/dispositivo.py`](pipeline/src/dispositivo.py) detecta CUDA automaticamente e cai para CPU sem erro (forçável com `A2_DEVICE=cpu` ou `A2_DEVICE=cuda`).
+
 ---
 
-## Entregas
+## 📁 Estrutura
 
-- **Entrega 1 (Proposta de Dataset):** [`Proposta_Dataset_Grupo2_Regressao.pdf`](Proposta_Dataset_Grupo2_Regressao.pdf) / [`.docx`](Proposta_Dataset_Grupo2_Regressao.docx), [`LEIA-ME.md`](LEIA-ME.md), [`gerar_proposta.py`](gerar_proposta.py) e [`scripts/`](scripts/).
-- **Entrega 2 (Pipeline, Relatório, Apresentação e Aplicação):**
-  - Pipeline e notebooks: [`pipeline/README.md`](pipeline/README.md)
-  - Relatório técnico: [`pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf`](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf)
-  - Slides da apresentação: [`pipeline/apresentacao/Apresentacao_Grupo2_Regressao.pdf`](pipeline/apresentacao/Apresentacao_Grupo2_Regressao.pdf)
-  - Aplicação web e Docker: [`app/README.md`](app/README.md)
+```text
+a2-mineracao-dados-emplacamentos/
+├── app/                                 # Aplicação web FastAPI, frontend, modelo, dados recortados e Docker
+├── prints/                              # Capturas de tela da aplicação e do deploy
+├── notebook_pycaret/                    # Notebooks PyCaret e comparação com o pipeline manual (etapas 2–3)
+├── pipeline/                            # Pipeline manual, notebooks 01–03, resultados, relatório e slides
+├── scripts/                             # Coleta, conciliação, validação as-of e protótipo (Entrega 1)
+├── dados_autoo/                         # Dataset construído pelo grupo (alvo, indicadores, painéis, auditorias)
+├── dados_externos/                      # Séries econômicas e manifestos de coleta
+├── Proposta_Dataset_Grupo2_Regressao.*  # Proposta de dataset da Entrega 1 (PDF e DOCX)
+├── requirements-pycaret.txt             # Dependências fixadas do ambiente PyCaret (Python 3.11)
+├── diagrama_pipeline.png                # Diagrama do pipeline de dados e modelagem
+└── LEIA-ME.md                           # Documentação detalhada da Entrega 1
+```
+
+Documentos principais: [Proposta (PDF)](Proposta_Dataset_Grupo2_Regressao.pdf) · [Entrega 1 (`LEIA-ME.md`)](LEIA-ME.md) · [Pipeline (`pipeline/README.md`)](pipeline/README.md) · [Relatório Técnico (PDF)](pipeline/relatorio/Relatorio_Tecnico_Grupo2_Regressao.pdf) · [Apresentação (PDF)](pipeline/apresentacao/Apresentacao_Grupo2_Regressao.pdf) · [App e Docker (`app/README.md`)](app/README.md).
+
+---
+
+## 👥 Autores
+
+**Grupo 2** — Matheus, Ítalo, Alêcson e Gustavo · Mineração de Dados (2026/2)
