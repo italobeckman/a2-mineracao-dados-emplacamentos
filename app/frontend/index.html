@@ -813,6 +813,24 @@
     .tipo-grafico button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
     .fonte-grafico { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
     .grafico-indisponivel { margin: 0; padding: 24px; color: var(--muted); font-size: 13px; }
+    .info {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; margin-left: 5px; padding: 0; vertical-align: 1px;
+      border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface);
+      color: var(--muted); font: 700 10.5px/1 Georgia, "Times New Roman", serif;
+      text-transform: none; letter-spacing: 0; cursor: help;
+    }
+    .info:hover, .info[aria-expanded="true"] { border-color: var(--ink-2); color: var(--ink); }
+    .info:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+    #info-pop {
+      position: absolute; z-index: 100; max-width: 320px; padding: 12px 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: var(--shadow-md); color: var(--ink-2); font-size: 13px; line-height: 1.45;
+      text-transform: none; letter-spacing: 0; font-weight: 400; text-align: left;
+    }
+    #info-pop[hidden] { display: none; }
+    #info-pop strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 4px; }
+    #info-pop .porque { margin: 6px 0 0; color: var(--muted); }
     .tag-escolhido { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 11px; font-weight: 650; color: var(--ink-2); vertical-align: 1px; }
     .cenario-socio { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
     .cenario-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
@@ -1127,7 +1145,7 @@
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-label">Total previsto</div>
+            <div class="hero-stat-label">Total previsto<button type="button" class="info" data-info="total" aria-label="O que é Total previsto?" aria-expanded="false">i</button></div>
             <div class="hero-stat-value" id="pan-total-previsto">—</div>
             <div class="hero-stat-note">soma dos modelos exibidos</div>
           </div>
@@ -1137,7 +1155,7 @@
             <div class="hero-stat-note-muted">emplacamentos observados no mês</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-label">Última venda conhecida</div>
+            <div class="hero-stat-label">Última venda conhecida<button type="button" class="info" data-info="ultima_venda" aria-label="O que é Última venda conhecida (t−2)?" aria-expanded="false">i</button></div>
             <div class="hero-stat-value" id="pan-total-ultima">—</div>
             <div class="hero-stat-note-muted">soma do último volume no corte</div>
           </div>
@@ -1316,13 +1334,13 @@
 
           <div class="grid-3">
             <div class="kpi-card kpi-red">
-              <div class="kpi-label" id="prev-kpi-previsto-label">Previsão (modelo único .pkl)</div>
+              <div class="kpi-label"><span id="prev-kpi-previsto-label">Previsão (modelo único .pkl)</span><button type="button" class="info" data-info="pkl" aria-label="O que é Previsão do modelo fixo?" aria-expanded="false">i</button></div>
               <div class="kpi-value" id="prev-kpi-previsto">—</div>
               <div class="kpi-sub" id="prev-kpi-previsto-sub">unidades estimadas no mês</div>
             </div>
 
             <div class="kpi-card kpi-blue" id="prev-card-mensal">
-              <div class="kpi-label">Avaliação mês a mês (Panorama)</div>
+              <div class="kpi-label">Avaliação mês a mês (Panorama)<button type="button" class="info" data-info="mensal" aria-label="O que é Avaliação mês a mês?" aria-expanded="false">i</button></div>
               <div class="kpi-value" id="prev-kpi-mensal">—</div>
               <div class="kpi-sub" id="prev-kpi-mensal-sub">janela expansível no corte</div>
             </div>
@@ -1336,13 +1354,13 @@
 
           <div class="grid-2" style="margin-top: 14px;">
             <div class="kpi-card">
-              <div class="kpi-label">Última venda conhecida no corte (T-2)</div>
+              <div class="kpi-label">Última venda conhecida no corte (T-2)<button type="button" class="info" data-info="ultima_venda" aria-label="O que é Última venda conhecida (t−2)?" aria-expanded="false">i</button></div>
               <div class="kpi-value" id="prev-kpi-ref">—</div>
               <div class="kpi-sub" id="prev-kpi-ref-sub">referência "Último valor"</div>
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-label">Erro médio no teste</div>
+              <div class="kpi-label">Erro médio no teste<button type="button" class="info" data-info="erro_medio" aria-label="O que é Erro médio no teste?" aria-expanded="false">i</button></div>
               <div class="kpi-value" id="prev-kpi-erro-tipico">—</div>
               <div class="kpi-sub" id="prev-kpi-erro-origem">—</div>
             </div>
@@ -1387,7 +1405,7 @@
 
         <div class="panel" id="prev-panel-pesos">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px;">
-            <h3 class="panel-title" style="font-size: 16.5px; margin: 0;">Peso de cada atributo na previsão</h3>
+            <h3 class="panel-title" style="font-size: 16.5px; margin: 0;">Peso de cada atributo na previsão<button type="button" class="info" data-info="shap" aria-label="O que é Peso de cada atributo (SHAP)?" aria-expanded="false">i</button></h3>
             <div class="segmented" style="width: auto; grid-template-columns: repeat(2, auto);" role="group" aria-label="Escopo do gráfico de pesos">
               <button type="button" class="seg-btn active" data-escopo-peso="local">Nesta previsão</button>
               <button type="button" class="seg-btn" data-escopo-peso="global">Média no teste</button>
@@ -1458,12 +1476,12 @@
                 <th>Modelo</th>
                 <th>Cenário</th>
                 <th>Origem</th>
-                <th class="num">MAE (un.)</th>
-                <th class="num">RMSE (un.)</th>
-                <th class="num">WMAPE</th>
-                <th class="num">MAPE</th>
-                <th class="num">R²</th>
-                <th class="num">WMAPE val.</th>
+                <th class="num">MAE (un.)<button type="button" class="info" data-info="mae" aria-label="O que é MAE?" aria-expanded="false">i</button></th>
+                <th class="num">RMSE (un.)<button type="button" class="info" data-info="rmse" aria-label="O que é RMSE?" aria-expanded="false">i</button></th>
+                <th class="num">WMAPE<button type="button" class="info" data-info="wmape" aria-label="O que é WMAPE?" aria-expanded="false">i</button></th>
+                <th class="num">MAPE<button type="button" class="info" data-info="mape" aria-label="O que é MAPE?" aria-expanded="false">i</button></th>
+                <th class="num">R²<button type="button" class="info" data-info="r2" aria-label="O que é R²?" aria-expanded="false">i</button></th>
+                <th class="num">WMAPE val.<button type="button" class="info" data-info="wmape_val" aria-label="O que é WMAPE na validação?" aria-expanded="false">i</button></th>
               </tr>
             </thead>
             <tbody id="met-tabela-modelos"></tbody>
@@ -1501,8 +1519,8 @@
                   <th>Família</th>
                   <th class="num">WMAPE A</th>
                   <th class="num">WMAPE B</th>
-                  <th class="num">Ganho (p.p.)</th>
-                  <th>Bootstrap (IC 95%)</th>
+                  <th class="num">Ganho (p.p.)<button type="button" class="info" data-info="ganho" aria-label="O que é Ganho sobre a referência?" aria-expanded="false">i</button></th>
+                  <th>Bootstrap (IC 95%)<button type="button" class="info" data-info="bootstrap" aria-label="O que é Bootstrap (IC 95%)?" aria-expanded="false">i</button></th>
                 </tr>
               </thead>
               <tbody id="met-tabela-ab"></tbody>
@@ -1512,18 +1530,18 @@
       </div>
 
       <div class="panel">
-        <h3 class="panel-title" style="font-size: 17px;">Erro por faixa de porte</h3>
+        <h3 class="panel-title" style="font-size: 17px;">Erro por faixa de porte<button type="button" class="info" data-info="faixa" aria-label="O que é Faixa de porte?" aria-expanded="false">i</button></h3>
         <p class="panel-sub" id="met-nota-faixas"></p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Faixa de porte</th>
+                <th>Faixa de porte<button type="button" class="info" data-info="faixa" aria-label="O que é Faixa de porte?" aria-expanded="false">i</button></th>
                 <th class="num">Modelos</th>
                 <th class="num">Obs.</th>
                 <th class="num">MAE (un.)</th>
-                <th class="num">80% erram até (un.)</th>
-                <th class="num" title="Média de (previsto − real): valores negativos indicam que o modelo subestima as vendas">Viés médio (previsto − real)</th>
+                <th class="num">80% erram até (un.)<button type="button" class="info" data-info="p80" aria-label="O que é 80% erram até?" aria-expanded="false">i</button></th>
+                <th class="num">Viés médio (previsto − real)<button type="button" class="info" data-info="vies" aria-label="O que é Viés (previsto − real)?" aria-expanded="false">i</button></th>
                 <th class="num">WMAPE</th>
               </tr>
             </thead>
@@ -1538,7 +1556,7 @@
       <div class="panel">
         <div class="card-grafico-head">
           <div>
-            <h3 class="panel-title" style="font-size: 17px;">Peso de cada atributo (média no teste)</h3>
+            <h3 class="panel-title" style="font-size: 17px;">Peso de cada atributo (média no teste)<button type="button" class="info" data-info="shap" aria-label="O que é Peso de cada atributo (SHAP)?" aria-expanded="false">i</button></h3>
             <p class="panel-sub" id="met-pesos-sub">Carregando...</p>
           </div>
           <div class="tipo-grafico" role="group" aria-label="Tipo do gráfico de importância" data-grafico="impMet">
@@ -1660,6 +1678,160 @@
     const fmtDec1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const fmtDec2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtDec3 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+    // ---------- Explicação das métricas (botão "i") ----------
+    const INFO_METRICAS = {
+      "wmape": {
+            "titulo": "WMAPE",
+            "oque": "Soma dos erros absolutos de todos os carros dividida pela soma das vendas reais. 21,6% quer dizer que erramos 21,6% das unidades vendidas.",
+            "porque": "É a métrica principal: pesa cada carro pelo volume e não explode em modelos de poucas vendas, como o MAPE."
+      },
+      "mae": {
+            "titulo": "MAE",
+            "oque": "Média do erro absoluto, em unidades por carro e por mês.",
+            "porque": "Fácil de ler em carros. Como mistura carros grandes e pequenos, serve de apoio ao WMAPE."
+      },
+      "rmse": {
+            "titulo": "RMSE",
+            "oque": "Raiz da média dos erros ao quadrado, em unidades.",
+            "porque": "Pune mais os erros grandes: mostra se o modelo erra muito nos carros mais vendidos."
+      },
+      "r2": {
+            "titulo": "R²",
+            "oque": "Fração da variação das vendas que o modelo explica (1 = perfeito, 0 = igual a prever a média).",
+            "porque": "Mostra o ajuste geral. Fica alto porque os carros têm volumes muito diferentes, por isso não é a métrica principal."
+      },
+      "mape": {
+            "titulo": "MAPE",
+            "oque": "Média do erro percentual de cada carro.",
+            "porque": "Só para comparação: explode em carros de poucas vendas (errar 20 em 30 unidades já é 67%)."
+      },
+      "wmape_val": {
+            "titulo": "WMAPE na validação",
+            "oque": "WMAPE de set/2024 a ago/2025, antes do teste.",
+            "porque": "O modelo e os hiperparâmetros foram escolhidos por ele. O teste foi usado uma única vez, só para medir."
+      },
+      "ganho": {
+            "titulo": "Ganho sobre a referência",
+            "oque": "Diferença de WMAPE para repetir o último valor conhecido, em pontos percentuais (p.p.).",
+            "porque": "Um modelo só é útil se bater essa referência ingênua."
+      },
+      "bootstrap": {
+            "titulo": "Bootstrap (IC 95%)",
+            "oque": "Intervalo de 95% da diferença, sorteando os 12 meses do teste com reposição 5.000 vezes.",
+            "porque": "Se o intervalo não inclui zero, a diferença não depende de um ou dois meses favoráveis."
+      },
+      "socio": {
+            "titulo": "Efeito socioeconômico (B × A)",
+            "oque": "Diferença de WMAPE do CatBoost com (B) e sem (A) juros, renda e desocupação.",
+            "porque": "Responde à pergunta do trabalho: os indicadores melhoram a previsão?"
+      },
+      "vies": {
+            "titulo": "Viés (previsto − real)",
+            "oque": "Média de previsto menos real. Negativo quer dizer que o modelo prevê abaixo do real.",
+            "porque": "Mostra erro sistemático, que o WMAPE não separa do erro aleatório."
+      },
+      "p80": {
+            "titulo": "80% erram até",
+            "oque": "Percentil 80 do erro absoluto: 80% das previsões da faixa erram até esse valor.",
+            "porque": "Dá um pior caso típico sem ser puxado por poucos erros enormes."
+      },
+      "faixa": {
+            "titulo": "Faixa de porte",
+            "oque": "Grupo pela média de vendas de t−7 a t−2, conhecida no corte.",
+            "porque": "Agrupar pelo valor real do mês criaria um viés artificial: os meses de venda alta pareceriam subestimados."
+      },
+      "erro_medio": {
+            "titulo": "Erro médio no teste",
+            "oque": "MAE deste carro nos meses do teste; com menos de 6 meses, o MAE da faixa de porte.",
+            "porque": "Dá a ordem de grandeza do erro esperado. É retrospectivo, não um intervalo de confiança."
+      },
+      "ultima_venda": {
+            "titulo": "Última venda conhecida (t−2)",
+            "oque": "Último volume publicado antes do corte. As vendas de um mês saem por volta do dia 10 do mês seguinte, então o último dado é de dois meses antes.",
+            "porque": "É a referência 'Último valor': o modelo tem de fazer melhor que repetir esse número."
+      },
+      "pkl": {
+            "titulo": "Previsão do modelo fixo",
+            "oque": "Previsão de um único modelo treinado até ago/2025, usado na simulação de cenários.",
+            "porque": "Permite editar atributos e ver o efeito. Por não ser retreinado, erra um pouco mais no teste (22,23%)."
+      },
+      "mensal": {
+            "titulo": "Avaliação mês a mês",
+            "oque": "Previsão de um modelo retreinado a cada mês só com o que estava publicado no corte.",
+            "porque": "É a avaliação oficial do teste (WMAPE de 21,57%) e a que aparece no Panorama."
+      },
+      "total": {
+            "titulo": "Total previsto",
+            "oque": "Soma das previsões dos modelos exibidos com os filtros atuais.",
+            "porque": "Comparado ao total real, mostra o viés agregado: no teste o modelo ficou cerca de 8% abaixo."
+      },
+      "shap": {
+            "titulo": "Peso de cada atributo (SHAP)",
+            "oque": "Quanto cada atributo empurra a previsão para cima ou para baixo, a partir de um valor típico do treino, na escala log.",
+            "porque": "Mostra em que o modelo se baseou, e não só o resultado. Atributos quase iguais (t−2 e último volume) dividem o peso."
+      },
+      "volume_medio": {
+            "titulo": "Volume médio real",
+            "oque": "Média das vendas reais deste carro nos meses do teste.",
+            "porque": "Dá a escala para ler o MAE: errar 1.000 unidades pesa diferente num carro de 10 mil e num de 2 mil."
+      }
+};
+    function info(chave) {
+      const it = INFO_METRICAS[chave];
+      return `<button type="button" class="info" data-info="${chave}" aria-label="O que é ${it.titulo}?" aria-expanded="false">i</button>`;
+    }
+    const infoPop = document.createElement("div");
+    infoPop.id = "info-pop";
+    infoPop.setAttribute("role", "tooltip");
+    infoPop.hidden = true;
+    document.body.appendChild(infoPop);
+    let infoAtual = null;
+    function fecharInfo() {
+      infoPop.hidden = true;
+      if (infoAtual) infoAtual.setAttribute("aria-expanded", "false");
+      infoAtual = null;
+    }
+    function abrirInfo(btn) {
+      const it = INFO_METRICAS[btn.dataset.info];
+      if (!it) return;
+      infoPop.innerHTML = "";
+      const titulo = document.createElement("strong");
+      titulo.textContent = it.titulo;
+      const oque = document.createElement("p");
+      oque.style.margin = "0";
+      oque.textContent = it.oque;
+      const porque = document.createElement("p");
+      porque.className = "porque";
+      porque.textContent = "Por que usamos: " + it.porque;
+      infoPop.append(titulo, oque, porque);
+      infoPop.hidden = false;
+      const r = btn.getBoundingClientRect();
+      const largura = infoPop.offsetWidth;
+      const esquerda = Math.min(Math.max(8, r.left + window.scrollX - 12), window.scrollX + document.documentElement.clientWidth - largura - 8);
+      infoPop.style.left = `${esquerda}px`;
+      infoPop.style.top = `${r.bottom + window.scrollY + 8}px`;
+      btn.setAttribute("aria-expanded", "true");
+      btn.setAttribute("aria-describedby", "info-pop");
+      infoAtual = btn;
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".info");
+      if (btn) {
+        e.stopPropagation();
+        if (infoAtual === btn) fecharInfo(); else { fecharInfo(); abrirInfo(btn); }
+        return;
+      }
+      if (!e.target.closest("#info-pop")) fecharInfo();
+    }, true);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && infoAtual) { const b = infoAtual; fecharInfo(); b.focus(); }
+    });
+    // Só fecha se a largura mudar (no celular, rolar a página muda a altura da janela)
+    let larguraInfo = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth !== larguraInfo) { larguraInfo = window.innerWidth; fecharInfo(); }
+    });
 
     // ---------- Highcharts: um tema para todos os gráficos ----------
     // Paleta validada (scripts/validate_palette.js da skill de dataviz): real × previsto e aumenta × reduz
@@ -2541,22 +2713,22 @@
       const ref = g.referencia_ultimo_valor_wmape;
       document.getElementById("prev-met-kpis").innerHTML = `
         <div class="kpi-card kpi-red">
-          <div class="kpi-label">WMAPE deste carro</div>
+          <div class="kpi-label">WMAPE deste carro${info("wmape")}</div>
           <div class="kpi-value">${d.wmape !== null ? fmtDec1.format(d.wmape) + "%" : "—"}</div>
           <div class="kpi-sub">modelo inteiro: ${g.wmape != null ? fmtDec2.format(g.wmape) + "%" : "—"}${ref != null ? ` · repetir o último valor: ${fmtDec2.format(ref)}%` : ""}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">MAE deste carro</div>
+          <div class="kpi-label">MAE deste carro${info("mae")}</div>
           <div class="kpi-value">${fmtInt.format(Math.round(d.mae))} un.</div>
           <div class="kpi-sub">modelo inteiro: ${g.mae != null ? fmtInt.format(Math.round(g.mae)) + " un." : "—"} por carro e mês</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Viés (previsto − real)</div>
+          <div class="kpi-label">Viés (previsto − real)${info("vies")}</div>
           <div class="kpi-value">${viesTxt}</div>
           <div class="kpi-sub">${viesSub}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Volume médio real</div>
+          <div class="kpi-label">Volume médio real${info("volume_medio")}</div>
           <div class="kpi-value">${fmtInt.format(Math.round(d.media_real))} un.</div>
           <div class="kpi-sub">por mês no teste</div>
         </div>
@@ -3005,17 +3177,17 @@
       const kpisWrap = document.getElementById("met-kpis-topo");
       kpisWrap.innerHTML = `
         <div class="kpi-card kpi-red">
-          <div class="kpi-label">WMAPE no teste (modelo escolhido na validação)</div>
+          <div class="kpi-label">WMAPE no teste (modelo escolhido na validação)${info("wmape")}</div>
           <div class="kpi-value">${fmtDec2.format(melhor.wmape)}%</div>
           <div class="kpi-sub">${melhor.modelo} · R² ${fmtDec3.format(melhor.r2)} · validação: ${melhor.wmape_validacao !== null ? fmtDec2.format(melhor.wmape_validacao) + "%" : "—"}</div>
         </div>
         <div class="kpi-card kpi-green">
-          <div class="kpi-label">Ganho sobre "${g.referencia_modelo || "Último valor"}"</div>
+          <div class="kpi-label">Ganho sobre "${g.referencia_modelo || "Último valor"}"${info("ganho")}</div>
           <div class="kpi-value">−${fmtDec2.format(g.reducao_pp)} p.p.</div>
           <div class="kpi-sub">${fmtDec1.format(g.reducao_relativa_pct)}% menos erro relativo · ${bootTxt}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Efeito socioeconômicos (B × A)</div>
+          <div class="kpi-label">Efeito socioeconômicos (B × A)${info("socio")}</div>
           <div class="kpi-value">${abCat ? `−${fmtDec2.format(abCat.diferenca_wmape_pp)} p.p.` : "—"}</div>
           <div class="kpi-sub">CatBoost B vs. A · ${abTxt}</div>
         </div>
