@@ -1,0 +1,710 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- PACOTES E FORMATAÇÃO ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman
+\usepackage[top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry} % Margens ABNT
+\usepackage{setspace} % Espaçamento
+\usepackage{indentfirst} % Indentação do primeiro parágrafo
+\usepackage{graphicx}
+\graphicspath{{../resultados/figuras/}{figuras_app/}{../../}{./}}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
+
+% Nomes em Português
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\refname}{Referências}
+
+% Configurações de Espaçamento e Parágrafo
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Espaçamento entre floats e texto
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% Configurações de listas
+\setlist{topsep=2pt, itemsep=1.5pt, parsep=0pt, leftmargin=1.5cm}
+
+% Legendas
+\captionsetup{
+    font={small},
+    labelfont={bf},
+    labelsep=endash,
+    justification=centering,
+    singlelinecheck=false,
+    skip=4pt
+}
+
+% Cabeçalho com paginação superior direita
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{16pt}
+
+% Colunas de tabela com quebra de linha
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Fonte de tabelas e figuras
+\newcommand{\fonte}[1]{\vspace{0.15cm}\begin{singlespace}\small Fonte: #1\end{singlespace}}
+
+\sloppy
+\begin{document}
+
+% ==============================================================================
+% CAPA INSTITUCIONAL
+% ==============================================================================
+\begin{titlepage}
+    \hypersetup{pageanchor=false}
+    \thispagestyle{empty}
+    \centering
+    \begin{singlespace}
+        {\large \textbf{UNIVERSIDADE ESTADUAL DO TOCANTINS -- UNITINS}}\\[0.3cm]
+        {\large \textbf{CURSO DE SISTEMAS DE INFORMAÇÃO}}\\[0.3cm]
+        {\large \textbf{DISCIPLINA: MINERAÇÃO DE DADOS (2026-2)}}\\[3.5cm]
+
+        {\large \textbf{GRUPO 2}}\\[0.2cm]
+        {\normalsize \textbf{Alêkson Castro}}\\[0.15cm]
+        {\normalsize \textbf{Gustavo Oliveira da Silva}}\\[0.15cm]
+        {\normalsize \textbf{Ítalo Beckmann}}\\[0.15cm]
+        {\normalsize \textbf{Matheus Alexandre Nardi}}\\[3.5cm]
+
+        {\Large \textbf{RELATÓRIO TÉCNICO -- AVALIAÇÃO A2}}\\[0.4cm]
+        {\large \textbf{Regressão}}\\[0.2cm]
+        {\normalsize \textbf{Previsão das Vendas Mensais de Veículos Leves Novos no Brasil, por Modelo: do Dataset Próprio à Aplicação Web Publicada}}\\[3.5cm]
+
+        \vfill
+
+        {\normalsize \textbf{Professor: Napoleão Póvoa}}\\[1.0cm]
+
+        {\normalsize Palmas -- TO}\\
+        {\normalsize 2026}
+    \end{singlespace}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+% ==============================================================================
+% SUMÁRIO
+% ==============================================================================
+\begin{singlespace}
+\renewcommand{\contentsname}{Sumário}
+\tableofcontents
+\end{singlespace}
+\newpage
+
+% ==============================================================================
+% 1. INTRODUÇÃO
+% ==============================================================================
+\section{Introdução}
+
+A mineração de dados consiste na identificação e extração de padrões úteis em conjuntos de dados \cite{han2011}. Quando o objetivo é prever um valor numérico, a tarefa recebe o nome de \textbf{regressão} \cite{faceli2011}. A Avaliação A2 da disciplina pede a construção de um \textbf{pipeline completo} para uma tarefa de mineração, com a exigência de que cada grupo crie o \textbf{seu próprio dataset}. Ao Grupo 2 coube a regressão.
+
+O problema escolhido foi \textbf{prever quantas unidades de cada modelo de automóvel ou comercial leve serão emplacadas no Brasil no mês seguinte}. O emplacamento, registro do veículo zero-quilômetro, é usado como medida da venda. O alvo é uma quantidade, o que é adequado à regressão; os dados são reais, públicos e atualizados todo mês; e a previsão tem uso prático no planejamento de estoque e de produção. Também se quis responder se \textbf{indicadores socioeconômicos} (juros, renda e desocupação) melhoram uma previsão que já usa o histórico de vendas.
+
+O relatório cobre todas as etapas do trabalho:
+\begin{enumerate}
+    \item \textbf{Construção do dataset:} coleta em três fontes públicas, padronização, integração por mês e regra temporal contra vazamento de dados (Seção~\ref{sec:dataset});
+    \item \textbf{Metodologia:} análise exploratória, pré-processamento, modelos, avaliação em janela expansível e métricas (Seção~\ref{sec:metodologia});
+    \item \textbf{Resultados:} comparação dos modelos da proposta, de 16 abordagens de regressão, do ajuste fino com Optuna e do PyCaret (Seção~\ref{sec:resultados});
+    \item \textbf{Aplicação:} o modelo final servido por uma aplicação web (FastAPI + HTML/JavaScript), empacotada em Docker, publicada no Docker Hub e implantada no Render, incluindo previsões para meses posteriores ao fim dos dados (Seção~\ref{sec:app}).
+\end{enumerate}
+
+% ==============================================================================
+% 2. FUNDAMENTAÇÃO TEÓRICA
+% ==============================================================================
+\section{Fundamentação Teórica}
+
+\subsection{Regressão com Dados Ordenados no Tempo}
+
+Na regressão supervisionada, um modelo aprende uma função $\hat{y} = f(x)$ a partir de exemplos com o valor real conhecido \cite{james2021}. Quando os registros estão ordenados no tempo, a avaliação precisa respeitar essa ordem: o modelo deve ser treinado no passado e testado no futuro. Uma divisão aleatória, como a validação cruzada comum, mistura meses e deixa o modelo ``ver'' informação posterior ao momento da previsão. Esse problema é chamado de \textbf{vazamento de dados} (\textit{data leakage}) e produz métricas otimistas que não se repetem no uso real \cite{hyndman2021}.
+
+Por isso, este trabalho usa uma \textbf{janela expansível} (\textit{expanding window}): para cada mês previsto, treina-se um modelo novo só com os dados já publicados até a data da previsão, e o conjunto de treino cresce a cada mês \cite{hyndman2021}.
+
+\subsection{Modelos Utilizados}
+
+\begin{itemize}
+    \item \textbf{Referência ingênua (último valor):} repete a última venda conhecida do modelo. Não aprende nada; serve para julgar se os demais modelos agregam valor \cite{hyndman2021}.
+    \item \textbf{Regressão Ridge:} regressão linear com penalidade L2 sobre o tamanho dos coeficientes, controlada por $\alpha$, que estabiliza o modelo quando há atributos muito correlacionados \cite{hoerl1970}.
+    \item \textbf{CatBoost:} \textit{gradient boosting} de árvores de decisão. Cada árvore corrige o erro das anteriores, o que permite captar relações não lineares e interações. Trata atributos categóricos (marca e modelo) de forma nativa \cite{prokhorenkova2018}.
+    \item \textbf{LightGBM e XGBoost:} outras implementações de \textit{gradient boosting}, com estratégias diferentes de crescimento das árvores \cite{ke2017,chen2016}.
+    \item \textbf{Ensemble por votação:} média das previsões de vários modelos. Erros não correlacionados tendem a se compensar, o que costuma reduzir a variância.
+\end{itemize}
+
+\subsection{Métricas de Avaliação}
+
+Sejam $y_i$ o valor real, $\hat{y}_i$ o previsto e $n$ o número de previsões:
+\begin{align}
+    \text{MAE} &= \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i| \label{eq:mae}\\
+    \text{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2} \label{eq:rmse}\\
+    \text{WMAPE} &= \frac{\sum_{i=1}^{n} |y_i - \hat{y}_i|}{\sum_{i=1}^{n} y_i} \times 100\% \label{eq:wmape}\\
+    R^2 &= 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2} \label{eq:r2}
+\end{align}
+
+O MAE é o erro médio em unidades; o RMSE pesa mais os erros grandes; o $R^2$ mede a fração da variância explicada. O \textbf{WMAPE} é o erro como porcentagem das unidades vendidas e foi adotado como \textbf{métrica principal}: ao contrário do MAPE, não explode em modelos de baixo volume, e um WMAPE de 20\% significa que, somados todos os carros, o erro equivale a 20\% do que foi vendido \cite{kolassa2007}.
+
+\subsection{Explicação de Previsões com SHAP}
+
+Os valores SHAP decompõem uma previsão em contribuições de cada atributo, partindo de um valor base (a previsão média do treino): $\hat{y} = \phi_0 + \sum_j \phi_j$ \cite{lundberg2017}. Para árvores, o cálculo é exato e rápido (TreeSHAP). Neste trabalho os modelos aprendem $\log(1+y)$, então cada contribuição multiplica a previsão por $e^{\phi_j}$ e é apresentada como porcentagem: $(e^{\phi_j} - 1) \times 100\%$.
+
+% ==============================================================================
+% 3. CONSTRUÇÃO DO DATASET
+% ==============================================================================
+\section{Construção do Dataset}
+\label{sec:dataset}
+
+\subsection{Fontes de Dados}
+
+O dataset foi criado pelo grupo conforme a proposta aprovada pelo professor em 01/12/2026, integrando as três fontes públicas da Tabela~\ref{tab:fontes}. Os boletins mensais da Fenabrave \cite{fenabrave} serviram apenas para conferir o AUTOO: 1.417 de 1.485 pares modelo--mês tiveram correspondência (99,8\% das unidades), com erro ponderado de 0,14\%.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Fontes de Dados Integradas}
+    \vspace{0.15cm}
+    \begin{tabular}{L{0.27\textwidth}L{0.45\textwidth}L{0.18\textwidth}}
+        \toprule
+        \textbf{Fonte} & \textbf{O que fornece} & \textbf{Período} \\
+        \midrule
+        AUTOO \cite{autoo} & Emplacamentos mensais por modelo e total de veículos leves & jan/2008 a set/2026 \\
+        Banco Central, SGS 25471 \cite{bcb} & Taxa média de juros no financiamento de veículos para pessoas físicas & jun/2000 a out/2026 \\
+        IBGE, PNAD Contínua \cite{ibge} & Taxa de desocupação e rendimento médio real & mar/2012 a out/2026 \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores.}
+    \label{tab:fontes}
+\end{table}
+
+\subsection{Coleta, Padronização e Integração}
+
+O processo, resumido na Figura~\ref{fig:pipeline}, foi automatizado em Python:
+\begin{enumerate}
+    \item \textbf{Coleta:} scripts baixam as tabelas do AUTOO e as séries do Banco Central e do SIDRA/IBGE e guardam os arquivos originais (\texttt{scripts/autoo.py}, \texttt{autoo\_mensal.py}, \texttt{economia\_coleta.py}, \texttt{economia\_pnad.py});
+    \item \textbf{Padronização:} as tabelas passam a ter uma linha por modelo e mês, e nomes diferentes do mesmo veículo são unificados em um \textbf{modelo-base} (por exemplo, \textit{Haval H6} e \textit{GWM Haval H6});
+    \item \textbf{Integração:} vendas, mercado e indicadores são unidos por mês, respeitando a regra temporal descrita a seguir (\texttt{scripts/painel\_autoo.py}, \texttt{economia\_indicadores.py});
+    \item \textbf{Validação:} um script confere chaves duplicadas, alvos negativos, datas de publicação posteriores ao corte e se a soma dos modelos ultrapassa o total do mercado (\texttt{scripts/07\_validar\_dataset.py}).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Etapas de Construção do Dataset e da Modelagem}
+    \vspace{0.15cm}
+    \includegraphics[width=0.95\textwidth]{diagrama_pipeline.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:pipeline}
+\end{figure}
+
+\subsection{Regra Temporal (Data de Corte)}
+
+Cada registro corresponde a um modelo em um mês-alvo $t$. Todos os atributos usam \textbf{apenas o que estava publicado até o último dia do mês anterior ao alvo} (a data de corte). Ao prever as vendas de setembro de 2024, por exemplo, o sistema está ``em 31 de agosto de 2024'': as vendas de agosto ainda não foram divulgadas, mas as de julho já. Por isso, a venda mais recente disponível é a de \textbf{dois meses antes} do alvo ($t-2$), e não a de $t-1$. A mesma regra vale para os indicadores, cada um com a sua data de publicação.
+
+Essa regra é o que impede o vazamento de dados. Sem ela, o modelo pareceria melhor no teste do que seria na prática.
+
+\subsection{Seleção dos Registros e Tamanho Final}
+
+O painel integrado tem 107.404 linhas (modelo $\times$ mês). Entram na modelagem os modelos \textbf{elegíveis}: os que venderam recentemente e têm histórico mínimo de 3 meses com dados e 300 unidades nos 6 meses anteriores ao corte. O critério usa só os meses $t-7$ a $t-2$, nunca o alvo. Sem histórico não há atributos de defasagem, e séries minúsculas são dominadas por ruído.
+
+O dataset de modelagem tem \textbf{30.286 registros}, \textbf{427 modelos} de \textbf{53 marcas}, em \textbf{221 meses} (mai/2008 a set/2026), com \textbf{19 atributos} e o alvo \texttt{unidades}, descritos na Tabela~\ref{tab:atributos}.
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \caption{Atributos do Dataset}
+    \vspace{0.15cm}
+    \begin{tabular}{L{0.15\textwidth}L{0.40\textwidth}L{0.37\textwidth}}
+        \toprule
+        \textbf{Grupo} & \textbf{Atributo} & \textbf{Descrição} \\
+        \midrule
+        Identificação & \texttt{marca}, \texttt{modelo\_base} & Marca e modelo-base canônicos \\
+        Calendário & \texttt{mes\_do\_ano} & Mês do alvo, de 1 a 12 \\
+        \midrule
+        Histórico do modelo & \texttt{unidades\_ultimo\_disponivel} & Volume do mês mais recente publicado até o corte \\
+         & \texttt{defasagem\_ultimo\_disponivel} & Meses entre o alvo e essa última referência \\
+         & \texttt{unidades\_t2}, \texttt{unidades\_t3} & Volume de 2 e de 3 meses antes do alvo \\
+         & \texttt{unidades\_sazonal\_t12} & Volume do mesmo mês do ano anterior \\
+         & \texttt{unidades\_media\_3m} & Média de $t-4$ a $t-2$ \\
+         & \texttt{unidades\_media\_6m} & Média de $t-7$ a $t-2$ \\
+         & \texttt{unidades\_soma\_6m} & Soma de $t-7$ a $t-2$ \\
+         & \texttt{n\_meses\_hist\_6m} & Meses com volume publicado entre $t-7$ e $t-2$ \\
+        \midrule
+        Mercado & \texttt{mercado\_total\_ultimo\_disponivel} & Último total mensal de veículos leves \\
+         & \texttt{mercado\_total\_sazonal\_t12} & Total do mesmo mês do ano anterior \\
+         & \texttt{mercado\_total\_media\_3m} & Média do total de $t-4$ a $t-2$ \\
+         & \texttt{participacao\_recente} & Fatia do modelo no mercado de $t-4$ a $t-2$ \\
+        \midrule
+        Socioeconômicos & \texttt{juros} & Juros do financiamento de veículos (\% ao mês) \\
+         & \texttt{renda} & Variação em 12 meses do rendimento médio real (\%) \\
+         & \texttt{desocupacao} & Taxa de desocupação, trimestre móvel (\%) \\
+        \midrule
+        Alvo & \texttt{unidades} & Unidades emplacadas no mês, todas as versões \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores a partir de \texttt{dados\_autoo/dicionario.csv}.}
+    \label{tab:atributos}
+\end{table}
+
+% ==============================================================================
+% 4. METODOLOGIA
+% ==============================================================================
+\section{Metodologia}
+\label{sec:metodologia}
+
+\subsection{Ambiente e Bibliotecas}
+
+O pipeline principal foi escrito em Python 3.14 com Pandas, NumPy, Scikit-Learn \cite{scikit2011}, CatBoost, LightGBM, XGBoost e Optuna \cite{akiba2019}. O PyCaret 3.3.2 \cite{pycaret}, que não instala nessa versão do Python, rodou em um ambiente separado com Python 3.11. A aplicação usa FastAPI e Highcharts. O código está organizado em \texttt{scripts/} (coleta), \texttt{pipeline/src/} e \texttt{pipeline/notebooks/} (modelagem), \texttt{notebook\_pycaret/} e \texttt{app/}.
+
+\subsection{Análise Exploratória}
+
+A análise exploratória (notebook \texttt{01\_dados\_e\_eda.ipynb}) mostrou três características que orientaram a modelagem:
+\begin{itemize}
+    \item \textbf{Ciclos longos e sazonalidade:} o mercado subiu até 2012, caiu na recessão de 2015--16 e na pandemia de 2020, e se recupera desde 2023 (Figura~\ref{fig:mercado}). Fevereiro fica cerca de 18\% abaixo da média do ano e dezembro, 19\% acima (Figura~\ref{fig:eda}a);
+    \item \textbf{Alvo muito assimétrico:} mediana de 454 unidades, média de 1.586 e máximo de 32.632 (Figura~\ref{fig:eda}b). Isso motivou a transformação logarítmica do alvo;
+    \item \textbf{Persistência:} a correlação de Spearman do histórico do próprio modelo com o alvo fica entre 0,86 e 0,95; a dos atributos de mercado e dos indicadores, abaixo de 0,05.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Emplacamentos Mensais de Veículos Leves no Brasil}
+    \vspace{0.15cm}
+    \includegraphics[width=0.85\textwidth]{eda_mercado.png}
+    \fonte{Elaborado pelos autores com dados do AUTOO.}
+    \label{fig:mercado}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{(a) Sazonalidade Mensal e (b) Distribuição do Alvo}
+    \vspace{0.15cm}
+    \includegraphics[width=0.48\textwidth]{eda_sazonalidade.png}\hfill
+    \includegraphics[width=0.48\textwidth]{eda_distribuicao_alvo.png}
+    \fonte{Elaborado pelos autores com dados do AUTOO.}
+    \label{fig:eda}
+\end{figure}
+
+\textbf{Qualidade dos dados.} Não há chaves duplicadas, alvos negativos nem atributos publicados depois da data de corte, e em nenhum mês a soma dos modelos passa do total do mercado. Há valores ausentes em renda e desocupação (41,9\% dos registros, porque a variação da renda em 12 meses só existe desde abr/2015; no teste não há ausentes), nas vendas de 12 meses antes (9,2\%, modelos recentes) e no total de mercado de 12 meses antes (3,1\%, primeiro ano da série).
+
+\subsection{Pré-Processamento}
+
+\begin{itemize}
+    \item \textbf{Seleção:} apenas modelos elegíveis com alvo publicado (107.404 $\rightarrow$ 30.286 linhas); colunas de controle e auditoria ficam de fora;
+    \item \textbf{Alvo:} os modelos aprendem $\log(1 + \text{unidades})$, e a previsão volta com $e^{x} - 1$. Isso reduz a assimetria e faz um erro de 10\% pesar igual em modelos grandes e pequenos;
+    \item \textbf{Ridge:} $\log(1+x)$ nas contagens; ausentes preenchidos com a mediana do treino mais uma coluna indicadora; padronização; \textit{one-hot} de marca e modelo;
+    \item \textbf{Árvores (CatBoost, LightGBM, XGBoost):} marca e modelo como categóricos; ausentes tratados pelo próprio algoritmo;
+    \item Todo ajuste de pré-processamento é feito \textbf{só com o treino} de cada mês, dentro de um \texttt{Pipeline} do Scikit-Learn, para não vazar informação do teste.
+\end{itemize}
+
+\subsection{Modelos e Cenários}
+
+Conforme a proposta, foram comparados o \textbf{último valor} (referência), a \textbf{Ridge} e o \textbf{CatBoost}. Cada regressor rodou em dois cenários: \textbf{A}, sem indicadores socioeconômicos (16 atributos), e \textbf{B}, com eles (19 atributos). A comparação entre A e B responde se os indicadores ajudam.
+
+\subsection{Validação e Teste}
+
+A Figura~\ref{fig:janela} ilustra a janela expansível. A \textbf{validação}, de set/2024 a ago/2025 (12 meses, 1.565 previsões), serviu para escolher os hiperparâmetros. O \textbf{teste}, nos 12 meses finais, de out/2025 a set/2026 (1.706 previsões), foi usado uma única vez com os modelos escolhidos. Set/2025 fica fora da validação porque o seu resultado só é publicado depois da previsão de out/2025.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Avaliação em Janela Expansível}
+    \vspace{0.15cm}
+    \includegraphics[width=0.85\textwidth]{janela_expansivel.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:janela}
+\end{figure}
+
+A grade de hiperparâmetros foi: Ridge com $\alpha \in \{0{,}1;\ 1;\ 10;\ 100;\ 1000\}$; CatBoost com profundidade $\in \{4, 6, 8\}$ e taxa de aprendizado $\in \{0{,}03;\ 0{,}1\}$, com 600 árvores.
+
+Para saber se a diferença entre dois modelos é consistente, aplicou-se um \textbf{bootstrap por mês}: os 12 meses do teste foram sorteados com reposição 5.000 vezes, recalculando a diferença de WMAPE a cada sorteio. Quando o intervalo de confiança de 95\% não inclui o zero, a diferença é considerada consistente \cite{efron1993}.
+
+% ==============================================================================
+% 5. RESULTADOS E DISCUSSÃO
+% ==============================================================================
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+\subsection{Escolha dos Hiperparâmetros na Validação}
+
+A Tabela~\ref{tab:validacao} mostra a melhor configuração de cada modelo na validação.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Melhor Configuração de Cada Modelo na Validação (set/2024 a ago/2025)}
+    \vspace{0.15cm}
+    \begin{tabular}{L{0.22\textwidth}L{0.45\textwidth}R{0.20\textwidth}}
+        \toprule
+        \textbf{Modelo} & \textbf{Hiperparâmetros} & \textbf{WMAPE validação} \\
+        \midrule
+        Último valor & -- & 24,64\% \\
+        Ridge A & $\alpha = 100$ & 21,79\% \\
+        Ridge B & $\alpha = 100$ & 21,20\% \\
+        CatBoost A & profundidade 6, taxa 0,03 & 21,20\% \\
+        CatBoost B & profundidade 8, taxa 0,03 & \textbf{20,29\%} \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/validacao.csv}).}
+    \label{tab:validacao}
+\end{table}
+
+\subsection{Resultados no Teste}
+
+A Tabela~\ref{tab:teste} traz as métricas dos modelos da proposta nas 1.706 previsões do teste.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Métricas no Teste (out/2025 a set/2026, 1.706 Previsões)}
+    \vspace{0.15cm}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Modelo} & \textbf{MAE (un.)} & \textbf{RMSE (un.)} & \textbf{WMAPE} & \textbf{R$^2$} \\
+        \midrule
+        Último valor & 442,4 & 940,7 & 26,97\% & 0,852 \\
+        Ridge A & 385,2 & 797,4 & 23,48\% & 0,894 \\
+        Ridge B & 393,8 & 803,9 & 24,00\% & 0,892 \\
+        CatBoost A & 368,7 & 775,4 & 22,47\% & 0,899 \\
+        CatBoost B & \textbf{358,9} & \textbf{750,4} & \textbf{21,88\%} & \textbf{0,906} \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/metricas\_teste.csv}).}
+    \label{tab:teste}
+\end{table}
+
+O \textbf{CatBoost B} foi o melhor modelo da proposta: WMAPE de 21,9\% contra 27,0\% do último valor, MAE de 359 contra 442 unidades e $R^2$ de 0,91 contra 0,85. O erro da validação (20,3\%) se manteve no teste, sinal de que a escolha de hiperparâmetros não se ajustou demais à validação. A Tabela~\ref{tab:bootstrap} mostra quais diferenças são consistentes.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Bootstrap por Mês das Diferenças de WMAPE no Teste}
+    \vspace{0.15cm}
+    \begin{tabular}{L{0.37\textwidth}R{0.15\textwidth}R{0.18\textwidth}L{0.17\textwidth}}
+        \toprule
+        \textbf{Comparação} & \textbf{Redução} & \textbf{IC 95\%} & \textbf{Conclusão} \\
+        \midrule
+        CatBoost B melhor que Último valor? & 5,09 p.p. & 0,87 a 11,28 & consistente \\
+        Ridge B melhor que Último valor? & 2,96 p.p. & $-$0,67 a 8,19 & inconclusivo \\
+        CatBoost B melhor que Ridge B? & 2,12 p.p. & 0,94 a 3,45 & consistente \\
+        CatBoost B melhor que CatBoost A? & 0,60 p.p. & 0,30 a 0,95 & consistente \\
+        Ridge B melhor que Ridge A? & $-$0,52 p.p. & $-$1,59 a 0,66 & inconclusivo \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/bootstrap\_teste.csv}).}
+    \label{tab:bootstrap}
+\end{table}
+
+O ganho se concentra nos \textbf{meses de virada sazonal} (Figura~\ref{fig:pormes}). Em janeiro e fevereiro de 2026, a referência repete novembro e dezembro, meses fortes, e erra 51\% e 57\%. O CatBoost, que recebe o mês do ano e as vendas de 12 meses antes, erra 24\% e 21\%. Em meses estáveis a diferença é pequena.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{WMAPE por Mês do Teste}
+    \vspace{0.15cm}
+    \includegraphics[width=0.85\textwidth]{teste_por_mes.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:pormes}
+\end{figure}
+
+\subsection{Erro por Porte do Modelo}
+
+A Tabela~\ref{tab:porte} agrupa o erro do CatBoost B pelo porte de cada carro. A faixa de cada linha é definida pela \textbf{média de vendas dos 6 meses anteriores conhecida no corte} (\texttt{unidades\_media\_6m}), e não pela venda real do mês. Agrupar pelo próprio alvo criaria um viés artificial: os meses de venda alta cairiam nas faixas de cima justamente por terem vendido muito, e o modelo pareceria subestimar os carros grandes.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Erro do CatBoost B no Teste por Faixa de Volume no Corte}
+    \vspace{0.15cm}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Faixa (un./mês)} & \textbf{Previsões} & \textbf{MAE (un.)} & \textbf{WMAPE} \\
+        \midrule
+        até 300 & 748 & 62,1 & 40,3\% \\
+        301 a 1.000 & 308 & 221,1 & 34,0\% \\
+        1.001 a 3.000 & 325 & 463,3 & 23,0\% \\
+        3.001 a 10.000 & 308 & 1.032,3 & 19,7\% \\
+        acima de 10.000 & 17 & 1.723,9 & 13,9\% \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/metricas\_teste\_por\_volume.csv}).}
+    \label{tab:porte}
+\end{table}
+
+O erro absoluto cresce com o porte, mas o erro relativo cai: \textbf{carros pequenos são os mais difíceis} em porcentagem (40\%), pois oscilações de poucas dezenas de unidades já pesam muito. Para os carros com mais de 3 mil unidades por mês, o erro fica perto de 19\%.
+
+\subsection{Comparação Ampla de Regressores}
+
+Para verificar se outro algoritmo superaria o CatBoost, foram comparadas \textbf{16 abordagens} no cenário B, com o mesmo protocolo (notebook \texttt{03\_comparacao\_modelos.ipynb}). A Tabela~\ref{tab:comparacao} mostra o resultado.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Comparação de 16 Abordagens no Cenário B}
+    \vspace{0.15cm}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Modelo} & \textbf{WMAPE valid.} & \textbf{WMAPE teste} & \textbf{MAE} & \textbf{R$^2$} \\
+        \midrule
+        Random Forest & 20,38\% & 21,57\% & 353,9 & 0,908 \\
+        LightGBM & 20,90\% & 21,78\% & 357,3 & 0,909 \\
+        CatBoost & 20,29\% & 21,88\% & 358,9 & 0,906 \\
+        HistGradientBoosting & 20,96\% & 22,08\% & 362,2 & 0,908 \\
+        XGBoost & 20,83\% & 22,11\% & 362,7 & 0,906 \\
+        Extra Trees & 20,94\% & 22,17\% & 363,7 & 0,904 \\
+        Árvore de decisão & 22,23\% & 22,21\% & 364,4 & 0,905 \\
+        SVR (kernel RBF) & 21,08\% & 22,51\% & 369,3 & 0,897 \\
+        Lasso & 21,29\% & 23,99\% & 393,6 & 0,891 \\
+        Ridge & 21,20\% & 24,00\% & 393,8 & 0,892 \\
+        ElasticNet & 21,33\% & 24,07\% & 394,9 & 0,890 \\
+        Regressão linear & 21,85\% & 24,79\% & 406,7 & 0,873 \\
+        Rede neural (MLP) & 22,78\% & 24,86\% & 407,9 & 0,882 \\
+        KNN & 21,35\% & 25,42\% & 417,0 & 0,870 \\
+        Média de 3 meses & 25,89\% & 25,64\% & 420,6 & 0,875 \\
+        Último valor & 24,64\% & 26,97\% & 442,4 & 0,852 \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/comparacao\_teste.csv}).}
+    \label{tab:comparacao}
+\end{table}
+
+Os sete modelos de árvores e o SVR ficaram entre 21,6\% e 22,5\% e \textbf{não se distinguem do CatBoost} no bootstrap (o intervalo de 95\% inclui o zero em todos). Os lineares (24,0\% a 24,8\%), a rede neural (24,9\%) e o KNN (25,4\%) são piores, com o CatBoost à frente por 2 a 3,5 p.p. e intervalo que exclui o zero. A ordem da validação se manteve no teste (correlação de Spearman de 0,89 entre os rankings).
+
+\subsection{Ajuste Fino com Optuna e Modelo Final}
+
+Os quatro melhores tipos (CatBoost, LightGBM, XGBoost e Random Forest) passaram por busca bayesiana com o Optuna (TPE, de 25 a 50 tentativas, cada uma com 12 treinos mensais), tendo o WMAPE da validação como objetivo \cite{akiba2019}. Também se avaliou um \textbf{ensemble}, a média de CatBoost, LightGBM e XGBoost ajustados (Tabela~\ref{tab:optuna}).
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \caption{Modelos Ajustados com Optuna (Ordenados pela Validação)}
+    \vspace{0.15cm}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Modelo} & \textbf{WMAPE valid.} & \textbf{WMAPE teste} & \textbf{MAE} & \textbf{R$^2$} \\
+        \midrule
+        Ensemble (Cat. + LGBM + XGB) & \textbf{19,89\%} & 21,57\% & 353,9 & 0,908 \\
+        CatBoost (Optuna) & 19,96\% & 22,22\% & 364,5 & 0,902 \\
+        XGBoost (Optuna) & 20,13\% & 21,63\% & 354,9 & 0,908 \\
+        Random Forest (Optuna) & 20,22\% & 21,46\% & 352,1 & 0,909 \\
+        LightGBM (Optuna) & 20,44\% & 21,54\% & 353,4 & 0,910 \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaborado pelos autores (\texttt{pipeline/resultados/ajuste\_teste.csv}).}
+    \label{tab:optuna}
+\end{table}
+
+O Optuna reduziu o erro de validação de todos, mas no teste o ganho foi de no máximo 0,5 p.p., e o CatBoost ajustado chegou a piorar 0,34 p.p. (sobreajuste à validação). Pelo protocolo definido antes de olhar o teste (menor WMAPE de validação), o \textbf{modelo final é o ensemble}, com 19,89\% na validação e \textbf{21,57\% no teste} (MAE de 354 unidades, $R^2$ de 0,91). Frente ao CatBoost original, ele reduz o WMAPE em 0,31 p.p., com IC 95\% de $-$0,03 a 0,68: \textbf{empate técnico}. Contra o último valor, a redução é de 5,4 p.p. (IC 95\% de 1,1 a 11,7), uma diferença consistente.
+
+\subsection{Comparação com o PyCaret}
+
+O PyCaret 3.3.2 foi avaliado em um ambiente separado (notebooks \texttt{04} e \texttt{05} em \texttt{notebook\_pycaret/}), com o mesmo dataset e o mesmo teste mês a mês. O melhor modelo encontrado por ele foi um \textit{blend} de Extra Trees, LightGBM e Random Forest, com 20,80\% na validação e \textbf{22,31\% no teste}, 0,74 p.p. atrás do ensemble do pipeline manual (IC 95\% de 0,24 a 1,31, diferença consistente) e empatado com o CatBoost B. Como o PyCaret escolheu os modelos com \textit{folds} por linha e usou outro pré-processamento (Yeo-Johnson no alvo e imputação pela média), a comparação é entre \textbf{fluxos de trabalho}, e não entre algoritmos.
+
+\subsection{Importância dos Atributos}
+
+A Figura~\ref{fig:importancia} mostra a importância dos atributos do CatBoost B. No ensemble final, medida pela média do $|\text{SHAP}|$ nas 1.706 previsões do teste, o \textbf{histórico do próprio modelo} responde por 82,8\% do peso, o mercado por 6,5\%, a identificação por 3,9\%, os \textbf{indicadores socioeconômicos por 3,9\%} e o calendário por 2,9\%. Os atributos mais importantes são as vendas em $t-2$ (36,6\%) e o último volume disponível (27,1\%).
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Importância dos Atributos do CatBoost B}
+    \vspace{0.15cm}
+    \includegraphics[width=0.78\textwidth]{importancias.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:importancia}
+\end{figure}
+
+\subsection{Discussão}
+
+\begin{enumerate}
+    \item \textbf{O modelo é útil.} O ensemble erra cerca de 354 unidades por carro e por mês (WMAPE de 21,6\%), 20\% menos que repetir o último valor conhecido (27,0\%), com diferença confirmada pelo bootstrap;
+    \item \textbf{Os indicadores socioeconômicos ajudam pouco.} No CatBoost, o cenário B reduz o erro em 0,6 p.p. (IC 95\% de 0,3 a 1,0): ganho pequeno, mas consistente. Na Ridge, o erro sobe 0,5 p.p., resultado inconclusivo. Como os indicadores são iguais para todos os carros em um mês, só podem ajustar o nível geral das vendas, e essa relação é não linear; por isso ajudam as árvores e não o modelo linear;
+    \item \textbf{O algoritmo importa menos que os dados.} Entre 16 abordagens e o ajuste com Optuna, todos os bons modelos de árvore ficaram entre 21,5\% e 22,5\%, estatisticamente empatados. Ganhos maiores devem vir de novos atributos (preço, lançamentos, incentivos fiscais), e não da troca de algoritmo;
+    \item \textbf{Há subestimação sistemática.} Somadas por mês, as previsões do CatBoost B ficam 8\% abaixo do real. As causas prováveis são o treino em escala logarítmica, que aproxima a média geométrica (sempre menor que a média aritmética), e o crescimento de 14\% do mercado no período de teste. O viés já aparecia na validação ($-$4\%), então um fator de correção estimado na validação é a melhoria mais direta.
+\end{enumerate}
+
+% ==============================================================================
+% 6. APLICAÇÃO WEB E IMPLANTAÇÃO
+% ==============================================================================
+\section{Aplicação Web e Implantação}
+\label{sec:app}
+
+\subsection{Arquitetura}
+
+O modelo final é servido pela aplicação \textbf{Emplacamotors}, com três partes:
+\begin{itemize}
+    \item \textbf{Backend} em FastAPI (\texttt{app/backend/main.py}): carrega os modelos serializados (\texttt{.pkl}), monta os atributos do carro e do mês escolhidos a partir de um recorte do painel, valida as entradas e devolve a previsão, o histórico, as métricas e a explicação SHAP. As principais rotas são \texttt{/prever} (POST), \texttt{/catalogo}, \texttt{/metricas}, \texttt{/cenario}, \texttt{/importancia} e \texttt{/health};
+    \item \textbf{Frontend} em HTML e JavaScript puros (\texttt{app/frontend/index.html}), sem etapa de \textit{build}, com gráficos em Highcharts servido localmente (funciona sem internet);
+    \item \textbf{Modelos e dados:} o ensemble treinado até ago/2025 (5,6 MB), um modelo por mês futuro e os recortes de dados e métricas em CSV e JSON.
+\end{itemize}
+
+Para que os números da aplicação coincidam com os do relatório, o modelo do app é o mesmo ensemble, treinado com o corte do primeiro mês do teste (dados até ago/2025). As consultas ficam restritas aos meses do teste e aos meses futuros, para evitar avaliar o modelo com dados que ele já viu. As previsões rodam em uma única \textit{thread}, o que limitou o pico de memória a 319 MiB com 54 consultas simultâneas.
+
+\subsection{Funcionalidades}
+
+A aba \textbf{Panorama} (Figura~\ref{fig:panorama}) mostra, para cada mês do teste, as previsões de todos os carros elegíveis, os totais previsto e real, o Top 10 e filtros por marca, porte e movimento. Os valores são os da avaliação mês a mês, com paridade exata com o WMAPE de 21,57\% relatado.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Aba Panorama da Aplicação (Set/2026)}
+    \vspace{0.15cm}
+    \includegraphics[width=0.92\textwidth]{app_panorama.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:panorama}
+\end{figure}
+
+A aba \textbf{Prever} recebe marca, modelo e mês e mostra a previsão, a última venda conhecida no corte, o valor real (quando existe), o erro típico do carro no teste, o histórico de vendas e as métricas do carro no teste (WMAPE, MAE e viés). Um bloco avançado permite editar os atributos, que são validados pelo backend (atributo desconhecido ou fora do domínio é recusado com HTTP 422). A aba \textbf{Métricas} reúne a comparação de modelos (incluindo o PyCaret), os cenários A $\times$ B, a dispersão previsto $\times$ real, as faixas de porte e o veredito do grupo.
+
+\subsection{Previsões Além dos Dados (Out/2026 e Nov/2026)}
+
+Os dados de emplacamento terminam em set/2026, mas a aplicação também prevê \textbf{out/2026 e nov/2026}, meses cuja venda ainda não se conhece. Isso é possível por causa da regra temporal: para prever $t$, o modelo usa vendas até $t-2$. Para out/2026, a última venda usada é a de ago/2026; para nov/2026, a de set/2026. Os indicadores são os publicados até cada corte. Assim, os atributos desses meses já podem ser calculados com os dados coletados.
+
+O script \texttt{app/gerar\_previsao\_futura.py}:
+\begin{enumerate}
+    \item reconstrói o painel até nov/2026 com a mesma função que gerou o painel original, e antes confere que as 107.404 linhas já existentes saem idênticas;
+    \item salva as linhas elegíveis dos meses futuros, sem alvo;
+    \item treina \textbf{um ensemble por mês futuro}, só com os alvos publicados até o corte daquele mês: o de out/2026 com dados até ago/2026 (30.139 registros) e o de nov/2026 até set/2026 (30.286 registros). É a mesma regra da avaliação, então nenhum modelo usa informação posterior ao seu corte;
+    \item grava as faixas de valores socioeconômicos vistas no treino de cada modelo.
+\end{enumerate}
+
+A Figura~\ref{fig:futuro} mostra a previsão do Fiat Strada para nov/2026: \textbf{14.367 unidades}, contra 16.002 da última venda conhecida (set/2026). O erro médio desse carro nos 12 meses do teste foi de 1.780 unidades (WMAPE de 12,6\%), o que dá a ordem de grandeza da incerteza. Dez/2026 em diante exige novos dados, porque o $t-2$ ainda não existe no painel.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Previsão do Fiat Strada para Nov/2026 na Aba Prever}
+    \vspace{0.15cm}
+    \includegraphics[width=0.92\textwidth]{app_prever_futuro.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:futuro}
+\end{figure}
+
+\subsection{Cenário Socioeconômico Editável}
+
+Nos meses do teste e nos futuros, a aba Prever mostra os juros, a renda e a desocupação publicados até o corte, e o usuário pode alterá-los para simular cenários. O resultado exibe a previsão com os valores publicados e com o cenário. Quando um valor sai da faixa vista no treino, a aplicação avisa: modelos de árvore não extrapolam, e fora dessa faixa tratam o valor como o extremo mais próximo. Há ainda uma ressalva importante: o modelo aprendeu associações, e não causa e efeito. Os três indicadores andam juntos no histórico (juros baixos coincidiram com desocupação alta na pandemia), então alterar um deles isoladamente pode ter efeito contraintuitivo.
+
+\subsection{Explicação de Cada Previsão}
+
+Cada previsão vem acompanhada do \textbf{peso de cada atributo} (Figura~\ref{fig:shap}), calculado com o TreeSHAP nativo do CatBoost, do LightGBM e do XGBoost, sem dependências extras, e pela média dos três (\texttt{app/backend/explicacao.py}). No exemplo do Strada, as vendas em $t-2$ e o último volume disponível explicam a maior parte da distância entre o valor típico do treino (471 unidades) e a previsão. A aplicação também mostra a importância média no teste.
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Peso de Cada Atributo na Previsão do Fiat Strada (Nov/2026)}
+    \vspace{0.15cm}
+    \includegraphics[width=0.92\textwidth]{app_prever_shap.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:shap}
+\end{figure}
+
+\subsection{Containerização, Publicação e Implantação}
+
+A aplicação foi empacotada em uma imagem Docker baseada em \texttt{python:3.11-slim} (\texttt{app/Dockerfile}). A imagem instala só as dependências de inferência, sem o PyCaret e com o \texttt{xgboost-cpu}, que dispensa as bibliotecas da NVIDIA; isso reduziu a imagem de 3,21 GB para cerca de 1,4 GB em disco. O comando de início lê a variável \texttt{PORT}, injetada pelo Render.
+
+\begin{itemize}
+    \item \textbf{Docker Hub:} \url{https://hub.docker.com/r/matheusnardi/emplacamentos-veiculos} (tag \texttt{latest});
+    \item \textbf{Aplicação online (Render):} \url{https://emplacamentos-veiculos-latest.onrender.com/}.
+\end{itemize}
+
+Antes da publicação, a imagem foi testada com o script \texttt{app/validar\_app.py}, que confere as rotas, a paridade do Panorama com as 1.706 previsões do teste (WMAPE de 21,57\%), previsões conhecidas, os meses futuros, as recusas com HTTP 422 e 404 e 54 consultas simultâneas. Em 07/12/2026, as \textbf{29 verificações passaram}, com uso de memória de cerca de 250 MiB, abaixo do limite de 512 MiB do plano gratuito do Render. A interface também se adapta a telas de celular (Figura~\ref{fig:celular}).
+
+\begin{figure}[!htbp]
+    \centering
+    \caption{Aplicação em Tela de Celular}
+    \vspace{0.15cm}
+    \includegraphics[height=0.45\textheight]{app_celular.png}
+    \fonte{Elaborado pelos autores.}
+    \label{fig:celular}
+\end{figure}
+
+% ==============================================================================
+% 7. CONCLUSÃO
+% ==============================================================================
+\section{Conclusão}
+
+Este trabalho construiu um pipeline completo de regressão, do dataset próprio à aplicação publicada, para prever as vendas mensais de veículos leves novos no Brasil, por modelo.
+
+\begin{enumerate}
+    \item \textbf{Dataset:} 30.286 registros de 427 modelos e 53 marcas, de mai/2008 a set/2026, integrando AUTOO, Banco Central e IBGE, conferidos com a Fenabrave (99,8\% das unidades) e construídos com uma regra temporal que impede o vazamento de dados;
+    \item \textbf{Modelo:} o ensemble de CatBoost, LightGBM e XGBoost ajustado com o Optuna teve WMAPE de 21,57\% no teste (MAE de 354 unidades, $R^2$ de 0,91), 5,4 p.p. melhor que a referência, com diferença consistente. Ele empata com o CatBoost simples e com os demais modelos de árvore, o que mostra que o algoritmo importa menos que os dados;
+    \item \textbf{Indicadores socioeconômicos:} trazem um ganho pequeno, mas consistente, nas árvores (0,6 p.p.) e respondem por cerca de 4\% do peso das previsões. O histórico do próprio modelo domina;
+    \item \textbf{Aplicação:} o modelo foi disponibilizado em uma aplicação web empacotada em Docker e implantada no Render, com previsões para out/2026 e nov/2026, simulação de cenários e explicação de cada previsão.
+\end{enumerate}
+
+\textbf{Limitações.} Modelos recém-lançados têm pouco histórico e ficam de fora até se tornarem elegíveis. Preço (tabela FIPE), lançamentos e incentivos fiscais não entraram no dataset. Os carros pequenos têm erro relativo alto (cerca de 40\%). As previsões somadas ficam abaixo do real. Quando a data de publicação das vendas não é conhecida, ela foi aproximada para o dia 10 do mês seguinte: isso ocorre em 22.253 dos 30.286 alvos, quase todos (21.833) anteriores a 2021, e em apenas 23 dos 3.401 registros de validação e teste. O resultado vale, portanto, sob essa cronologia reconstruída.
+
+\textbf{Trabalhos futuros.} Incluir preço e lançamentos como atributos, aplicar um fator de correção do viés estimado na validação e automatizar a coleta mensal para estender as previsões aos meses seguintes.
+
+O modelo é um apoio ao planejamento, e não uma previsão exata: o erro típico de cada carro, mostrado pela aplicação, deve acompanhar qualquer decisão tomada a partir dele.
+
+% ==============================================================================
+% REFERÊNCIAS
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{akiba2019}
+AKIBA, Takuya; SANO, Shotaro; YANASE, Toshihiko; OHTA, Takeru; KOYAMA, Masanori. Optuna: A Next-generation Hyperparameter Optimization Framework. In: \textbf{ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining}, 25., 2019, Anchorage. Proceedings [...]. New York: ACM, 2019. p. 2623--2631.
+
+\bibitem{pycaret}
+ALI, Moez. \textbf{PyCaret: An open source, low-code machine learning library in Python}. Versão 3.3.2, 2024. Disponível em: <\url{https://pycaret.org}>. Acesso em: 7 dez. 2026.
+
+\bibitem{autoo}
+AUTOO. \textbf{Emplacamentos de veículos}. Disponível em: <\url{https://www.autoo.com.br/emplacamentos/}>. Acesso em: 6 dez. 2026.
+
+\bibitem{bcb}
+BANCO CENTRAL DO BRASIL. \textbf{Sistema Gerenciador de Séries Temporais (SGS)}: série 25471, taxa média de juros das operações de crédito com recursos livres, pessoas físicas, aquisição de veículos. Disponível em: <\url{https://dadosabertos.bcb.gov.br}>. Acesso em: 6 dez. 2026.
+
+\bibitem{chen2016}
+CHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree Boosting System. In: \textbf{ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 22., 2016, San Francisco. Proceedings [...]. New York: ACM, 2016. p. 785--794.
+
+\bibitem{efron1993}
+EFRON, Bradley; TIBSHIRANI, Robert J. \textbf{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.
+
+\bibitem{faceli2011}
+FACELI, Katti; LORENA, Ana Carolina; GAMA, João; CARVALHO, André C. P. L. F. \textbf{Inteligência Artificial: Uma Abordagem de Aprendizado de Máquina}. Rio de Janeiro: LTC, 2011.
+
+\bibitem{fenabrave}
+FENABRAVE. \textbf{Emplacamentos}: boletins mensais. Disponível em: <\url{https://www.fenabrave.org.br/Portal/conteudo/emplacamentos}>. Acesso em: 6 dez. 2026.
+
+\bibitem{han2011}
+HAN, Jiawei; KAMBER, Micheline; PEI, Jian. \textbf{Data Mining: Concepts and Techniques}. 3. ed. Waltham: Morgan Kaufmann, 2011.
+
+\bibitem{hoerl1970}
+HOERL, Arthur E.; KENNARD, Robert W. Ridge regression: biased estimation for nonorthogonal problems. \textbf{Technometrics}, v. 12, n. 1, p. 55--67, 1970.
+
+\bibitem{hyndman2021}
+HYNDMAN, Rob J.; ATHANASOPOULOS, George. \textbf{Forecasting: Principles and Practice}. 3. ed. Melbourne: OTexts, 2021. Disponível em: <\url{https://otexts.com/fpp3/}>. Acesso em: 6 dez. 2026.
+
+\bibitem{ibge}
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. \textbf{Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua)}. Disponível em: <\url{https://sidra.ibge.gov.br}>. Acesso em: 6 dez. 2026.
+
+\bibitem{james2021}
+JAMES, Gareth; WITTEN, Daniela; HASTIE, Trevor; TIBSHIRANI, Robert. \textbf{An Introduction to Statistical Learning: with Applications in R}. 2. ed. New York: Springer, 2021.
+
+\bibitem{ke2017}
+KE, Guolin et al. LightGBM: A Highly Efficient Gradient Boosting Decision Tree. In: \textbf{Advances in Neural Information Processing Systems}, 30., 2017. p. 3146--3154.
+
+\bibitem{kolassa2007}
+KOLASSA, Stephan; SCHÜTZ, Wolfgang. Advantages of the MAD/MEAN ratio over the MAPE. \textbf{Foresight: The International Journal of Applied Forecasting}, n. 6, p. 40--43, 2007.
+
+\bibitem{lundberg2017}
+LUNDBERG, Scott M.; LEE, Su-In. A Unified Approach to Interpreting Model Predictions. In: \textbf{Advances in Neural Information Processing Systems}, 30., 2017. p. 4765--4774.
+
+\bibitem{scikit2011}
+PEDREGOSA, Fabian et al. Scikit-learn: Machine Learning in Python. \textbf{Journal of Machine Learning Research}, v. 12, p. 2825--2830, 2011.
+
+\bibitem{prokhorenkova2018}
+PROKHORENKOVA, Liudmila; GUSEV, Gleb; VOROBEV, Aleksandr; DOROGUSH, Anna Veronika; GULIN, Andrey. CatBoost: unbiased boosting with categorical features. In: \textbf{Advances in Neural Information Processing Systems}, 31., 2018. p. 6638--6648.
+
+\end{thebibliography}
+
+\end{document}
