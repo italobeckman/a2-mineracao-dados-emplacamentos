@@ -41,6 +41,7 @@ from pipeline.src.dados import (  # noqa: E402
     VALIDACAO,
     carregar_painel,
     dataset_modelagem,
+    separar,
 )
 from pipeline.src.metricas import mae, r2, rmse, wmape  # noqa: E402
 
@@ -51,7 +52,7 @@ METADADOS_PATH = MODELS_DIR / "metadados.json"
 
 ATRIBUTOS = list(CENARIOS["B"])
 NUMERICOS = [col for col in ATRIBUTOS if col not in CATEGORICOS]
-MES_CORTE_TREINO = "2025-09"
+MES_INICIO_TESTE = TESTE[0]  # "2025-10" (corte em 2025-09-30 -> treino até 2025-08)
 
 
 def construir_pipeline():
@@ -143,8 +144,12 @@ def main() -> None:
     metricas_val = calcular_metricas(val_df[ALVO].to_numpy(float), pred_val)
     print(f"Validação ({VALIDACAO[0]}..{VALIDACAO[-1]}): {metricas_val}")
 
-    # 2. Treino do modelo provisório do app (meses-alvo até 2025-09)
-    treino_app = dados[dados["mes"] <= MES_CORTE_TREINO].copy()
+    # 2. Treino do modelo provisório do app respeitando o corte do início do teste (2025-10).
+    # `separar(dados, "2025-10")` filtra `mes < "2025-10"` e `data_disponibilidade_alvo <= data_corte`
+    # (2025-09-30), deixando set/2025 de fora pois seu alvo só é publicado em outubro.
+    treino_app, teste_primeiro_mes = separar(dados, MES_INICIO_TESTE)
+    corte_treino = teste_primeiro_mes["data_corte"].iloc[0]
+    treino_app = treino_app.copy()
     modelo_app = clone(pipeline_base)
     modelo_app.fit(treino_app[ATRIBUTOS], treino_app[ALVO].to_numpy(float))
 
@@ -152,6 +157,10 @@ def main() -> None:
     teste_df = dados[dados["mes"].isin(TESTE)].copy()
     pred_teste = np.asarray(modelo_app.predict(teste_df[ATRIBUTOS]), dtype=float)
     metricas_teste = calcular_metricas(teste_df[ALVO].to_numpy(float), pred_teste)
+    print(
+        f"Treino do .pkl ({treino_app['mes'].min()}..{treino_app['mes'].max()}, "
+        f"corte {corte_treino.strftime('%Y-%m-%d')}): n={len(treino_app)}"
+    )
     print(f"Teste ({TESTE[0]}..{TESTE[-1]}): {metricas_teste}")
 
     # 4. Salvar artefatos
@@ -171,6 +180,7 @@ def main() -> None:
         "alvo": ALVO,
         "transformacao_alvo": "log1p",
         "periodo_treino": f"{treino_app['mes'].min()} a {treino_app['mes'].max()}",
+        "data_corte_treino": corte_treino.strftime("%Y-%m-%d"),
         "n_treino": int(len(treino_app)),
         "hiperparametros": {
             "max_iter": 300,

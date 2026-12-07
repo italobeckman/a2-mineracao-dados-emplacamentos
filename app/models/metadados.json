@@ -27,8 +27,9 @@
   ],
   "alvo": "unidades",
   "transformacao_alvo": "log1p",
-  "periodo_treino": "2008-05 a 2025-09",
-  "n_treino": 28580,
+  "periodo_treino": "2008-05 a 2025-08",
+  "data_corte_treino": "2025-09-30",
+  "n_treino": 28450,
   "hiperparametros": {
     "max_iter": 300,
     "learning_rate": 0.05,
@@ -48,13 +49,13 @@
     "teste": {
       "periodo": "2025-10 a 2026-09",
       "n": 1706,
-      "mae": 360.79,
-      "rmse": 745.75,
-      "wmape": 21.99,
-      "r2": 0.9069
+      "mae": 361.08,
+      "rmse": 741.53,
+      "wmape": 22.01,
+      "r2": 0.9079
     }
   },
-  "data_treino": "2026-12-07T13:56:22+00:00",
+  "data_treino": "2026-12-07T14:59:29+00:00",
   "versoes": {
     "python": "3.11.16",
     "pandas": "2.1.4",
