@@ -1395,6 +1395,25 @@
       </div>
 
       <div class="grid-2">
+        <div class="panel" id="panel-pycaret-manual">
+          <h3 class="panel-title" style="font-size: 17px;">PyCaret × pipeline manual</h3>
+          <p class="panel-sub" id="met-nota-pycaret"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modelo</th>
+                  <th>Origem</th>
+                  <th class="num">WMAPE val.</th>
+                  <th class="num">WMAPE teste</th>
+                </tr>
+              </thead>
+              <tbody id="met-tabela-pycaret"></tbody>
+            </table>
+          </div>
+          <p style="margin: 12px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5;" id="met-boot-pycaret"></p>
+        </div>
+
         <div class="panel">
           <h3 class="panel-title" style="font-size: 17px;">Com × sem indicadores socioeconômicos</h3>
           <p class="panel-sub">Cenário A (sem juros, renda e desocupação) contra Cenário B (com os 3 indicadores).</p>
@@ -1413,25 +1432,30 @@
             </table>
           </div>
         </div>
+      </div>
 
-        <div class="panel">
-          <h3 class="panel-title" style="font-size: 17px;">Erro por faixa de porte</h3>
-          <p class="panel-sub" id="met-nota-faixas"></p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Faixa de porte</th>
-                  <th class="num">Modelos</th>
-                  <th class="num">Obs.</th>
-                  <th class="num">MAE (un.)</th>
-                  <th class="num">WMAPE</th>
-                </tr>
-              </thead>
-              <tbody id="met-tabela-faixas"></tbody>
-            </table>
-          </div>
+      <div class="panel">
+        <h3 class="panel-title" style="font-size: 17px;">Erro por faixa de porte</h3>
+        <p class="panel-sub" id="met-nota-faixas"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Faixa de porte</th>
+                <th class="num">Modelos</th>
+                <th class="num">Obs.</th>
+                <th class="num">MAE (un.)</th>
+                <th class="num">80% erram até (un.)</th>
+                <th class="num" title="Média de (previsto − real): valores negativos indicam que o modelo subestima as vendas">Viés médio (previsto − real)</th>
+                <th class="num">WMAPE</th>
+              </tr>
+            </thead>
+            <tbody id="met-tabela-faixas"></tbody>
+          </table>
         </div>
+        <p style="margin: 10px 0 0; font-size: 12.5px; color: var(--muted);">
+          <strong>Como ler:</strong> <em>80% erram até</em> indica o percentil 80 do erro absoluto na faixa; <em>viés médio (previsto − real)</em> negativo indica que o modelo subestima o volume real (positivo indica superestimação).
+        </p>
       </div>
 
       <div class="panel">
@@ -2397,6 +2421,41 @@
         "Modelo destacado com ⭐ escolhido pela menor WMAPE na validação (nunca pelo teste).";
       renderizarTabelaModelos(dados);
 
+      // Bloco PyCaret × pipeline manual
+      const compPyc = dados.comparacao_pycaret_manual || {};
+      const panelPyc = document.getElementById("panel-pycaret-manual");
+      if (compPyc.tabela && compPyc.tabela.length) {
+        panelPyc.style.display = "block";
+        document.getElementById("met-nota-pycaret").textContent =
+          "Confronto sobre as mesmas previsões do teste (janela expansível mês a mês, Cenário B).";
+        const tbPyc = document.getElementById("met-tabela-pycaret");
+        tbPyc.replaceChildren();
+        const selecionadosPyc = compPyc.tabela.filter((r) =>
+          r.modelo.includes("Ensemble Optuna") ||
+          r.modelo === "CatBoost B" ||
+          r.origem === "PyCaret"
+        );
+        for (const r of selecionadosPyc) {
+          const isDest = r.modelo.includes("Ensemble Optuna");
+          const tr = document.createElement("tr");
+          if (isDest) tr.className = "row-destaque";
+          const tagCls = r.origem === "PyCaret" ? "tag-origem tag-pycaret" : "tag-origem";
+          tr.innerHTML = `
+            <td>${isDest ? "⭐ " : ""}${r.modelo}</td>
+            <td><span class="${tagCls}">${r.origem}</span></td>
+            <td class="num">${fmtDec2.format(r.wmape_validacao)}%</td>
+            <td class="num">${fmtDec2.format(r.wmape_teste)}%</td>
+          `;
+          tbPyc.appendChild(tr);
+        }
+        const dest = compPyc.destaque_ensemble_vs_pycaret;
+        document.getElementById("met-boot-pycaret").innerHTML = dest
+          ? `<strong>Bootstrap pareado por mês (${dest.melhor_pycaret} × Ensemble Optuna):</strong> diferença de <strong>${fmtDec2.format(dest.reducao_pycaret_vs_ensemble_pp)} p.p.</strong> (IC 95%: ${fmtDec2.format(dest.ic95_inf_pp)} a ${fmtDec2.format(dest.ic95_sup_pp)} p.p. — <em>${dest.conclusao}</em>). O pipeline manual vence na validação e no teste.`
+          : "";
+      } else {
+        panelPyc.style.display = "none";
+      }
+
       // Tabela A x B
       const tbodyAB = document.getElementById("met-tabela-ab");
       tbodyAB.replaceChildren();
@@ -2423,12 +2482,17 @@
       const tbodyFaixas = document.getElementById("met-tabela-faixas");
       tbodyFaixas.replaceChildren();
       for (const f of dados.faixas_porte || []) {
+        const viesTxt = f.vies_medio !== null && f.vies_medio !== undefined
+          ? `${f.vies_medio > 0 ? "+" : ""}${fmtDec1.format(f.vies_medio)}`
+          : "—";
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${f.faixa}</strong></td>
           <td class="num">${fmtInt.format(f.n_modelos)}</td>
           <td class="num">${fmtInt.format(f.n_obs)}</td>
           <td class="num">${fmtDec1.format(f.mae)}</td>
+          <td class="num">${f.p80_erro !== null && f.p80_erro !== undefined ? fmtDec1.format(f.p80_erro) : "—"}</td>
+          <td class="num">${viesTxt}</td>
           <td class="num">${fmtDec2.format(f.wmape)}%</td>
         `;
         tbodyFaixas.appendChild(tr);

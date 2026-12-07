@@ -126,29 +126,46 @@ def _carregar_wmape_validacao_base() -> dict[tuple[str, str], float]:
     return out
 
 
-def _coletar_pycaret() -> tuple[list[dict[str, Any]], pd.DataFrame | None]:
+def _coletar_pycaret() -> tuple[list[dict[str, Any]], pd.DataFrame | None, dict[str, Any]]:
     """Lê arquivos `pipeline/resultados/pycaret_*.csv`, se existirem."""
     arquivos = sorted(RESULTADOS_DIR.glob("pycaret_*.csv"))
     if not arquivos:
-        return [], None
+        return [], None, {}
 
     modelos_pycaret: list[dict[str, Any]] = []
     df_previsoes_pycaret: pd.DataFrame | None = None
+
+    # Carrega WMAPE de validação oficial do PyCaret a partir de pycaret_comparacao_final.csv
+    mapa_val_pyc: dict[tuple[str, str], float] = {}
+    comp_final_path = RESULTADOS_DIR / "pycaret_comparacao_final.csv"
+    if comp_final_path.exists():
+        df_cf = pd.read_csv(comp_final_path)
+        for _, r in df_cf[df_cf["origem"] == "PyCaret"].iterrows():
+            cen = str(r["cenario"]).strip()
+            nome_raw = str(r["modelo"]).strip()
+            nome_sem_cen = nome_raw[:-2].strip() if nome_raw.endswith(f" {cen}") else nome_raw
+            if pd.notna(r["WMAPE_validacao_%"]):
+                mapa_val_pyc[(nome_sem_cen, cen)] = round(float(r["WMAPE_validacao_%"]), 2)
+                mapa_val_pyc[(nome_raw, cen)] = round(float(r["WMAPE_validacao_%"]), 2)
 
     prev_path = RESULTADOS_DIR / "pycaret_previsoes_teste.csv"
     if prev_path.exists():
         df_prev = pd.read_csv(prev_path)
         df_previsoes_pycaret = df_prev
-        col_nome = next((c for c in ("familia", "modelo", "model") if c in df_prev.columns), None)
-        grupos = df_prev.groupby(col_nome) if col_nome else [("PyCaret (Cenário B)", df_prev)]
-        for nome, g in grupos:
+        if {"familia", "cenario"}.issubset(df_prev.columns):
+            grupos = list(df_prev.groupby(["familia", "cenario"], sort=False))
+        else:
+            grupos = [(("PyCaret", "B"), df_prev)]
+        for (nome, cen), g in grupos:
+            nome_str = str(nome).strip()
+            cen_str = str(cen).strip()
             y = g["unidades"].to_numpy(float)
             p = np.clip(g["previsto"].to_numpy(float), 0.0, None)
             m_mape = calcular_mape(y, p)
             modelos_pycaret.append(
                 {
-                    "modelo": str(nome),
-                    "cenario": str(g["cenario"].iloc[0]) if "cenario" in g.columns else "B",
+                    "modelo": nome_str,
+                    "cenario": cen_str,
                     "origem": "pycaret",
                     "n": int(len(g)),
                     "mae": round(mae(y, p), 1),
@@ -156,48 +173,58 @@ def _coletar_pycaret() -> tuple[list[dict[str, Any]], pd.DataFrame | None]:
                     "wmape": round(wmape(y, p), 2),
                     "mape": round(m_mape, 2) if m_mape is not None else None,
                     "r2": round(r2(y, p), 3),
-                    "wmape_validacao": None,
+                    "wmape_validacao": mapa_val_pyc.get((nome_str, cen_str)),
                 }
             )
 
-    # Caso exista tabela resumida pycaret_metricas*.csv com wmape_validacao
-    for arq in arquivos:
-        if arq.name == "pycaret_previsoes_teste.csv":
-            continue
-        df_m = pd.read_csv(arq)
-        if {"MAE", "RMSE", "WMAPE_%", "R2"}.issubset(df_m.columns):
-            col_nome = next((c for c in ("familia", "modelo", "model") if c in df_m.columns), None)
-            if col_nome is None:
-                continue
-            existentes = {m["modelo"] for m in modelos_pycaret}
-            for row in df_m.itertuples(index=False):
-                nome = str(getattr(row, col_nome))
-                wm_val = (
-                    round(float(getattr(row, "WMAPE_validacao_%")), 2)
-                    if hasattr(row, "WMAPE_validacao_%") and pd.notna(getattr(row, "WMAPE_validacao_%"))
-                    else None
-                )
-                if nome in existentes:
-                    for item in modelos_pycaret:
-                        if item["modelo"] == nome and item["wmape_validacao"] is None:
-                            item["wmape_validacao"] = wm_val
-                else:
-                    modelos_pycaret.append(
-                        {
-                            "modelo": nome,
-                            "cenario": str(getattr(row, "cenario", "B")),
-                            "origem": "pycaret",
-                            "n": int(getattr(row, "n", 1706)),
-                            "mae": round(float(getattr(row, "MAE")), 1),
-                            "rmse": round(float(getattr(row, "RMSE")), 1),
-                            "wmape": round(float(getattr(row, "WMAPE_%")), 2),
-                            "mape": None,
-                            "r2": round(float(getattr(row, "R2")), 3),
-                            "wmape_validacao": wm_val,
-                        }
-                    )
+    # Monta bloco estruturado de comparação PyCaret × pipeline manual (com bootstrap)
+    comparacao_pyc: dict[str, Any] = {}
+    boot_path = RESULTADOS_DIR / "pycaret_bootstrap.csv"
+    if comp_final_path.exists():
+        df_cf = pd.read_csv(comp_final_path)
+        comparacao_pyc["tabela"] = [
+            {
+                "modelo": str(r["modelo"]),
+                "origem": str(r["origem"]),
+                "cenario": str(r["cenario"]),
+                "n": int(r["n"]),
+                "mae": round(float(r["MAE"]), 2),
+                "rmse": round(float(r["RMSE"]), 2),
+                "wmape_teste": round(float(r["WMAPE_%"]), 2),
+                "r2_teste": round(float(r["R2"]), 4),
+                "wmape_validacao": round(float(r["WMAPE_validacao_%"]), 2),
+            }
+            for _, r in df_cf.iterrows()
+        ]
+    if boot_path.exists():
+        df_bt = pd.read_csv(boot_path)
+        comparacao_pyc["bootstrap"] = [
+            {
+                "modelo_avaliado": str(r["modelo_avaliado"]),
+                "comparado_a": str(r["comparado_a"]),
+                "reducao_wmape_pp": round(float(r["reducao_WMAPE_pp"]), 2),
+                "ic95_inf_pp": round(float(r["IC_95_inf"]), 2),
+                "ic95_sup_pp": round(float(r["IC_95_sup"]), 2),
+                "conclusao": str(r["conclusao"]),
+            }
+            for _, r in df_bt.iterrows()
+        ]
+        sub_dest = df_bt[
+            (df_bt["modelo_avaliado"] == "PyCaret Blend (top 3) B")
+            & (df_bt["comparado_a"].str.contains("Ensemble Optuna", na=False))
+        ]
+        if not sub_dest.empty:
+            r0 = sub_dest.iloc[0]
+            comparacao_pyc["destaque_ensemble_vs_pycaret"] = {
+                "melhor_manual": "Ensemble Optuna (CatBoost + LightGBM + XGBoost)",
+                "melhor_pycaret": "PyCaret Blend (top 3) B",
+                "reducao_pycaret_vs_ensemble_pp": round(float(r0["reducao_WMAPE_pp"]), 2),
+                "ic95_inf_pp": round(float(r0["IC_95_inf"]), 2),
+                "ic95_sup_pp": round(float(r0["IC_95_sup"]), 2),
+                "conclusao": str(r0["conclusao"]),
+            }
 
-    return modelos_pycaret, df_previsoes_pycaret
+    return modelos_pycaret, df_previsoes_pycaret, comparacao_pyc
 
 
 def montar_metricas() -> dict[str, Any]:
@@ -294,7 +321,7 @@ def montar_metricas() -> dict[str, Any]:
             )
 
     # 4. PyCaret (quando existir)
-    modelos_pycaret, df_prev_pycaret = _coletar_pycaret()
+    modelos_pycaret, df_prev_pycaret, comparacao_pyc = _coletar_pycaret()
     for item in modelos_pycaret:
         chave = (item["modelo"], item["cenario"])
         if chave not in chaves_vistas:
@@ -456,6 +483,8 @@ def montar_metricas() -> dict[str, Any]:
         sub_m = por_modelo_df[faixa_modelo == codigo]
         y = sub_l["unidades"].to_numpy(float)
         p = sub_l["previsto"].to_numpy(float)
+        erros_abs = np.abs(p - y)
+        vies = p - y  # previsto - real (negativo = modelo subestima)
         faixas_porte.append(
             {
                 "codigo": codigo,
@@ -465,6 +494,8 @@ def montar_metricas() -> dict[str, Any]:
                 "n_modelos": int(len(sub_m)),
                 "n_obs": int(len(sub_l)),
                 "mae": round(mae(y, p), 1) if len(sub_l) else None,
+                "p80_erro": round(float(np.percentile(erros_abs, 80)), 1) if len(sub_l) else None,
+                "vies_medio": round(float(np.mean(vies)), 1) if len(sub_l) else None,
                 "rmse": round(rmse(y, p), 1) if len(sub_l) else None,
                 "wmape": round(wmape(y, p), 2) if len(sub_l) else None,
             }
@@ -526,6 +557,7 @@ def montar_metricas() -> dict[str, Any]:
         ),
         "min_meses_erro_proprio": MIN_MESES_ERRO_PROPRIO,
         "modelos": modelos,
+        "comparacao_pycaret_manual": comparacao_pyc,
         "ganho_sobre_referencia": ganho_sobre_referencia,
         "cenario_a_vs_b": cenario_a_vs_b,
         "faixas_porte": faixas_porte,
